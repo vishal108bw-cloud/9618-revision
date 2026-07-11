@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="fF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Flowchart: Hash Table — Insert (left) and Lookup (right) with linear probing</text>
+
+  <!-- INSERT -->
+  <text x="230" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">INSERT record R</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="130" y="80" width="200" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="230" y="104" fill="#1e3a8a">Index ← R.Key MOD Size</text>
+
+    <polygon points="230,140 140,178 230,216 320,178" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="230" y="174" fill="#78350f" font-weight="600">slot at Index</text>
+    <text x="230" y="191" fill="#78350f" font-weight="600">empty (key = −1)?</text>
+
+    <rect x="130" y="248" width="200" height="42" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="230" y="266" fill="#7f1d1d" font-weight="600">COLLISION:</text>
+    <text x="230" y="283" fill="#7f1d1d">Index ← (Index+1) MOD Size</text>
+
+    <rect x="130" y="330" width="200" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="230" y="355" fill="#14532d" font-weight="700">store R at Index — done</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <line x1="230" y1="118" x2="230" y2="138" marker-end="url(#fF)"/>
+    <line x1="230" y1="216" x2="230" y2="246" marker-end="url(#fF)"/>
+    <path d="M330,290 L360,290 L360,178 L322,178" marker-end="url(#fF)" transform="translate(-98,0)" opacity="0"/>
+    <path d="M332,269 L368,269 L368,178 L322,178" marker-end="url(#fF)"/>
+    <path d="M138,178 L92,178 L92,350 L128,350" marker-end="url(#fF)"/>
+  </g>
+  <g font-size="11.5" font-weight="700">
+    <text x="102" y="170" fill="#16a34a">YES</text>
+    <text x="238" y="240" fill="#dc2626">NO — occupied</text>
+    <text x="376" y="230" fill="#475569" transform="rotate(90 376 230)">re-check slot</text>
+  </g>
+  <text x="230" y="400" text-anchor="middle" font-size="11.5" fill="#475569">(variants: store in OVERFLOW area, or chain)</text>
+
+  <!-- LOOKUP -->
+  <text x="640" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">LOOKUP key K</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="540" y="80" width="200" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="640" y="104" fill="#1e3a8a">Index ← K MOD Size</text>
+
+    <polygon points="640,140 550,178 640,216 730,178" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="640" y="170" fill="#78350f" font-weight="600">slot empty</text>
+    <text x="640" y="187" fill="#78350f" font-weight="600">(key = −1)?</text>
+
+    <rect x="545" y="244" width="190" height="38" rx="19" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="640" y="268" fill="#7f1d1d" font-weight="700">return "Not found"</text>
+
+    <polygon points="640,306 545,344 640,382 735,344" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="640" y="336" fill="#78350f" font-weight="600">slot's key = K ?</text>
+    <text x="640" y="356" fill="#78350f" font-size="11">(mirror the insert strategy)</text>
+
+    <rect x="545" y="410" width="190" height="40" rx="19" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="640" y="435" fill="#14532d" font-weight="700">return the record ✓</text>
+
+    <rect x="760" y="324" width="90" height="42" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="805" y="342" fill="#1e3a8a" font-size="11">Index ←</text>
+    <text x="805" y="356" fill="#1e3a8a" font-size="11">(Index+1)</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <line x1="640" y1="118" x2="640" y2="138" marker-end="url(#fF)"/>
+    <path d="M640,216 L640,244" opacity="0"/>
+    <line x1="640" y1="216" x2="640" y2="242" opacity="0"/>
+    <path d="M552,182 L525,182 L525,263 L543,263" marker-end="url(#fF)" opacity="0"/>
+    <line x1="640" y1="216" x2="640" y2="304" marker-end="url(#fF)"/>
+    <path d="M732,178 L805,178 L805,196" opacity="0"/>
+  </g>
+  <path d="M732,178 L775,178 L775,240 L640,240 L640,242" stroke="#475569" stroke-width="2" fill="none" opacity="0"/>
+  <path d="M552,178 L505,178 L505,263 L543,263" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fF)"/>
+  <path d="M737,344 L758,344" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fF)"/>
+  <path d="M805,366 L805,390 L742,390 L742,344 L737,344" stroke="#475569" stroke-width="2" fill="none" opacity="0"/>
+  <path d="M805,366 L805,394 L700,394 L700,378 " stroke="#475569" stroke-width="2" fill="none" opacity="0"/>
+  <path d="M805,324 L805,178 L732,178" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fF)" transform="scale(1,1)" opacity="0"/>
+  <path d="M805,322 L805,182 L734,180" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fF)"/>
+  <line x1="640" y1="382" x2="640" y2="408" stroke="#475569" stroke-width="2" marker-end="url(#fF)"/>
+  <g font-size="11.5" font-weight="700">
+    <text x="515" y="168" fill="#dc2626">YES — absent</text>
+    <text x="648" y="236" fill="#16a34a">NO — occupied</text>
+    <text x="740" y="336" fill="#dc2626">NO</text>
+    <text x="648" y="400" fill="#16a34a">YES</text>
+    <text x="812" y="310" fill="#475569" font-size="10.5">probe on, re-test</text>
+  </g>
+
+  <g font-size="12.5" fill="#334155">
+    <text x="430" y="500" text-anchor="middle" font-weight="700">The reading rule: LOOKUP must follow the SAME collision strategy as INSERT —</text>
+    <text x="430" y="522" text-anchor="middle">probe the same sequence / search the same overflow area / walk the same chain, until key matches or an empty slot proves absence.</text>
+  </g>
+</svg>

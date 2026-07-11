@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam: 15.1 Processors &amp; VMs · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Exam: 15.1 Processors &amp; VMs</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Exam: 15.1 Processors &amp; VMs</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">15 cards · exam answers</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../exam/15-1-processors.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"[Identify, 4] Four features of a RISC processor.","back":"Any 4: few/simple instruction formats; fixed-length instructions; single-cycle instructions; few addressing modes; many general-purpose registers; hard-wired control unit; pipelines well; design emphasis on software; fewer transistors."},{"front":"[Identify, 4] Four features of a CISC processor.","back":"Any 4: large set of complex instructions; variable-length instructions; multi-cycle instructions; many addressing modes; fewer registers; microprogrammed control unit; instructions access memory directly; emphasis on hardware."},{"front":"[Describe, 2] The use of pipelining in RISC processors.","back":"Several instructions processed simultaneously/concurrently, each at a different stage — increasing instruction throughput; each stage completes in one clock cycle (possible because RISC instructions are fixed-length/single-cycle)."},{"front":"[Complete, 4] The pipeline table rules (5 stages, 6 instructions).","back":"Stages IF ID OF IE WB; instruction 1 occupies cycles 1–5; each next instruction starts one cycle later (staircase); all 6 done in 10 cycles; no duplicate stage per column."},{"front":"[Outline, 3] Interrupt handling (RISC or CISC).","back":"Interrupt detected at start/end of a fetch–execute cycle; current program paused and register contents/status saved on the stack; ISR (interrupt service routine) executed; saved state restored and the program resumes."},{"front":"[Explain, 3] How pipelining affects interrupt handling.","back":"Several instructions are mid-pipeline when the interrupt arrives (extra complexity); usually all are discarded except the one at the write-back stage; the ISR runs; the pipeline restarts with the next instruction (alternative: drain the pipeline first)."},{"front":"[Describe, 2] SISD.","back":"Single Instruction Single Data: one processor (one control unit + memory) executes one instruction on one data item at a time — sequential execution."},{"front":"[Describe, 2] SIMD.","back":"Single Instruction Multiple Data: the same instruction is executed simultaneously on multiple different data streams by multiple processing elements (e.g. GPU pixel operations); suits pipelining/parallel hardware."},{"front":"[Describe, 2] MISD.","back":"Multiple Instruction Single Data: several processors perform different instructions on the SAME data stream, each working independently — rare; fault-tolerant/voting systems."},{"front":"[Describe, 2] MIMD.","back":"Multiple Instruction Multiple Data: many processors asynchronously/independently execute different instructions on different data — multi-core CPUs, clusters."},{"front":"[Outline, 3] Characteristics of massively parallel computers.","back":"Very large number of processors / networked computers; simultaneously performing coordinated computations on parts of one problem (collaborative processing); linked by a network infrastructure; communicating via a message(-passing) interface."},{"front":"[Outline, 2+2] Two benefits and two limitations of a virtual machine.","back":"Benefits: run multiple/different OSes on one machine; safe sandbox for testing software/malware; run legacy software; efficient hardware use/consolidation. Limitations: slower (translation overhead); host must be powerful; licence/administration costs; imperfect hardware emulation."},{"front":"[Explain, 3] Roles of host OS and guest OS with a VM.","back":"Host OS runs on the physical hardware and allocates real resources (CPU time, RAM, disk) to each VM; the guest OS runs inside the VM believing it has real hardware; the VM software/hypervisor translates guest requests to the host."},{"front":"Trap: 'State features of RISC' answered with comparisons?","back":"No — comparisons ('fewer than CISC') are penalised when features are asked; state the features plainly."},{"front":"Trap: the virtual machine / virtual memory mix-up?","back":"Virtual machine = software emulation of a computer running a guest OS. Virtual memory = OS memory management using disk. Confusing them scores zero."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

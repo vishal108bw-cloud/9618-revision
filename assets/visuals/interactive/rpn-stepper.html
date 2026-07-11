@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPN Stack Stepper</title>
+<style>
+  :root { --blue:#2563eb; --green:#16a34a; --amber:#d97706; --red:#dc2626; --ink:#1f2937; --mut:#64748b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui,'Segoe UI',sans-serif; color:var(--ink); background:transparent; padding:18px; }
+  h2 { font-size:1.2rem; margin-bottom:4px; }
+  p.sub { color:var(--mut); font-size:.85rem; margin-bottom:14px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+  input[type=text] { flex:1; min-width:220px; padding:9px 12px; font-size:1rem; border:2px solid #cbd5e1; border-radius:8px; font-family:ui-monospace,monospace; }
+  input[type=text]:focus { outline:none; border-color:var(--blue); }
+  button { padding:9px 16px; font-size:.92rem; font-weight:600; border:none; border-radius:8px; cursor:pointer; background:var(--blue); color:#fff; }
+  button.alt { background:#e2e8f0; color:var(--ink); }
+  button:disabled { opacity:.4; cursor:default; }
+  .presets button { background:#eff6ff; color:var(--blue); border:1.5px solid var(--blue); padding:6px 10px; font-size:.8rem; }
+  .stage { display:flex; gap:24px; flex-wrap:wrap; }
+  .tokens { flex:2; min-width:280px; }
+  .tokens .strip { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .tok { padding:8px 13px; border-radius:8px; border:2px solid #cbd5e1; font-family:ui-monospace,monospace; font-weight:700; font-size:1.05rem; background:#fff; }
+  .tok.done { opacity:.35; }
+  .tok.current { border-color:var(--amber); background:#fef3c7; transform:scale(1.12); }
+  .narr { background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:10px; padding:12px 14px; font-size:.92rem; min-height:110px; }
+  .narr b { color:var(--blue); }
+  .narr .op { color:var(--red); font-weight:700; }
+  .stackbox { flex:1; min-width:170px; text-align:center; }
+  .stackbox h3 { font-size:.85rem; letter-spacing:.06em; color:var(--mut); margin-bottom:8px; }
+  .well { border:3px solid var(--ink); border-top:none; border-radius:0 0 12px 12px; min-height:230px; width:130px; margin:0 auto; display:flex; flex-direction:column-reverse; padding:8px; gap:6px; }
+  .cell { background:#dbeafe; border:2px solid var(--blue); color:#1e3a8a; border-radius:7px; padding:8px 0; font-weight:800; font-family:ui-monospace,monospace; font-size:1.05rem; animation:pop .25s ease; }
+  .cell.newest { background:#dcfce7; border-color:var(--green); color:#14532d; }
+  @keyframes pop { from { transform:translateY(-14px); opacity:0; } to { transform:none; opacity:1; } }
+  .result { margin-top:10px; font-weight:800; color:var(--green); font-size:1.05rem; min-height:1.4em; }
+  .err { color:var(--red); font-weight:600; margin-top:8px; }
+</style>
+</head>
+<body>
+  <h2>RPN Stack Stepper</h2>
+  <p class="sub">Exactly the trace Paper 3 asks you to draw: push operands; on an operator pop two, apply, push the result. <b>Second value popped = left operand.</b></p>
+
+  <div class="row">
+    <input type="text" id="expr" value="5 2 - 5 4 + * 9 /" spellcheck="false" aria-label="RPN expression">
+    <button id="load">Load</button>
+    <button id="step">Step ▸</button>
+    <button id="auto" class="alt">Auto-play</button>
+    <button id="reset" class="alt">Reset</button>
+  </div>
+  <div class="row presets" id="presets"></div>
+
+  <div class="stage">
+    <div class="tokens">
+      <div class="strip" id="strip"></div>
+      <div class="narr" id="narr">Load an expression, then press <b>Step</b>.</div>
+      <div class="err" id="err"></div>
+    </div>
+    <div class="stackbox">
+      <h3>THE STACK</h3>
+      <div class="well" id="well"></div>
+      <div class="result" id="result"></div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  var tokens=[], idx=0, stack=[], playing=null;
+  var strip=document.getElementById('strip'), narr=document.getElementById('narr'),
+      well=document.getElementById('well'), result=document.getElementById('result'),
+      err=document.getElementById('err'), exprIn=document.getElementById('expr');
+  var presets=["5 2 - 5 4 + * 9 /","20 3 * 2 / 10 5 / *","7 3 + 2 8 * - 6 /","6 12 + 16 10 - / 18 *"];
+  var pbox=document.getElementById('presets');
+  presets.forEach(function(p){ var b=document.createElement('button'); b.textContent=p; b.onclick=function(){ exprIn.value=p; load(); }; pbox.appendChild(b); });
+
+  function load(){
+    stop(); err.textContent=''; result.textContent='';
+    var raw=exprIn.value.trim().split(/\s+/).filter(Boolean);
+    if(!raw.length){ err.textContent='Enter an RPN expression, tokens separated by spaces.'; return; }
+    for(var i=0;i<raw.length;i++){
+      if(!/^[-+*/^]$/.test(raw[i]) && isNaN(parseFloat(raw[i]))){ err.textContent='Bad token: '+raw[i]; return; }
+    }
+    tokens=raw; idx=0; stack=[];
+    render(); narr.innerHTML='Loaded. Reading <b>left to right</b> — press Step.';
+  }
+  function render(cur){
+    strip.innerHTML='';
+    tokens.forEach(function(t,i){
+      var d=document.createElement('div'); d.className='tok'+(i<idx?' done':'')+(i===cur?' current':'');
+      d.textContent=t; strip.appendChild(d);
+    });
+    well.innerHTML='';
+    stack.forEach(function(v,i){
+      var c=document.createElement('div'); c.className='cell'+(i===stack.length-1?' newest':'');
+      c.textContent=fmt(v); well.appendChild(c);
+    });
+  }
+  function fmt(v){ return (Math.round(v*1000)/1000).toString(); }
+  function step(){
+    err.textContent='';
+    if(!tokens.length){ load(); return; }
+    if(idx>=tokens.length){
+      if(stack.length===1){ result.textContent='ANSWER: '+fmt(stack[0]); narr.innerHTML='Finished — the single value left on the stack is the answer: <b>'+fmt(stack[0])+'</b>.'; }
+      else { err.textContent='Finished but the stack holds '+stack.length+' values — malformed RPN.'; }
+      stop(); return;
+    }
+    var t=tokens[idx];
+    if(/^[-+*/^]$/.test(t)){
+      if(stack.length<2){ err.textContent='Operator "'+t+'" needs two values on the stack — malformed RPN.'; stop(); return; }
+      var right=stack.pop(), left=stack.pop(), r;
+      switch(t){ case '+': r=left+right; break; case '-': r=left-right; break;
+                 case '*': r=left*right; break; case '/': r=left/right; break; case '^': r=Math.pow(left,right); }
+      stack.push(r);
+      narr.innerHTML='<span class="op">Operator '+t+'</span>: pop <b>'+fmt(right)+'</b> (first popped → RIGHT), pop <b>'+fmt(left)+'</b> (second popped → LEFT).<br>Apply: '+fmt(left)+' '+t+' '+fmt(right)+' = <b>'+fmt(r)+'</b> — push the result.';
+    } else {
+      var v=parseFloat(t); stack.push(v);
+      narr.innerHTML='<b>'+fmt(v)+'</b> is an operand — <b>push</b> it onto the stack.';
+    }
+    render(idx); idx++;
+    if(idx>=tokens.length && stack.length===1){ result.textContent='ANSWER: '+fmt(stack[0]); }
+  }
+  function stop(){ if(playing){ clearInterval(playing); playing=null; document.getElementById('auto').textContent='Auto-play'; } }
+  document.getElementById('load').onclick=load;
+  document.getElementById('step').onclick=step;
+  document.getElementById('reset').onclick=function(){ stop(); idx=0; stack=[]; result.textContent=''; err.textContent=''; render(); narr.innerHTML='Reset. Press <b>Step</b> to walk through again.'; };
+  document.getElementById('auto').onclick=function(){
+    if(playing){ stop(); return; }
+    if(!tokens.length) load();
+    this.textContent='Pause'; playing=setInterval(step,1100);
+  };
+  exprIn.addEventListener('keydown',function(e){ if(e.key==='Enter') load(); });
+  load();
+})();
+</script>
+</body>
+</html>

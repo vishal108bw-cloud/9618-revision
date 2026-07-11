@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 698" font-family="Segoe UI, system-ui, sans-serif">
+  <text x="450" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Mind Map · 18 Artificial Intelligence</text>
+<path d="M450,128 C 450,139 232.5,129 232.5,150" stroke="#2563eb" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,139 687.5,129 687.5,150" stroke="#16a34a" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,264 687.5,254 687.5,400" stroke="#d97706" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,284 232.5,274 232.5,440" stroke="#dc2626" stroke-width="2" fill="none" opacity="0.55"/>
+  <rect x="300" y="50" width="300" height="92" rx="30" fill="#134e4a"/>
+  <text x="450" y="86" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">18 · AI &amp;</text>
+  <text x="450" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ccfbf1">MACHINE LEARNING</text>
+
+  <rect x="20" y="150" width="425" height="268" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <foreignObject x="20" y="150" width="425" height="268">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#1e3a8a;margin:0 0 7px;letter-spacing:.01em">GRAPHS &amp; SEARCH (no code required)</div>
+      <div style="margin:0 0 4px;color:#334155">GRAPH: nodes/vertices + edges with WEIGHTS (cost/distance/time) — models relationships; ANNs are graphs too.</div><div style="margin:0 0 4px;color:#334155">DIJKSTRA: start 0 / rest ∞ → visit smallest unvisited → update neighbours → shortest paths to ALL nodes.</div><div style="margin:0 0 4px;color:#334155">A*: f = g + h — g actual cost so far, h HEURISTIC estimate to the goal → goal-directed, faster.</div><div style="margin:0 0 4px;color:#334155">Trace with working shown: updates, visited marks, final distances/path.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="150" width="425" height="228" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <foreignObject x="475" y="150" width="425" height="228">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#14532d;margin:0 0 7px;letter-spacing:.01em">MACHINE LEARNING — THE 4 CATEGORIES</div>
+      <div style="margin:0 0 4px;color:#334155">SUPERVISED — labelled input→output pairs.</div><div style="margin:0 0 4px;color:#334155">UNSUPERVISED — finds patterns on its own in unlabelled data.</div><div style="margin:0 0 4px;color:#334155">REINFORCEMENT — trial &amp; error, rewards/penalties, own experiences.</div><div style="margin:0 0 4px;color:#334155">DEEP — brain-like layered networks.</div><div style="margin:0 0 4px;color:#334155">Generic answers score 0 — use the category-specific vocabulary!</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="400" width="425" height="268" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <foreignObject x="475" y="400" width="425" height="268">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#78350f;margin:0 0 7px;letter-spacing:.01em">NEURAL NETWORKS &amp; DEEP LEARNING</div>
+      <div style="margin:0 0 4px;color:#334155">ANN: replicates the brain · INPUT / HIDDEN / OUTPUT layers · WEIGHTS on connections · training adjusts weights · decisions without explicit programming.</div><div style="margin:0 0 4px;color:#334155">DEEP = many hidden layers → finds patterns humans can’t · huge (often unlabelled) data · more layers + data = better results.</div><div style="margin:0 0 4px;color:#334155">Why use it: unstructured data, large data, nonlinear processing, hidden patterns.</div><div style="margin:0 0 4px;color:#334155">Needs big compute (GPUs — SIMD!).</div>
+    </div>
+  </foreignObject>
+
+  <rect x="20" y="440" width="425" height="228" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+  <foreignObject x="20" y="440" width="425" height="228">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#7f1d1d;margin:0 0 7px;letter-spacing:.01em">HOW LEARNING HAPPENS</div>
+      <div style="margin:0 0 4px;color:#334155">BACK PROPAGATION: output vs expected → error sent BACKWARDS through the layers → weights adjusted → repeat until error is minimal.</div><div style="margin:0 0 4px;color:#334155">REGRESSION: model relationships between variables to predict CONTINUOUS values (fit a line, minimise error).</div><div style="margin:0 0 4px;color:#334155">Multiple hidden layers → deep learning, more complex problems, better accuracy.</div>
+    </div>
+  </foreignObject>
+</svg>

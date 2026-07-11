@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15.1 Processors, Parallel &amp; VMs · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html" class="active">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Exam Notes</a> › 15.1 Processors, Parallel &amp; VMs</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">EXAM-READY · TOPIC 15.1</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">15.1 Processors, Parallel &amp; VMs</h1>
+  <div class="tested-banner"><span class="chip red">watch — gaps in rotation</span> <span><b>Tested:</b> Nov 2022, 2023–2024 (10 P3 papers). ABSENT 2021 and throughout 2025 — overdue on rotation logic.</span></div>
+  <div class="pill-row">
+    <a class="chip" href="../search.html#15.1" style="text-decoration:none">🔎 every past question on 15.1</a>
+    <a class="chip" href="../flashcards/exam-15-1.html" style="text-decoration:none">🃏 exam flashcards</a>
+  </div>
+  <article class="article"><p><strong>Frequency/weight:</strong> 10 of 19 P3 papers (52 primary marks), 3–8 marks — but <strong>nothing in 2021 or 2025</strong>, making this a strong candidate to return. Every sub-point has appeared at least once. New forms (Nov 2022): RISC-vs-CISC tick-box table [2]; VM describe+2 benefits+2 drawbacks as ONE 6-mark question.</p>
+<h2>How it&#39;s asked</h2>
+<ol>
+<li><strong>Identify n features of RISC / of CISC</strong> [2–4] — features, <em>not</em> comparisons.</li>
+<li><strong>Pipelining</strong>: describe its use in RISC [2]; <strong>complete the pipeline table</strong> [4].</li>
+<li><strong>Interrupts</strong>: outline handling [3]; explain <strong>pipelining&#39;s effect</strong> on it [3].</li>
+<li><strong>Flynn</strong>: describe features of SISD/SIMD/MISD/MIMD (usually a pair) [4].</li>
+<li><strong>Massively parallel computers</strong> — characteristics [3].</li>
+<li><strong>Virtual machines</strong>: benefits/limitations [4]; host vs guest OS roles [3].</li>
+</ol>
+<h2>Mark-point bank</h2>
+<p><strong>RISC features</strong> (any n): <strong>few/simple instructions</strong> (low number of formats); <strong>fixed-length</strong> instructions; <strong>single-cycle</strong> execution; <strong>few addressing modes</strong>; <strong>many general-purpose registers</strong>; <strong>hard-wired control unit</strong>; works well with <strong>pipelining</strong>; design emphasis on <strong>software/compiler</strong>; fewer transistors.
+<strong>CISC features</strong> (any n): <strong>many complex instructions</strong>; <strong>variable-length</strong>; <strong>multi-cycle</strong>; <strong>many addressing modes</strong>; <strong>fewer registers</strong>; <strong>microprogrammed control unit</strong>; instructions access memory directly; emphasis on <strong>hardware</strong>.</p>
+<p><strong>Pipelining (use in RISC)</strong> [2]: several instructions processed <strong>simultaneously/concurrently</strong>, each at a <strong>different stage</strong> → <strong>increases throughput</strong> (instructions completed per unit time); each stage completes in <strong>one clock cycle</strong>; possible <strong>because</strong> RISC instructions are fixed-length/single-cycle.</p>
+<p><strong>Pipeline table</strong> [4]: stages IF, ID, OF, IE, WB as rows; instructions staircase one cycle apart; first instruction spans cycles 1–5; <strong>6 instructions complete in 10 cycles</strong>; no stage duplicated in a column. Practise drawing it.</p>
+<p><strong>Interrupt handling (general)</strong> [3]: interrupt <strong>detected at start/end of a fetch–execute cycle</strong>; current program stopped and <strong>register contents/state saved on the stack</strong>; <strong>ISR</strong> executed; state <strong>restored</strong> and program resumes.
+<strong>Effect of pipelining</strong> [3]: several instructions are <strong>in the pipeline</strong> when the interrupt arrives → added complexity; typically <strong>all discarded except the instruction at write-back</strong>; ISR runs; pipeline <strong>refilled/restarts</strong> from the next instruction. (Alternative: let the pipeline drain first.)</p>
+<p><strong>Flynn&#39;s architectures</strong> [2 per type]:</p>
+<ul>
+<li><strong>SISD</strong>: <strong>one processor</strong>, one instruction on <strong>one data item</strong> at a time; <strong>sequential</strong>; single control+memory unit.</li>
+<li><strong>SIMD</strong>: <strong>same instruction</strong> on <strong>multiple data streams simultaneously</strong>; multiple processing elements; e.g. GPU/graphics.</li>
+<li><strong>MISD</strong>: <strong>different instructions on the same data stream</strong>; processors work on identical data independently; rare — fault-tolerant systems.</li>
+<li><strong>MIMD</strong>: <strong>multiple processors</strong> executing <strong>different instructions on different data</strong>, <strong>asynchronously/independently</strong>; multi-core/clusters.</li>
+</ul>
+<p><strong>Massively parallel computers</strong> [3]: <strong>large number of processors/networked computers</strong>; <strong>simultaneously</strong> performing <strong>coordinated/collaborative</strong> computations (parts of one problem); linked by <strong>network infrastructure</strong>; communicate via <strong>message-passing interface</strong>.</p>
+<p><strong>Virtual machine benefits</strong> (any 2, distinct): run <strong>multiple/different OSes</strong> on one machine; <strong>test software</strong> safely / sandbox from <strong>malware</strong>; run <strong>legacy</strong> software; <strong>server consolidation</strong> / efficient hardware use; easy backup/copy.
+<strong>VM limitations</strong> (any 2): <strong>slower</strong> — every hardware request translated / performance overhead; needs <strong>powerful host</strong>; extra <strong>licence/administration cost</strong>; imperfect hardware emulation.
+<strong>Host vs guest OS</strong> [3]: <strong>host</strong> runs on the <strong>physical hardware</strong> and <strong>allocates real resources</strong> (CPU/RAM/disk) to VMs; <strong>guest</strong> runs <strong>inside the VM</strong>, believing it controls real hardware; the <strong>VM software/hypervisor translates</strong> guest requests to the host.</p>
+<h2>Common mistakes (examiner-reported)</h2>
+<ul>
+<li>Writing RISC features as comparisons (&quot;fewer instructions <strong>than CISC</strong>&quot;) when asked to <em>state features</em> — state them plainly.</li>
+<li>Confusing <strong>virtual machines with virtual memory</strong> — costs all the marks.</li>
+<li>Benefits/limitations not distinct (two phrasings of &quot;runs many OSes&quot;).</li>
+<li>Pipeline table: adding extra cells per row, or first instruction not completing in 5 cycles.</li>
+<li>Interrupt+pipelining: vague &quot;it makes it harder&quot; without the discard-except-write-back mechanism.</li>
+</ul>
+</article>
+  <div class="sechead"><h2>Visuals for this topic</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/pipeline.svg" alt="Five-Stage Pipeline Timing"></div><div class="cap">Five-Stage Pipeline Timing</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/flynn.svg" alt="Flynn's Taxonomy Quadrants"></div><div class="cap">Flynn's Taxonomy Quadrants</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/virtual-machine.svg" alt="Virtual Machines: Host &amp; Guests"></div><div class="cap">Virtual Machines: Host &amp; Guests</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/interrupt-handling.svg" alt="Interrupt Handling (kernel)"></div><div class="cap">Interrupt Handling (kernel)</div></div></div>
+  <p style="margin-top:26px"><a class="btn solid" href="../search.html#15.1">See every past question on 15.1 →</a>
+     <a class="btn" style="border:1px solid var(--line)" href="../flashcards/exam-15-1.html">Drill the flashcards</a></p>
+  <div class="pager">
+    <a class="card" href="14-2-switching.html"><div class="dir">← Previous</div>14.2 Circuit &amp; Packet Switching</a>
+    <a class="card next" href="15-2-boolean.html"><div class="dir">Next →</div>15.2 Boolean Algebra &amp; Logic</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

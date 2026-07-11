@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam: 15.2 Boolean &amp; Logic · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Exam: 15.2 Boolean &amp; Logic</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Exam: 15.2 Boolean &amp; Logic</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">17 cards · exam answers</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../exam/15-2-boolean.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"[Write, 3] SOP from a truth table — the rule?","back":"One product term per row where output = 1 (input 1 → variable, 0 → negated); OR them all; do NOT simplify; marked per 2–3 correct products with no extras."},{"front":"[Complete, 3] Truth table for a circuit — where's the working mark?","back":"The intermediate gate columns (P, Q, R, S) are a separate mark; output column marked in half-table blocks. Always fill the working columns."},{"front":"[Complete, 2] K-map marking rule?","back":"Every cell filled 0 or 1; 2 marks all correct, 1 mark with a single error. Column/row order is Gray code: 00 01 11 10."},{"front":"[Draw, 2] Loop rules for optimal SOP?","back":"Rectangular groups of 1s sized 1/2/4/8; as large and as few as possible; loops may overlap and wrap edges/corners; never include a 0; every 1 covered."},{"front":"[Write, 2] Expression from K-map loops?","back":"One product per loop keeping only variables CONSTANT throughout it (1→variable, 0→negated); OR products; NO further simplification — must come straight from the loops."},{"front":"State De Morgan's laws.","back":"NOT(A+B) = NOT A . NOT B; NOT(A.B) = NOT A + NOT B — break the bar, flip the operator."},{"front":"[Write, 3] Simplify X.Y.Z + X.Ȳ.Z + X̄ showing laws.","back":"X.Z(Y+Ȳ) [distributive] = X.Z.1 [complement] = X.Z [identity] → X̄ + X.Z = X̄ + Z [redundancy]. Working marks (2) + answer (1)."},{"front":"Name six Boolean laws usable in working.","back":"De Morgan's, distributive, complement (A+Ā=1 / A.Ā=0), identity (A.1=A / A+0=A), null (A+1=1 / A.0=0), absorption (A+A.B=A), redundancy (A+Ā.B=A+B), idempotent, double negation."},{"front":"Half adder: outputs and expressions?","back":"Sum = A XOR B; Carry = A AND B. Adds two bits; cannot accept a carry-in."},{"front":"Full adder: inputs, construction, expressions?","back":"Inputs A, B, Cin; built from two half adders + an OR gate; Sum = A⊕B⊕Cin; Cout = A.B + Cin.(A⊕B); chained to add multi-bit numbers."},{"front":"[Draw, 4] An SR flip-flop circuit (asked Nov 2022).","back":"Two cross-coupled NAND or NOR gates: each gate has two separate inputs and one output; each output feeds back into the other gate's input; inputs labelled S and R (outputs Q and Q-bar). One mark per feature."},{"front":"[Complete, 3] SR flip-flop truth table + [State, 1] its purpose.","back":"S=1,R=0 → Q=1 (set); S=0,R=1 → Q=0 (reset); S=0,R=0 → unchanged (hold/store); S=1,R=1 → INVALID. Purpose: stores a single bit — a data storage element."},{"front":"[Describe, 2] JK flip-flop vs SR.","back":"JK adds a clock input (changes only on pulses) and fixes the invalid state: J=K=1 TOGGLES the output; J=1 set, K=1 reset, both 0 hold."},{"front":"[Describe, 2] Role of flip-flops as storage.","back":"Output depends on previous state, so each flip-flop stores ONE BIT; groups form registers (8 = one byte) and static RAM."},{"front":"Trap: simplifying when not asked?","back":"SOP from a table/circuit and the loop-derived K-map expression must NOT be simplified further; algebraic simplest form is only for its own question part."},{"front":"Trap: 'Show all stages' in algebra questions?","back":"Each transformation on its own line; skipped steps lose working marks even with the right final answer."},{"front":"[State+Write, 5] June 2021: unlabelled 3-input circuit, two outputs Y and Z. What's expected?","back":"Name it: FULL ADDER (3 inputs). Truth table with working columns. SOP for BOTH outputs, plus purposes: Y = Sum bit, Z = Carry output."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.3 Floating-Point · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html" class="active">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Exam Notes</a> › 13.3 Floating-Point</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">EXAM-READY · TOPIC 13.3</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">13.3 Floating-Point</h1>
+  <div class="tested-banner"><span class="chip green">high frequency</span> <span><b>Tested:</b> every session 2021–2025 (every P3 paper, usually Q1/Q2, 5–14 marks)</span></div>
+  <div class="pill-row">
+    <a class="chip" href="../search.html#13.3" style="text-decoration:none">🔎 every past question on 13.3</a>
+    <a class="chip" href="../flashcards/exam-13-3.html" style="text-decoration:none">🃏 exam flashcards</a>
+  </div>
+  <article class="article"><p><strong>Frequency/weight:</strong> in <strong>all 19 P3 papers 2021–2025</strong> (131 primary marks), almost always the opening question — 5–6 marks typically, up to <strong>14</strong> when the parts stack (June 2021). The single most predictable question in Paper 3.</p>
+<h2>How it&#39;s asked (five recurring forms)</h2>
+<ol>
+<li><strong>Denary → normalised FP</strong> (Calculate/Write, 3–4): positive or negative target, system stated (e.g. 10-bit mantissa + 6-bit exponent, two&#39;s complement both).</li>
+<li><strong>FP → denary</strong> (Calculate, 2–3): often a negative mantissa.</li>
+<li><strong>Normalise a given binary number</strong> (Write, 2): including small fractions needing a <strong>negative exponent</strong>.</li>
+<li><strong>Bit-allocation trade-off / largest value / why normalise</strong> (Describe/Outline, 2–3).</li>
+<li><strong>Problems</strong>: why a value can&#39;t be stored exactly / overflow / underflow (Explain/Describe, 2–3).</li>
+</ol>
+<h2>Method that earns the working marks</h2>
+<p><strong>Denary → FP</strong> (e.g. −102.75, 10+6):</p>
+<ol>
+<li><em>[working mark]</em> magnitude to binary seen: <code>1100110.11</code> (or the weighted-sum line <code>64+32+4+2+0.5+0.25</code>);</li>
+<li><em>[working mark]</em> exponent found: point moves 7 places → exponent 7 → <code>000111</code> (evidence of movement counts);</li>
+<li>mantissa mark: normalised, two&#39;s complement if negative — <code>0110011011</code> → flip+1 → <code>1001100101</code>;</li>
+<li>exponent mark: correct two&#39;s complement binary, padded to width.
+<strong>Layout matters</strong>: fill the mantissa/exponent boxes; pad mantissa on the RIGHT (fraction), exponent on the LEFT (integer).</li>
+</ol>
+<p><strong>FP → denary</strong>:</p>
+<ol>
+<li>exponent to denary first;</li>
+<li><em>[working mark]</em> apply it — show the point moving (e.g. <code>1.010110011 → 101011.0011</code>, &quot;×2⁵&quot;);</li>
+<li>evaluate two&#39;s complement (negate first for negatives, or −weighting on sign bit);</li>
+<li>answer mark: value with sign, fractional part exact (e.g. −20.8125). Fractions like 13/16 accepted.</li>
+</ol>
+<p><strong>Normalising small fractions</strong>: <code>0.0000001101…</code> → shift point RIGHT to <code>0.1101…</code> → exponent is <strong>negative</strong> (places shifted right = −n, two&#39;s complement it).</p>
+<h2>Mark-point bank (theory)</h2>
+<ul>
+<li><strong>Normalised form</strong> [2]: positive mantissa starts <code>01</code>; negative starts <code>10</code> (first two bits differ).</li>
+<li><strong>Why normalise</strong> [2]: <strong>maximum precision</strong> — no wasted leading (sign-copy) bits, most significant bits stored; <strong>single/unique representation</strong> of each value.</li>
+<li><strong>Bit reallocation</strong> [2–3]: more mantissa bits → <strong>more precision/accuracy</strong>; more exponent bits → <strong>greater range</strong>; one always costs the other (state both directions + trade-off).</li>
+<li><strong>Largest positive value</strong> [2]: mantissa <code>0111…1</code> + largest positive exponent <code>0111…1</code>; denary ≈ (1 − 2⁻⁽ᵐ⁻¹⁾) × 2^(2^(e−1)−1) — express in powers of 2 as asked.</li>
+<li><strong>Can&#39;t represent exactly / approximation</strong> [2–3]: binary fractions are sums of <strong>powers of 2</strong> (½, ¼, ⅛…); values like 0.2 are <strong>not</strong> such sums; only the <strong>nearest value</strong> is stored → <strong>rounding error</strong>; fixed number of bits limits precision → <strong>truncation / precision loss</strong> when more mantissa bits are needed than exist.</li>
+<li><strong>Overflow</strong> [2–3]: result <strong>larger than the largest representable value</strong> / exponent cannot be increased further; caused by e.g. <strong>multiplying two very large numbers</strong>; consequence: crash/error/wrong value.</li>
+<li><strong>Underflow — when it occurs</strong> [2] (Nov 2022): <strong>following an arithmetic/logical operation</strong>, the result is <strong>too small to be represented</strong> in the available bits / exponent at its most negative; often becomes 0 → later errors.</li>
+<li><strong>Integer that can&#39;t be stored exactly</strong> [3] (June 2021, &quot;why can&#39;t 513 be stored?&quot;): 513 = <code>1000000001</code> needs <strong>11 bits</strong> (incl. sign) but the mantissa holds 10 → LSB truncated (reference the max storable, 511-ish) / mantissa overflow. <strong>The fix</strong> [2]: <strong>reallocate bits — increase the mantissa</strong> (e.g. 11/12 bits) at the exponent&#39;s expense, same total bits.</li>
+<li><strong>Normalise an already-stored value</strong> [2–3]: shift the mantissa left until it starts 01/10, <strong>subtract the shift count from the exponent</strong> (value unchanged: doubling mantissa ↔ halving multiplier). &quot;Why isn&#39;t it normalised?&quot; [1]: the first two mantissa bits are the same.</li>
+<li><strong>Consequence + justification form</strong> (Nov 2021): consequence = precision/accuracy reduced; justification = original needs N bits, only M available, least-significant bits truncated.</li>
+</ul>
+<h2>Common mistakes (examiner-reported)</h2>
+<ul>
+<li><strong>No working shown</strong> — the conversion marks are working marks; a bare answer can&#39;t earn them.</li>
+<li>Negative conversions: forgetting the two&#39;s complement of the <em>mantissa</em> (not the whole pattern including exponent).</li>
+<li>Mantissa padded on the wrong side; exponent not two&#39;s-complemented when negative.</li>
+<li>Answering &quot;loss of precision&quot; questions without the chain: needs N bits → only M available → LSBs <strong>truncated</strong> → precision lost.</li>
+<li>Confusing &quot;0.2 can&#39;t be stored&quot; (representation limit) with &quot;not enough mantissa bits&quot; (width limit) — different questions, different answers.</li>
+</ul>
+<h2>Drill set (do these cold)</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>System</th>
+<th>Answer check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>+113.75 → FP</td>
+<td>10+6</td>
+<td>M <code>0111000111</code> E <code>000111</code></td>
+</tr>
+<tr>
+<td>−96.75 → FP</td>
+<td>10+6</td>
+<td>M <code>1001110101</code> E <code>000111</code></td>
+</tr>
+<tr>
+<td>M <code>0101011000</code> E <code>000101</code> → denary</td>
+<td>10+6</td>
+<td>+21.5</td>
+</tr>
+<tr>
+<td>Normalise <code>0.0000001110</code></td>
+<td>12+4</td>
+<td>M <code>011100000000</code> E <code>1010</code> (−6)</td>
+</tr>
+</tbody></table>
+</article>
+  <div class="sechead"><h2>Visuals for this topic</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/fp-numberline.svg" alt="FP Range: Overflow &amp; Underflow"></div><div class="cap">FP Range: Overflow &amp; Underflow</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/fp-conversion.svg" alt="Denary → Normalised FP Procedure"></div><div class="cap">Denary → Normalised FP Procedure</div></div></div>
+  <p style="margin-top:26px"><a class="btn solid" href="../search.html#13.3">See every past question on 13.3 →</a>
+     <a class="btn" style="border:1px solid var(--line)" href="../flashcards/exam-13-3.html">Drill the flashcards</a></p>
+  <div class="pager">
+    <a class="card" href="13-2-files-hashing.html"><div class="dir">← Previous</div>13.2 File Organisation &amp; Hashing</a>
+    <a class="card next" href="14-1-protocols.html"><div class="dir">Next →</div>14.1 Protocols &amp; TCP/IP</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam: 18.1 AI · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Exam: 18.1 AI</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Exam: 18.1 AI</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">21 cards · exam answers</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../exam/18-1-ai.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"[Match] Supervised learning — its matching description?","back":"Enables learning by mapping an input to an output based on example input–output pairs."},{"front":"[Match] Unsupervised learning — its matching description?","back":"Enables learning by allowing the process to discover patterns on its own that were previously undetected."},{"front":"[Match] Reinforcement learning — its matching description?","back":"Enables learning in an interactive environment by trial and error, using rewards/penalties and its own experiences."},{"front":"[Match] Deep learning — its matching description?","back":"Simulates the data-processing capabilities of the human brain to make decisions (layered neural networks)."},{"front":"[Explain, 3] Deep Learning — the specific mark points.","back":"Finds hidden patterns undetectable to humans; algorithms structured in LAYERS (input/hidden/output) creating an artificial neural network; learns/decides on its own from large quantities of (often unlabelled) data; more hidden layers → more success."},{"front":"[Explain, 3] Reinforcement Learning — the specific mark points.","back":"Learns by trial and error in an interactive environment; feedback as rewards and punishments; uses its own experiences/actions to improve."},{"front":"[Explain, 4] Supervised vs unsupervised learning.","back":"Supervised: labelled data / known example input-output pairs / learns the mapping to predict new outputs. Unsupervised: unlabelled data / no known outputs / discovers structure, patterns or clusters by itself."},{"front":"[Explain, 4] Artificial neural network.","back":"Simulates the functioning of a biological brain; key component of machine learning; layered — input, hidden, output nodes; WEIGHTS on connections between nodes; weights adjusted through training to improve results; self-learning — improves with more data; more hidden layers → more complex capability."},{"front":"[Describe, 4] Back propagation of errors.","back":"Output from a training input is compared with the expected/target output; the error is calculated; error information is transmitted BACKWARDS through the network layers; weights are adjusted (in proportion to their contribution) to reduce the error; repeated until the error is minimised."},{"front":"[Describe, 2] Regression methods in ML. (⚠ untested in sample)","back":"Statistical techniques modelling relationships between variables to PREDICT CONTINUOUS values — e.g. linear regression fits a line/function by minimising prediction error."},{"front":"[Describe, 2] Purpose of a graph in an AI system.","back":"Represents the problem as nodes/vertices joined by (weighted) edges — costs like distance/time — so search algorithms (A*, Dijkstra) can find optimal routes/solutions."},{"front":"[State, 2] Purpose of the A* and Dijkstra algorithms.","back":"To find the optimal / shortest / most cost-effective route between nodes in a (weighted) graph, based on distance/cost/time."},{"front":"[Outline, 2] Difference between A* and Dijkstra.","back":"Dijkstra expands by actual cost from the start (g) alone — shortest paths to ALL nodes; A* adds a heuristic estimate to the goal (h), expanding by f = g + h — goal-directed, usually examining fewer nodes."},{"front":"[Calculate, 5] Dijkstra trace — what working earns the 3 working marks?","back":"Initialisation shown (start = 0, others ∞); node values being UPDATED as shorter routes found; visited nodes marked / at least one route calculation and one comparison of alternative routes. Final distances table = 2 more marks."},{"front":"[Calculate, 5] A* trace — table format?","back":"Rows: start node → destination node with g (cost so far), h (heuristic), f = g + h; expand the lowest-f node each step; final row states the complete path (Begin → … → End)."},{"front":"Trap: generic answers to 'Explain deep/reinforcement learning'?","back":"Statements true of all AI ('learns from data') score nothing — the category-specific vocabulary (hidden layers/ANN; rewards/trial-and-error) carries the marks."},{"front":"Do you ever write code for graphs or these algorithms?","back":"No — syllabus explicitly excludes writing algorithms to set up/search graphs; you trace and explain."},{"front":"[Explain, 4] How ANNs enable machine learning. (Nov 2021)","back":"Replicate how human brains work; weights assigned to each connection; data enters the input layer and is analysed at each hidden layer (characteristics extracted); training repeats many times; decisions made without explicit programming; back propagation corrects errors."},{"front":"[State, 1] Why multiple hidden layers? (Nov 2021)","back":"Enables deep learning / more complex problems require more layers / improves accuracy of results."},{"front":"[Outline, 2] Reasons FOR USING deep learning. (Nov 2022)","back":"Good with unstructured data; outperforms other methods on large data sizes; nonlinear processing; identifies hidden patterns humans can't see."},{"front":"[Explain, 3] The use of graphs to aid AI. (June 2021)","back":"ANNs can be represented as graphs; graphs give structure to relationships between nodes; AI problems can be solved as path-finding in a graph; algorithms (A*, Dijkstra's) and ML methods (back propagation, regression) operate over graphs."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

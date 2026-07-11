@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Searching, Sorting &amp; Big O · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › Searching, Sorting &amp; Big O</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 12 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">Searching, Sorting &amp; Big O</h1>
+  <div class="pill-row"><span class="chip">syllabus 19.1</span>
+    <a class="chip" href="../flashcards/learn-searching-sorting.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><p><em>(All code in VB. In Paper 4 you must write these from scratch without built-in Sort/IndexOf functions.)</em></p>
+<h2>Linear search</h2>
+<p>Check each element in turn until the target is found or the array ends. Works on <strong>any</strong> array — sorted or not.</p>
+<pre><code class="language-vb">Function LinearSearch(Data() As Integer, ToFind As Integer) As Integer
+    For i As Integer = 0 To Data.Length - 1
+        If Data(i) = ToFind Then
+            Return i          &#39; found: return the index
+        End If
+    Next
+    Return -1                 &#39; not found
+End Function
+</code></pre>
+<p>Variant that <strong>counts occurrences</strong> instead of returning the first index: replace the <code>Return i</code> with <code>Count += 1</code> and return <code>Count</code> at the end.</p>
+<h2>Binary search</h2>
+<p><strong>Precondition: the array must be sorted.</strong> Repeatedly halve the search area:</p>
+<ol>
+<li>Look at the <strong>middle</strong> element of the current range.</li>
+<li>Equal to the target? Found. Target bigger? Discard the lower half. Smaller? Discard the upper half.</li>
+<li>Repeat on the remaining half until found or the range is empty (pointers cross) → not found.</li>
+</ol>
+<pre><code class="language-vb">Function BinarySearch(Data() As Integer, ToFind As Integer) As Integer
+    Dim First As Integer = 0
+    Dim Last As Integer = Data.Length - 1
+    While First &lt;= Last
+        Dim Mid As Integer = (First + Last) \ 2
+        If Data(Mid) = ToFind Then
+            Return Mid
+        ElseIf Data(Mid) &lt; ToFind Then
+            First = Mid + 1        &#39; discard lower half
+        Else
+            Last = Mid - 1         &#39; discard upper half
+        End If
+    End While
+    Return -1                      &#39; pointers crossed: not in array
+End Function
+</code></pre>
+<p>What each piece is doing, and why:</p>
+<ul>
+<li><code>First</code> and <code>Last</code> mark the edges of the region that <em>could still contain</em> the target. At the start that&#39;s the whole array; every pass shrinks it.</li>
+<li><code>Mid = (First + Last) \ 2</code> finds the middle <strong>index</strong> of the current region (integer division, because indexes are whole numbers).</li>
+<li>The comparison uses <code>Data(Mid)</code> — the <strong>element at</strong> the middle — never <code>Mid</code> itself. <code>Mid</code> is just a position; the value living there is what we compare with the target.</li>
+<li>If the middle element is <em>smaller</em> than the target, then the target (if present) must be to the right — so we can throw away the middle <em>and everything left of it</em> in one move: <code>First = Mid + 1</code>. The <code>+1</code> matters: we already know <code>Mid</code> isn&#39;t the answer, so the region shouldn&#39;t include it.</li>
+<li>If the pointers <strong>cross</strong> (<code>First &gt; Last</code>), the region has shrunk to nothing — every possible position has been ruled out, so the value isn&#39;t there. That&#39;s why the loop condition is <code>First &lt;= Last</code> and why −1 is only returned <em>after</em> the loop.</li>
+</ul>
+<p><strong>A second exam shape — the REPEAT/flag version (Nov 2022).</strong> Same algorithm, different plumbing: instead of a WHILE loop that exits on crossed pointers, a REPEAT loop runs until an <code>Exit</code> flag is set — either because the value was found or because <code>Upper &lt; Lower</code> proved it absent. The mid-point line there was <code>Mid ← Lower + (Upper − Lower + 1) DIV 2</code> — algebraically the same middle, just computed as &quot;Lower plus half the width&quot;. If a completion question hands you this variant, don&#39;t fight it: fill the gaps in <em>its</em> style (initialise <code>Upper</code>, test <code>Upper &lt; Lower</code> for &quot;does not exist&quot;, move <code>Lower ← Mid + 1</code> / <code>Upper ← Mid − 1</code>, set the flag on find, <code>UNTIL Exit</code>).</p>
+<p>Recursive version — same logic, bounds as parameters:</p>
+<pre><code class="language-vb">Function RecBinarySearch(Data() As Integer, First As Integer, Last As Integer, ToFind As Integer) As Integer
+    If First &gt; Last Then Return -1                  &#39; base case: empty range
+    Dim Mid As Integer = (First + Last) \ 2
+    If Data(Mid) = ToFind Then
+        Return Mid                                   &#39; base case: found
+    ElseIf Data(Mid) &lt; ToFind Then
+        Return RecBinarySearch(Data, Mid + 1, Last, ToFind)
+    Else
+        Return RecBinarySearch(Data, First, Mid - 1, ToFind)
+    End If
+End Function
+</code></pre>
+<p>Classic errors (straight from examiner reports): comparing <code>Mid</code> itself with the target instead of <code>Data(Mid)</code>; forgetting the crossed-pointer exit; returning −1 even after a find.</p>
+<p><strong>Performance:</strong> each comparison halves the candidates → about <strong>log₂(n)</strong> comparisons for n items (1,000,000 items ≈ 20 comparisons). Doubling n adds just <em>one</em> comparison. Strictly, O(log n) describes the <strong>worst case</strong> — the unlucky run where the target is found on the very last halving or isn&#39;t there at all; on a lucky day the first middle element is the target. Big O always describes the guarantee, not the luck.</p>
+<h2>Bubble sort</h2>
+<p>Repeatedly sweep through the array comparing <strong>adjacent pairs</strong> and swapping when out of order — the largest value &quot;bubbles&quot; to the end each pass.</p>
+<pre><code class="language-vb">Sub BubbleSort(Data() As Integer)
+    Dim Temp As Integer
+    For i As Integer = 0 To Data.Length - 2                  &#39; passes
+        For j As Integer = 0 To Data.Length - 2 - i          &#39; shrinking sweep
+            If Data(j) &gt; Data(j + 1) Then                    &#39; ascending order
+                Temp = Data(j)
+                Data(j) = Data(j + 1)
+                Data(j + 1) = Temp
+            End If
+        Next
+    Next
+End Sub
+</code></pre>
+<p>Efficient variant: keep a <code>Swapped</code> flag; if a whole pass makes <strong>no swaps</strong> the array is sorted — stop early.</p>
+<pre><code class="language-vb">Sub BubbleSortFlagged(Data() As Integer)
+    Dim Swapped As Boolean = True
+    Dim Limit As Integer = Data.Length - 2
+    While Swapped
+        Swapped = False
+        For j As Integer = 0 To Limit
+            If Data(j) &gt; Data(j + 1) Then
+                Dim Temp As Integer = Data(j)
+                Data(j) = Data(j + 1)
+                Data(j + 1) = Temp
+                Swapped = True
+            End If
+        Next
+        Limit -= 1
+    End While
+End Sub
+</code></pre>
+<p>(For descending order, flip the comparison to <code>&lt;</code>.)</p>
+<h2>Insertion sort</h2>
+<p>Grow a sorted region on the left. Take the next unsorted value, <strong>shift</strong> larger sorted values right, <strong>insert</strong> it into its gap — how most people sort playing cards.</p>
+<pre><code class="language-vb">Sub InsertionSort(Data() As Integer)
+    For Index As Integer = 1 To Data.Length - 1
+        Dim Value As Integer = Data(Index)     &#39; value to insert
+        Dim Position As Integer = Index - 1
+        While Position &gt;= 0 AndAlso Data(Position) &gt; Value
+            Data(Position + 1) = Data(Position)   &#39; shift right
+            Position -= 1
+        End While
+        Data(Position + 1) = Value             &#39; drop into the gap
+    Next
+End Sub
+</code></pre>
+<p>The reasoning behind each line:</p>
+<ul>
+<li>The outer loop starts at index <strong>1</strong>, not 0, because a one-element region (just <code>Data(0)</code>) is already sorted by definition — there&#39;s nothing to insert the first element <em>into</em>.</li>
+<li><code>Value = Data(Index)</code> <strong>copies the value out first</strong>. This is essential, not cosmetic: the shifting that follows will overwrite <code>Data(Index)</code>, so if we hadn&#39;t saved the value, it would be destroyed by its own insertion process.</li>
+<li>The WHILE condition does two jobs at once: <code>Position &gt;= 0</code> stops us walking off the left end of the array, and <code>Data(Position) &gt; Value</code> stops us as soon as we meet something that&#39;s allowed to stay to our left. Both must hold to keep shifting.</li>
+<li><code>Data(Position + 1) = Data(Position)</code> copies a sorted element one place <strong>right</strong> — opening up a gap that moves leftwards as the loop runs.</li>
+<li>When the loop stops, <code>Position</code> sits on the first element <em>not</em> bigger than Value (or at −1 if Value is the smallest so far) — so the gap is at <code>Position + 1</code>, and that&#39;s exactly where Value is dropped.</li>
+</ul>
+<p>One P3 twist worth practising (June 2021, 6 marks): sorting <strong>parallel arrays</strong> — scores in one array, names in a 2D array — where every shift and the final insertion must move <em>all</em> the associated pieces of data together (<code>Score</code>, <code>Name(x,1)</code>, <code>Name(x,2)</code>), each with its own temporary copy. The algorithm is unchanged; there&#39;s just more luggage to carry per move. Forgetting to move one of the companion arrays is the classic slip.</p>
+<h2>How data affects sort performance</h2>
+<p>Two named factors (both syllabus wording):</p>
+<ol>
+<li><strong>Initial order</strong> — nearly-sorted data: insertion sort ≈ n comparisons (best case); flagged bubble sort exits after one pass. Reverse-ordered data is the worst case for both (~n²).</li>
+<li><strong>Number of items</strong> — comparisons grow with n² for both sorts: double the data ⇒ roughly 4× the work.</li>
+</ol>
+<h2>Big O notation</h2>
+<p>Big O describes <strong>how time (or space) grows as the input size n grows</strong> — the <em>shape</em> of the growth, ignoring constants. It lets you compare algorithms independent of hardware.</p>
+<table>
+<thead>
+<tr>
+<th>Big O</th>
+<th>Name</th>
+<th>Growth feel</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O(1)</td>
+<td>constant</td>
+<td>same time regardless of n</td>
+<td>hashing to an address; stack push/pop</td>
+</tr>
+<tr>
+<td>O(log n)</td>
+<td>logarithmic</td>
+<td>doubling n adds one step</td>
+<td><strong>binary search</strong></td>
+</tr>
+<tr>
+<td>O(n)</td>
+<td>linear</td>
+<td>double n, double time</td>
+<td><strong>linear search</strong>; traversing a list</td>
+</tr>
+<tr>
+<td>O(n log n)</td>
+<td>linearithmic</td>
+<td></td>
+<td>good sorts (merge sort)</td>
+</tr>
+<tr>
+<td>O(n²)</td>
+<td>quadratic</td>
+<td>double n, 4× time</td>
+<td><strong>bubble sort, insertion sort</strong></td>
+</tr>
+</tbody></table>
+<pre><code>time ▲                                        . O(n²)
+     │                                  .
+     │                            .          _ O(n)
+     │                      .          _
+     │                .          _
+     │          .           _         ____________ O(log n)
+     │    . _______________________________________ O(1)
+     └────────────────────────────────────────▶ n
+</code></pre>
+<p><strong>Space complexity</strong> works the same way for memory: all four algorithms above are O(1) extra space (they work in place); a recursive binary search is O(log n) space (stack frames).</p>
+<p><strong>The comparison sentence to internalise:</strong> linear search is O(n) — time grows in step with the number of items and works on unsorted data; binary search is O(log n) — time grows logarithmically (barely) as items grow, but the data must already be sorted. For large n, binary search wins massively; for one search of small/unsorted data, sorting first may cost more than a linear scan.</p>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/19-computational-thinking.svg" alt="19 Computational Thinking"></div><div class="cap">19 Computational Thinking</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/binary-search.svg" alt="Binary Search Algorithm"></div><div class="cap">Binary Search Algorithm</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/bubble-sort.svg" alt="Bubble Sort (flagged)"></div><div class="cap">Bubble Sort (flagged)</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/insertion-sort.svg" alt="Insertion Sort"></div><div class="cap">Insertion Sort</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-searching-sorting.html">Practise the Searching, Sorting & Big O flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="artificial-intelligence.html"><div class="dir">← Previous</div>Artificial Intelligence: Graphs, Search, ML &amp; Neural Networks</a>
+    <a class="card next" href="adts.html"><div class="dir">Next →</div>Abstract Data Types</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

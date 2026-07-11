@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam: 16.2 Translation, BNF &amp; RPN · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Exam: 16.2 Translation, BNF &amp; RPN</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Exam: 16.2 Translation, BNF &amp; RPN</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">20 cards · exam answers</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../exam/16-2-translation.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"[Describe, 4] Executing a program with an interpreter.","back":"Reads ONE statement at a time; analyses/checks it and executes it immediately; no translated version produced or saved; stops and reports at an erroneous statement (previous lines already ran); loop bodies re-analysed every iteration."},{"front":"[Explain, 4] Lexical analysis.","back":"Source read character by character and converted into TOKENS (keywords, identifiers, operators, constants); whitespace and comments removed; identifiers entered into the SYMBOL TABLE; invalid symbols reported."},{"front":"[Explain, 4] Syntax analysis.","back":"The token stream is parsed/checked against the GRAMMAR rules of the language; a parse tree is built; rule violations produce syntax errors; symbol-table checks (undeclared identifiers, type mismatches)."},{"front":"[State/Outline, 2] Code generation. (⚠ untested in sample)","back":"The parse tree/intermediate code is converted into machine/object code; memory addresses are allocated to variables."},{"front":"[Outline, 2] Optimisation.","back":"Improves the code to run faster and/or use less memory WITHOUT changing its behaviour — removing redundant instructions, pre-computing constant expressions, moving loop-invariant code out of loops."},{"front":"Order the four compilation stages.","back":"Lexical analysis → syntax analysis → code generation → optimisation."},{"front":"[Write] BNF for 'one or more letters'.","back":"<word> ::= <letter> | <letter><word> — repetition is expressed by RECURSION."},{"front":"[Write] BNF for 'a word optionally followed by one digit'.","back":"<variable> ::= <word> | <word><digit> — optional parts = list both alternatives."},{"front":"[State, 1+1] Valid/invalid answers must include…","back":"The verdict AND a reason referencing the broken/satisfied rule ('invalid — ? is not in the symbol set / the digit must come before the symbol')."},{"front":"[Draw, 3–4] Syntax diagram mark points.","back":"Correct first element; repetition loop where required; optional bypass path where required; correct structure — name, boxes, arrows in AND out."},{"front":"[Give, 2] Why RPN is used for expression evaluation.","back":"No brackets or precedence rules needed — the operator order is unambiguous from position; can be evaluated in a single left-to-right pass using a stack."},{"front":"[Explain, 3] How a stack evaluates RPN.","back":"Read left to right; PUSH each operand; on an operator POP the top two values, apply it (second-popped OP first-popped), PUSH the result; repeat — the final single value is the answer."},{"front":"In RPN evaluation, the second value popped is the…?","back":"LEFT operand. Crucial for − and /: 5 2 − means 5−2."},{"front":"[Write] (7+3)−(2*8) in RPN?","back":"7 3 + 2 8 * −"},{"front":"[Write] RPN 'a b − c d + *' in infix?","back":"(a − b) * (c + d)"},{"front":"[Show, 4] What earns the stack-trace marks?","back":"Every state shown: each operand pushed, each operator's pop-pop-apply-push collapse; roughly one mark per correctly shown stage — skipping states loses marks."},{"front":"Hand method: infix → RPN?","back":"Fully bracket the expression respecting precedence; move each operator to immediately after its bracketed pair; remove brackets."},{"front":"Trap: interpreter described as 'translates the program first'?","back":"Wrong — an interpreter produces NO translated version; it analyses and executes statement by statement."},{"front":"[Identify, 2] Lexical and syntax analysis are two compilation stages — the other two?","back":"Code generation and optimisation. (Nov 2022)"},{"front":"[Match, 4] Compilation-stage matching — the distractor to leave out?","back":"'Directly executing instructions written in a scripting language' — that's interpretation, not a compilation stage. Code generation = converting the intermediate representation into executable form."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

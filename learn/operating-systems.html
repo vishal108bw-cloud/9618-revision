@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating Systems: Resources, Processes, Scheduling &amp; Memory · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › Operating Systems: Resources, Processes, Scheduling &amp; Memory</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 8 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">Operating Systems: Resources, Processes, Scheduling &amp; Memory</h1>
+  <div class="pill-row"><span class="chip">syllabus 16.1</span>
+    <a class="chip" href="../flashcards/learn-operating-systems.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><h2>What an OS is for</h2>
+<p>An operating system sits between hardware and everything else, doing two headline jobs:</p>
+<p><strong>1. Maximising the use of resources.</strong> The CPU, RAM and I/O devices are scarce; the OS keeps them all as busy as possible — while one process waits for a disk read, another gets the CPU; RAM is shared out and reclaimed; devices are queued and buffered. Idle hardware is wasted money.</p>
+<p><strong>2. Hiding the complexity of the hardware.</strong> Through its interfaces the OS presents simple abstractions:</p>
+<ul>
+<li>a <strong>GUI</strong>: click an icon instead of issuing device commands;</li>
+<li><strong>files and folders</strong> instead of disk sectors;</li>
+<li><strong>drivers</strong> so software need not know each printer&#39;s electronics;</li>
+<li><strong>APIs/system calls</strong> so a program says &quot;write to this file&quot; rather than programming the disk controller;</li>
+<li><strong>memory addresses that look private and contiguous</strong> (virtual memory) rather than scattered physical RAM.</li>
+</ul>
+<h2>Processes and multi-tasking</h2>
+<p>A <strong>process</strong> is a program that has been loaded into memory and is being executed (program + its current state: registers, counter, allocated memory). <strong>Multi-tasking</strong> means the computer appears to run several processes <strong>at the same time</strong>; on one core this is an illusion produced by switching the CPU between processes very quickly (time slicing). The OS makes this work by <strong>scheduling</strong> — sharing processor time and resources fairly, efficiently and without clashes.</p>
+<h3>The three process states</h3>
+<pre><code>                 dispatched (scheduler gives CPU)
+        READY ────────────────────────────▶ RUNNING
+          ▲  ◀──────────────────────────────  │
+          │      time slice expires /         │
+          │      pre-empted by interrupt      │ requests I/O /
+          │                                   │ waits for event
+          │                                   ▼
+          └───────────────────────────── BLOCKED
+                 I/O completes (&quot;event occurs&quot;)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Running</strong></td>
+<td>currently has the CPU, executing instructions</td>
+</tr>
+<tr>
+<td><strong>Ready</strong></td>
+<td>able to run, waiting only for the CPU (in the ready queue)</td>
+</tr>
+<tr>
+<td><strong>Blocked</strong></td>
+<td>cannot run until some event occurs (e.g. disk read completes, input arrives)</td>
+</tr>
+</tbody></table>
+<p>Legal transitions and their causes (favourite exam detail):</p>
+<ul>
+<li>Running → Ready: <strong>time slice expires</strong>, or a <strong>higher-priority process pre-empts</strong> (via interrupt).</li>
+<li>Running → Blocked: process <strong>requests I/O</strong> / must wait for an event.</li>
+<li>Blocked → Ready: the awaited <strong>event completes</strong> (it does <em>not</em> jump straight to Running).</li>
+<li>Ready → Running: the <strong>scheduler dispatches</strong> it.</li>
+</ul>
+<h3>Scheduling — why and how</h3>
+<p><strong>Why schedule?</strong> More processes than processors; the OS must decide who runs next to keep the CPU busy, give every process a fair share, prioritise urgent work, ensure acceptable response times, and prevent starvation (a process never getting time).</p>
+<p><strong>Low-level scheduling routines:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>How it works</th>
+<th>Character</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>First Come First Served (FCFS)</strong></td>
+<td>queue in arrival order; each process runs to completion (or until blocked)</td>
+<td>simple, fair by arrival; one long job delays everyone behind it (<strong>non-pre-emptive</strong>)</td>
+</tr>
+<tr>
+<td><strong>Shortest Job First (SJF)</strong></td>
+<td>pick the waiting process with the <strong>shortest total estimated run time</strong>; runs to completion</td>
+<td>minimises average waiting time; needs time estimates; long jobs can starve (<strong>non-pre-emptive</strong>)</td>
+</tr>
+<tr>
+<td><strong>Shortest Remaining Time (SRT)</strong></td>
+<td>pre-emptive SJF: if a new arrival&#39;s remaining time is shorter than the running process&#39;s remaining time, it <strong>takes over</strong></td>
+<td>best response for short jobs; long jobs starve worse; more switching overhead (<strong>pre-emptive</strong>)</td>
+</tr>
+<tr>
+<td><strong>Round Robin (RR)</strong></td>
+<td>each process gets a fixed <strong>time slice (quantum)</strong> in turn; unfinished processes go to the back of the ready queue</td>
+<td>every process gets regular turns — fair, good response in interactive systems; overhead of frequent context switches (<strong>pre-emptive</strong>)</td>
+</tr>
+</tbody></table>
+<h3>The kernel as interrupt handler</h3>
+<p>The <strong>kernel</strong> is the core of the OS, permanently in memory. Interrupts are how the outside world (and the clock) get the OS&#39;s attention, and they drive low-level scheduling:</p>
+<ol>
+<li>A device/clock/program raises an <strong>interrupt signal</strong>; the kernel receives it.</li>
+<li>The kernel <strong>compares its priority</strong> with what&#39;s currently running.</li>
+<li>If it must be serviced now, the CPU switches to <strong>kernel mode</strong>; the <strong>state of the interrupted process (register contents, PC) is saved</strong> on the kernel stack.</li>
+<li>The kernel uses the <strong>interrupt dispatch table</strong> to find and run the right <strong>Interrupt Service Routine (ISR)</strong>.</li>
+<li>Afterwards the saved state is <strong>restored</strong> — or the <strong>scheduler may now choose a different process</strong> (this is exactly how a time-slice clock interrupt enforces round robin).</li>
+</ol>
+<h2>Memory management</h2>
+<p>Many processes must share RAM, and their total demands usually exceed it.</p>
+<h3>Paging</h3>
+<ul>
+<li>Virtual (logical) memory and physical RAM are divided into <strong>fixed-size</strong> blocks: <strong>pages</strong> (logical) and <strong>frames</strong> (physical), same size.</li>
+<li>Any page can go in any free frame — no need to be contiguous. A <strong>page table</strong> per process maps page → frame.</li>
+<li><strong>Internal fragmentation</strong> possible (last page rarely exactly full).</li>
+<li>Invisible to the programmer (division is physical, by size).</li>
+</ul>
+<h3>Segmentation</h3>
+<ul>
+<li>The program&#39;s logical address space is divided into <strong>variable-size segments</strong> matching its <strong>logical structure</strong> (code, stack, data, a procedure…).</li>
+<li>A logical address is <strong>segment number + offset</strong>; a <strong>segment map table</strong> holds each segment&#39;s base physical address (and length).</li>
+<li>Segments are loaded into memory during execution; being variable-sized they can cause <strong>external fragmentation</strong> (gaps between segments).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Paging</th>
+<th>Segmentation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Block size</td>
+<td>fixed (e.g. 4 KB)</td>
+<td>variable</td>
+</tr>
+<tr>
+<td>Division reflects</td>
+<td>physical convenience</td>
+<td>logical program structure</td>
+</tr>
+<tr>
+<td>Address</td>
+<td>page number + offset</td>
+<td>segment number + offset</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>page table</td>
+<td>segment map table</td>
+</tr>
+<tr>
+<td>Fragmentation</td>
+<td>internal</td>
+<td>external</td>
+</tr>
+<tr>
+<td>Visible to programmer</td>
+<td>no</td>
+<td>can be</td>
+</tr>
+</tbody></table>
+<h3>Virtual memory</h3>
+<p>When RAM is insufficient for all running processes, the OS uses <strong>disk as an extension of RAM</strong>:</p>
+<ul>
+<li>only the pages a process <strong>currently needs</strong> are kept in RAM; the rest live in a <strong>swap area on disk</strong>;</li>
+<li>when a process touches a page not in RAM (<strong>page fault</strong>), the OS <strong>swaps it in</strong>, if necessary <strong>swapping out</strong> a page chosen by a <strong>page-replacement policy</strong> (e.g. the least-recently-used page, or first-in first-out);</li>
+<li>benefit: programs larger than physical RAM can run, and more processes can be resident at once — better CPU utilisation.</li>
+</ul>
+<h3>Disk thrashing</h3>
+<p>The failure mode of virtual memory:</p>
+<ul>
+<li>as RAM fills, pages are swapped in and out <strong>more and more frequently</strong>;</li>
+<li>a page swapped out may be needed again <strong>almost immediately</strong> (page fault → swap → page fault…);</li>
+<li>disk access is <em>orders of magnitude</em> slower than RAM, so the disk head moves constantly;</li>
+<li>past the <strong>thrash point</strong>, the computer spends <strong>more time swapping pages than executing</strong> — everything crawls or freezes.</li>
+</ul>
+<p>Cures: more RAM, fewer simultaneous processes, better replacement policy.</p>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/process-states.svg" alt="Process States &amp; Transitions"></div><div class="cap">Process States &amp; Transitions</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/virtual-memory.svg" alt="Virtual Memory, Paging &amp; Thrashing"></div><div class="cap">Virtual Memory, Paging &amp; Thrashing</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/16-system-software.svg" alt="16 System Software"></div><div class="cap">16 System Software</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/interrupt-handling.svg" alt="Interrupt Handling (kernel)"></div><div class="cap">Interrupt Handling (kernel)</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-operating-systems.html">Practise the Operating Systems: Resources, Processes, Scheduling & Memory flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="boolean-logic.html"><div class="dir">← Previous</div>Boolean Algebra, Logic Circuits, K-Maps &amp; Flip-Flops</a>
+    <a class="card next" href="translation.html"><div class="dir">Next →</div>Translation Software: Interpreters, Compilation, BNF &amp; RPN</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

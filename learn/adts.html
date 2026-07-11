@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abstract Data Types · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › Abstract Data Types</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 13 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">Abstract Data Types</h1>
+  <div class="pill-row"><span class="chip">syllabus 19.1</span>
+    <a class="chip" href="../flashcards/learn-adts.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><h2>What an ADT is</h2>
+<p>An <strong>Abstract Data Type</strong> is a collection of data together with the <strong>set of operations allowed on it</strong> — defined by <em>behaviour</em>, not by implementation. &quot;A stack&quot; promises push/pop/LIFO; whether it&#39;s built on an array, a linked list or objects is an implementation choice. That is why the syllabus says ADTs can be <strong>implemented from other ADTs or built-in types</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>ADT</th>
+<th>Discipline</th>
+<th>Core operations</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Stack</strong></td>
+<td>LIFO — last in, first out</td>
+<td>push, pop, (peek), isEmpty/isFull</td>
+</tr>
+<tr>
+<td><strong>Queue</strong></td>
+<td>FIFO — first in, first out</td>
+<td>enqueue, dequeue, isEmpty/isFull</td>
+</tr>
+<tr>
+<td><strong>Linked list</strong></td>
+<td>ordered chain via pointers</td>
+<td>insert, delete, find, traverse</td>
+</tr>
+<tr>
+<td><strong>Binary tree</strong></td>
+<td>hierarchical, ordered</td>
+<td>insert, find, traverse</td>
+</tr>
+<tr>
+<td><strong>Dictionary</strong></td>
+<td>key → value pairs</td>
+<td>add, look up by key, remove</td>
+</tr>
+<tr>
+<td><strong>Graph</strong></td>
+<td>many-to-many relationships</td>
+<td>(described, not coded)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Stack (LIFO)</h2>
+<p>One accessible end (the <strong>top</strong>). Push adds at the top; pop removes from the top. Uses: undo histories, the <strong>call stack</strong> (see Recursion), expression evaluation (see RPN), backtracking.</p>
+<p><strong>Array implementation</strong> — an array plus a <strong>TopPointer</strong> (index of the last item; −1 when empty):</p>
+<pre><code class="language-vb">Dim Stack(29) As Integer
+Dim TopOfStack As Integer = -1          &#39; -1 = empty
+
+Function Push(Item As Integer) As Boolean
+    If TopOfStack = Stack.Length - 1 Then
+        Return False                     &#39; full — cannot push
+    End If
+    TopOfStack += 1
+    Stack(TopOfStack) = Item
+    Return True
+End Function
+
+Function Pop() As Integer
+    If TopOfStack = -1 Then
+        Return -999                      &#39; empty — sentinel/error value
+    End If
+    Dim Item As Integer = Stack(TopOfStack)
+    TopOfStack -= 1
+    Return Item
+End Function
+</code></pre>
+<p>Walk through what each piece is <em>for</em>, because every line maps to a mark in P4:</p>
+<ul>
+<li><code>TopOfStack = -1</code> at the start. Why −1 and not 0? Because 0 is a real array index — if the pointer started at 0, an empty stack and a one-item stack would look identical. −1 is deliberately <em>outside</em> the array: &quot;there is no top item yet&quot;.</li>
+<li><strong>Push guard</strong>: <code>If TopOfStack = Stack.Length - 1</code> asks &quot;is the top already sitting on the last slot?&quot; If yes, there is physically nowhere to put another item — pushing anyway would overwrite memory beyond the array (a crash in most languages). So we refuse, and <em>return</em> False so the caller knows the push failed rather than silently losing data.</li>
+<li><strong>Push order</strong>: increment <strong>then</strong> store. The pointer must first move to the fresh empty slot; only then is <code>Stack(TopOfStack)</code> the right place to write. Storing first would overwrite the current top item.</li>
+<li><strong>Pop guard</strong>: <code>TopOfStack = -1</code> means nothing has been pushed (or everything has been popped) — there is no value to return, so we return a sentinel the caller can recognise as &quot;empty&quot;, not a real datum.</li>
+<li><strong>Pop order</strong>: read <strong>then</strong> decrement — the mirror image of push. We copy out the top value while the pointer still points at it, then step the pointer down. Note the popped value isn&#39;t erased from the array — it doesn&#39;t need to be, because the pointer now says that slot is free; the next push will simply overwrite it. The pointer <em>is</em> the truth about what&#39;s in the stack.</li>
+</ul>
+<h2>Queue (FIFO)</h2>
+<p>Two accessible ends: join at the <strong>tail/rear</strong>, leave from the <strong>head/front</strong>. Uses: print queues, keyboard buffers, process scheduling — anywhere order of arrival must be respected. (Why a queue, not a stack, for print jobs: jobs should print in the order submitted; a stack would print the newest first and could starve the first job.)</p>
+<p><strong>Linear queue</strong> on an array — HeadPointer, TailPointer, and usually a count:</p>
+<pre><code class="language-vb">Dim Queue(49) As String
+Dim HeadPointer As Integer = -1     &#39; index of first item (-1 = empty)
+Dim TailPointer As Integer = -1     &#39; index of last item
+
+Function Enqueue(Item As String) As Boolean
+    If TailPointer = Queue.Length - 1 Then Return False   &#39; full
+    TailPointer += 1
+    Queue(TailPointer) = Item
+    If HeadPointer = -1 Then HeadPointer = 0              &#39; first item
+    Return True
+End Function
+
+Function Dequeue() As String
+    If HeadPointer = -1 OrElse HeadPointer &gt; TailPointer Then
+        Return &quot;EMPTY&quot;                                     &#39; nothing to remove
+    End If
+    Dim Item As String = Queue(HeadPointer)
+    HeadPointer += 1
+    Return Item
+End Function
+</code></pre>
+<p>Look at what the two pointers are actually doing. <code>TailPointer</code> only ever moves <em>forward</em> as items join; <code>HeadPointer</code> only ever moves <em>forward</em> as items leave. Nothing is ever shuffled — dequeuing doesn&#39;t slide the remaining items down (that would cost time proportional to the queue length). Instead the &quot;front of the queue&quot; is simply <em>wherever HeadPointer says it is</em>. The <code>If HeadPointer = -1 Then HeadPointer = 0</code> line in Enqueue handles one special moment: the very first item to arrive must also become the front, because until then there was no front at all.</p>
+<p>Weakness: because both pointers only move forward, dequeued slots at the front are never reused — the queue &quot;walks off&quot; the end of the array and reports full even when it&#39;s almost empty.</p>
+<p><strong>Circular queue</strong> fixes this: when a pointer steps past the last index, it <strong>wraps around</strong> to 0, so the freed slots at the front get reused — the array behaves like a ring rather than a strip. The wrap is done with MOD arithmetic: <code>(Pointer + 1) Mod Size</code> gives <code>Pointer + 1</code> everywhere except at the last index, where it gives 0. One new problem appears though: with both pointers free to lap each other, <code>Head = Tail</code> could mean <em>completely empty</em> or <em>completely full</em> — the pointers alone can no longer tell you which. That&#39;s why the implementation carries a <strong>NumberItems</strong> count: full is <code>NumberItems = Size</code>, empty is <code>NumberItems = 0</code>, unambiguous.</p>
+<pre><code class="language-vb">Dim CQueue(19) As Integer
+Dim Head As Integer = 0
+Dim Tail As Integer = -1
+Dim NumberItems As Integer = 0
+
+Function CEnqueue(Item As Integer) As Boolean
+    If NumberItems = CQueue.Length Then Return False       &#39; full
+    Tail = (Tail + 1) Mod CQueue.Length                    &#39; wrap!
+    CQueue(Tail) = Item
+    NumberItems += 1
+    Return True
+End Function
+
+Function CDequeue() As Integer
+    If NumberItems = 0 Then Return -1                      &#39; empty
+    Dim Item As Integer = CQueue(Head)
+    Head = (Head + 1) Mod CQueue.Length                    &#39; wrap!
+    NumberItems -= 1
+    Return Item
+End Function
+</code></pre>
+<p><strong>Stack vs queue</strong> (compare/contrast): stack has one accessible end and one moving pointer, LIFO; queue has two accessible ends and two pointers, FIFO; both hold sequences of items and vary in length.</p>
+<hr>
+<h2>Linked list</h2>
+<p>A chain of <strong>nodes</strong>, each holding <strong>data + a pointer to the next node</strong>. A <strong>start/head pointer</strong> finds the first node; the last node&#39;s pointer is <strong>null</strong> (−1 in array form, <code>Nothing</code> in VB objects).</p>
+<pre><code> Head ──▶ [ data | ● ]──▶ [ data | ● ]──▶ [ data | ✕ ]      ✕ = null
+</code></pre>
+<p>Why choose it over an array (justification question): a linked list is <strong>dynamic</strong> — grows/shrinks as needed, no fixed capacity; <strong>insertion/deletion just re-aim pointers</strong> (no shuffling of elements); memory allocated per node. An array is <strong>static</strong>, fixed-size, but gives <strong>direct index access</strong> which a list lacks (must walk from the head).</p>
+<p><strong>Object implementation</strong> (P4 style — the &quot;pointer&quot; is an object reference):</p>
+<pre><code class="language-vb">Class Node
+    Private TheData As Integer
+    Private NextNode As Node                 &#39; reference = pointer
+    Public Sub New(d As Integer)
+        TheData = d
+        NextNode = Nothing
+    End Sub
+    Public Function GetData() As Integer
+        Return TheData
+    End Function
+    Public Function GetNextNode() As Node
+        Return NextNode
+    End Function
+    Public Sub SetNextNode(n As Node)
+        NextNode = n
+    End Sub
+End Class
+
+Class LinkedList
+    Private HeadNode As Node = Nothing
+
+    Public Sub InsertAtHead(d As Integer)
+        Dim NewNode As New Node(d)
+        NewNode.SetNextNode(HeadNode)        &#39; new node points at old head
+        HeadNode = NewNode                   &#39; head now points at new node
+    End Sub
+
+    Public Function Find(target As Integer) As Node   &#39; find = walk the chain
+        Dim Current As Node = HeadNode
+        While Current IsNot Nothing
+            If Current.GetData() = target Then Return Current
+            Current = Current.GetNextNode()
+        End While
+        Return Nothing
+    End Function
+
+    Public Function Remove(target As Integer) As Boolean
+        If HeadNode Is Nothing Then Return False          &#39; empty list
+        If HeadNode.GetData() = target Then               &#39; special case: head
+            HeadNode = HeadNode.GetNextNode()
+            Return True
+        End If
+        Dim Prev As Node = HeadNode
+        Dim Cur As Node = HeadNode.GetNextNode()
+        While Cur IsNot Nothing
+            If Cur.GetData() = target Then
+                Prev.SetNextNode(Cur.GetNextNode())       &#39; bypass the node
+                Return True
+            End If
+            Prev = Cur
+            Cur = Cur.GetNextNode()
+        End While
+        Return False                                       &#39; not found
+    End Function
+
+    Public Function Traverse() As String
+        Dim s As String = &quot;&quot;
+        Dim Cur As Node = HeadNode
+        While Cur IsNot Nothing
+            s &amp;= Cur.GetData().ToString() &amp; &quot; &quot;
+            Cur = Cur.GetNextNode()
+        End While
+        Return s.Trim()
+    End Function
+End Class
+</code></pre>
+<p>Insertion in the middle mirrors removal: walk to the position, then <code>NewNode.SetNextNode(Prev.GetNextNode())</code> <strong>before</strong> <code>Prev.SetNextNode(NewNode)</code> — re-aim the new node first or the rest of the chain is lost.</p>
+<p><strong>Array implementation with a free list</strong> (P3/P4 pattern): a 2D array (or array of records) with Data and Pointer columns; <strong>FirstNode</strong> points to the start of the used chain, <strong>FirstEmpty/FreePtr</strong> to the start of the chain of unused cells. Inserting takes a cell from the free list and splices it in; deleting returns the cell to the free list. Null pointer = −1.</p>
+<p>Why bother keeping a chain of <em>empty</em> cells? Because without one, the program would have to scan the array hunting for a free slot every time it inserts — and it would have no way to reuse the holes left by deletions. The free list turns &quot;find me somewhere to put this&quot; into a single step: take the cell <code>FreePtr</code> points at. It&#39;s the same linked-list idea, just applied to the empty space. (Nov 2022 asked exactly this as an &quot;explain how you could improve this structure&quot; question — the expected answer was <em>add a free-list pointer so unused/deleted cells can be reused</em>.)</p>
+<p><strong>Parallel-arrays variant</strong> (Nov 2022): instead of one array of records, the list is sometimes split across <strong>two ordinary 1D arrays</strong> — say <code>Flower()</code> holding the data and <code>NextPointer()</code> holding, for each index, the index of the <em>next</em> item. <code>HeadPointer</code> gives the starting index, and the terminator may be 0 rather than −1 (the paper defines it — read carefully). The mechanics are identical: to walk the list you repeatedly do <code>Pointer ← NextPointer(Pointer)</code>; to <strong>delete</strong> an item you don&#39;t touch its data at all — you just re-aim the <em>previous</em> item&#39;s pointer past it. That&#39;s why exam tables ask you to fill in new pointer values after deletions: the answer is always &quot;each surviving node points to the next surviving node in order, last one points to the terminator&quot;, and the deleted rows simply become unreachable.</p>
+<hr>
+<h2>Binary tree</h2>
+<p>Each node holds data and <strong>two pointers: left and right</strong>. In an <strong>ordered binary search tree</strong>: everything in the left subtree &lt; node &lt; everything in the right subtree.</p>
+<pre><code>            36                 insert 41:  41&gt;36 → right;  41&gt;40? no, 41&gt;40 → …
+           /  \                walk left/right comparing until a null slot is found
+         12    40
+        /  \     \
+       3   15     66
+</code></pre>
+<p><strong>Inserting</strong> (always at a leaf): start at the root; go <strong>left if the new value is smaller, right if greater-or-equal</strong>; repeat until the pointer you&#39;d follow is null; attach there and set the <strong>parent&#39;s pointer</strong>.</p>
+<p><strong>Finding</strong>: same walk — smaller? go left; greater? go right; equal? found; null? absent. Each step discards a whole subtree, so a balanced tree finds in ~log₂ n steps (this is binary search as a data structure).</p>
+<p><strong>Object implementation</strong> (nodes reference nodes):</p>
+<pre><code class="language-vb">Class TreeNode
+    Public Data As Integer
+    Public LeftNode As TreeNode = Nothing
+    Public RightNode As TreeNode = Nothing
+    Public Sub New(d As Integer)
+        Data = d
+    End Sub
+End Class
+
+Class Tree
+    Private Root As TreeNode = Nothing
+
+    Public Sub Insert(d As Integer)
+        Dim NewNode As New TreeNode(d)
+        If Root Is Nothing Then
+            Root = NewNode
+            Return
+        End If
+        Dim Cur As TreeNode = Root
+        While True
+            If d &lt; Cur.Data Then
+                If Cur.LeftNode Is Nothing Then
+                    Cur.LeftNode = NewNode : Return
+                End If
+                Cur = Cur.LeftNode
+            Else
+                If Cur.RightNode Is Nothing Then
+                    Cur.RightNode = NewNode : Return
+                End If
+                Cur = Cur.RightNode
+            End If
+        End While
+    End Sub
+
+    &#39; in-order traversal outputs the data in ascending order
+    Public Sub OutputInOrder(n As TreeNode)
+        If n Is Nothing Then Return
+        OutputInOrder(n.LeftNode)          &#39; 1. all of the left subtree
+        Console.WriteLine(n.Data)         &#39; 2. the node itself
+        OutputInOrder(n.RightNode)         &#39; 3. all of the right subtree
+    End Sub
+End Class
+</code></pre>
+<h3>The three traversals — visiting every node</h3>
+<p>A traversal is a systematic way of visiting <em>every</em> node in a tree exactly once. All three standard traversals are recursive, and they differ only in <strong>when the current node is visited</strong> relative to its two subtrees. The names tell you: <em>pre</em> = node first, <em>in</em> = node in the middle, <em>post</em> = node last.</p>
+<table>
+<thead>
+<tr>
+<th>Traversal</th>
+<th>Order of work</th>
+<th>Output for the tree above (36,12,40,3,15,41)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Pre-order</strong></td>
+<td><strong>node</strong>, then left subtree, then right subtree</td>
+<td>36, 12, 3, 15, 40, 41</td>
+</tr>
+<tr>
+<td><strong>In-order</strong></td>
+<td>left subtree, then <strong>node</strong>, then right subtree</td>
+<td>3, 12, 15, 36, 40, 41 — <strong>ascending!</strong></td>
+</tr>
+<tr>
+<td><strong>Post-order</strong></td>
+<td>left subtree, then right subtree, then <strong>node</strong></td>
+<td>3, 15, 12, 41, 40, 36</td>
+</tr>
+</tbody></table>
+<p>Why does in-order come out sorted? Because the tree&#39;s own rule is &quot;smaller things live down the left, bigger things down the right&quot; — so visiting everything on the left before the node, and everything on the right after it, reads the values back in exactly the order the rule stored them. That&#39;s the favourite exam fact.</p>
+<p>Post-order was examined in Paper 4 (Nov 2022, 7 marks), so it deserves real code, not just a name. Compare it with the in-order version — the <em>only</em> difference is where the <code>Console.WriteLine</code> sits:</p>
+<pre><code class="language-vb">Public Sub PostOrder(n As TreeNode)
+    If n Is Nothing Then Return        &#39; base case: fell off the tree — nothing to do
+    PostOrder(n.LeftNode)              &#39; 1. finish the ENTIRE left subtree first
+    PostOrder(n.RightNode)             &#39; 2. then the ENTIRE right subtree
+    Console.WriteLine(n.Data)          &#39; 3. only now output this node
+End Sub
+</code></pre>
+<p>Reading the recursion: each call says &quot;I will not announce myself until both of my subtrees have completely finished announcing themselves.&quot; So the root — which every other node sits beneath — is always printed <strong>last</strong> in post-order (and <strong>first</strong> in pre-order). A useful self-check in the exam: post-order ends with the root; pre-order starts with it.</p>
+<p><strong>Array implementation</strong>: an array of records/rows <code>LeftPtr | Data | RightPtr</code>, a RootPtr, a FreePtr for the next unused row, −1 for null. Searching walks indices instead of references — same comparisons, so <code>n.LeftNode</code> becomes <code>ArrayNodes(Current, 0)</code> and &quot;is it null?&quot; becomes &quot;= −1?&quot;.</p>
+<hr>
+<h2>Implementing one ADT from another</h2>
+<p>The syllabus point: describe stack, queue, linked list, dictionary, binary tree and show how each can be built from arrays/other ADTs.</p>
+<ul>
+<li><strong>Stack = array + top pointer</strong> (above), or a linked list where push/pop happen at the head.</li>
+<li><strong>Queue = array + two pointers</strong>, or a linked list adding at the tail, removing at the head.</li>
+<li><strong>Queue from two stacks</strong> (exam classic): to enqueue into stack-based queue — pop everything from stack 1 onto stack 2 (order reverses), push the new item, pop everything back. One reversal cancels the other, so the earliest item is always on top of stack 1 for dequeue.</li>
+<li><strong>Binary tree = array of node records</strong> or linked objects (above).</li>
+<li><strong>Dictionary = two parallel arrays (keys/values)</strong>, an array of key–value records, or a <strong>hash table</strong> for O(1) lookup.</li>
+</ul>
+<h2>Dictionary</h2>
+<p>An ADT of <strong>key → value pairs</strong>: look data up <strong>by key</strong>, not by position (a phone book: name → number). Operations: add(key,value), lookup(key), remove(key). Keys are unique.</p>
+<pre><code class="language-vb">&#39; Built-in generic dictionary
+Dim PhoneBook As New Dictionary(Of String, String)
+PhoneBook.Add(&quot;Ana&quot;, &quot;01223 456789&quot;)
+If PhoneBook.ContainsKey(&quot;Ana&quot;) Then Console.WriteLine(PhoneBook(&quot;Ana&quot;))
+
+&#39; Or from scratch: parallel arrays + linear search on the key array,
+&#39; or a hash table (next) for direct access.
+</code></pre>
+<h2>Hash table</h2>
+<p>A dictionary implemented for <strong>speed</strong>: an array where an item&#39;s position is <strong>computed from its key</strong> by a <strong>hash function</strong> (<code>key MOD tableSize</code>). Lookup = re-hash the key and go straight there — <strong>O(1)</strong> instead of searching.</p>
+<p><strong>Collisions</strong> (two keys, same index) are handled exactly as in hashed files: <strong>linear probing</strong> (next free slot), a separate <strong>overflow area</strong>, or <strong>chaining</strong> (each slot holds a list). When reading, if the key at the hashed slot doesn&#39;t match, continue with the same strategy until match or provable absence.</p>
+<pre><code class="language-vb">Structure Record
+    Dim Key As Integer
+    Dim Data As String
+End Structure
+
+Dim HashTable(199) As Record         &#39; initialise all keys to -1 = empty
+
+Function Hash(Key As Integer) As Integer
+    Return Key Mod 200
+End Function
+
+Sub Insert(R As Record)
+    Dim Index As Integer = Hash(R.Key)
+    While HashTable(Index).Key &lt;&gt; -1          &#39; collision: linear probe
+        Index = (Index + 1) Mod 200
+    End While
+    HashTable(Index) = R
+End Sub
+
+Function Lookup(Key As Integer) As String
+    Dim Index As Integer = Hash(Key)
+    Dim Start As Integer = Index
+    While HashTable(Index).Key &lt;&gt; -1
+        If HashTable(Index).Key = Key Then Return HashTable(Index).Data
+        Index = (Index + 1) Mod 200
+        If Index = Start Then Exit While       &#39; wrapped fully round
+    End While
+    Return &quot;Not found&quot;
+End Function
+</code></pre>
+<h2>Graph (as an ADT)</h2>
+<p>A graph stores <strong>nodes/vertices and the edges connecting them</strong> (optionally weighted/directed) — the right ADT whenever relationships are <strong>many-to-many</strong> and don&#39;t fit a hierarchy: road/rail networks, social networks (&quot;friends&quot; links), computer networks, web page links, game maps.</p>
+<p>Key features to name: set of vertices; set of edges (pairs of vertices); optional weights/costs on edges; directed or undirected. Typical implementations (awareness only): <strong>adjacency matrix</strong> (2D array of edge weights) or <strong>adjacency list</strong> (each node&#39;s list of neighbours). <em>You never write graph code in this syllabus</em> — you justify choosing a graph and use it with Dijkstra/A*.</p>
+<h2>Choosing the right ADT (design instinct)</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Reverse/undo, most-recent-first, nested returns</td>
+<td>stack</td>
+</tr>
+<tr>
+<td>First-come-first-served fairness</td>
+<td>queue</td>
+</tr>
+<tr>
+<td>Frequent insertions/deletions mid-sequence, unknown size</td>
+<td>linked list</td>
+</tr>
+<tr>
+<td>Sorted data with fast search AND fast insertion</td>
+<td>binary tree</td>
+</tr>
+<tr>
+<td>Lookup by key</td>
+<td>dictionary / hash table</td>
+</tr>
+<tr>
+<td>Many-to-many relationships, routes</td>
+<td>graph</td>
+</tr>
+</tbody></table>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/stack-queue.svg" alt="Stack vs Queue on Arrays"></div><div class="cap">Stack vs Queue on Arrays</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/circular-queue.svg" alt="Circular Queue Wrap-Around"></div><div class="cap">Circular Queue Wrap-Around</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/linked-list.svg" alt="Linked List: Objects &amp; Free-List Array"></div><div class="cap">Linked List: Objects &amp; Free-List Array</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/binary-tree.svg" alt="Ordered Binary Tree + Array of Records"></div><div class="cap">Ordered Binary Tree + Array of Records</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/hash-table.svg" alt="Hashing &amp; Collision Resolution"></div><div class="cap">Hashing &amp; Collision Resolution</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/19-computational-thinking.svg" alt="19 Computational Thinking"></div><div class="cap">19 Computational Thinking</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/choose-adt.svg" alt="Decision: Which ADT?"></div><div class="cap">Decision: Which ADT?</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-adts.html">Practise the Abstract Data Types flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="searching-sorting.html"><div class="dir">← Previous</div>Searching, Sorting &amp; Big O</a>
+    <a class="card next" href="recursion.html"><div class="dir">Next →</div>Recursion</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Binary Tree Builder</title>
+<style>
+  :root { --blue:#2563eb; --green:#16a34a; --amber:#d97706; --red:#dc2626; --ink:#1f2937; --mut:#64748b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui,'Segoe UI',sans-serif; color:var(--ink); background:transparent; padding:18px; }
+  h2 { font-size:1.2rem; margin-bottom:4px; }
+  p.sub { color:var(--mut); font-size:.85rem; margin-bottom:14px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  input[type=text] { width:230px; padding:9px 12px; font-size:1rem; border:2px solid #cbd5e1; border-radius:8px; font-family:ui-monospace,monospace; }
+  input[type=text]:focus { outline:none; border-color:var(--blue); }
+  button { padding:9px 16px; font-size:.92rem; font-weight:600; border:none; border-radius:8px; cursor:pointer; background:var(--blue); color:#fff; }
+  button.alt { background:#e2e8f0; color:var(--ink); }
+  .narr { background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:10px; padding:11px 14px; font-size:.92rem; margin-bottom:12px; min-height:52px; }
+  .narr b { color:var(--blue); }
+  svg { width:100%; height:auto; display:block; }
+  .flex { display:flex; gap:20px; flex-wrap:wrap; }
+  .treewrap { flex:2.2; min-width:320px; }
+  .side { flex:1; min-width:230px; }
+  table { border-collapse:collapse; width:100%; font-family:ui-monospace,monospace; font-size:.85rem; }
+  th,td { border:1.5px solid #cbd5e1; padding:5px 8px; text-align:center; }
+  th { background:#eff6ff; color:#1e3a8a; }
+  .trav { margin-top:12px; font-size:.9rem; }
+  .trav b { color:var(--green); }
+</style>
+</head>
+<body>
+  <h2>Ordered Binary Tree Builder</h2>
+  <p class="sub">Type a number and insert: smaller → left, greater-or-equal → right, always attached at a leaf. Watch the exam's array-of-records build itself alongside.</p>
+
+  <div class="row">
+    <input type="text" id="val" placeholder="number (or list: 36 12 40 3)" aria-label="value to insert">
+    <button id="ins">Insert</button>
+    <button id="demo" class="alt">Demo: 36 12 40 3 15 41</button>
+    <button id="clear" class="alt">Clear</button>
+  </div>
+  <div class="narr" id="narr">Insert your first value — it becomes the <b>root</b>.</div>
+
+  <div class="flex">
+    <div class="treewrap"><svg id="svg" viewBox="0 0 640 420" aria-label="binary tree drawing"></svg></div>
+    <div class="side">
+      <table id="tbl">
+        <thead><tr><th>Idx</th><th>Left</th><th>Data</th><th>Right</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="trav" id="ptrs"></div>
+      <div class="trav" id="trav"></div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  var nodes=[]; // {data,left,right} indices, -1 null
+  var narr=document.getElementById('narr'), svg=document.getElementById('svg'),
+      tbody=document.querySelector('#tbl tbody'), trav=document.getElementById('trav'),
+      ptrs=document.getElementById('ptrs'), input=document.getElementById('val');
+
+  function insert(v){
+    var n={data:v,left:-1,right:-1};
+    if(!nodes.length){ nodes.push(n); narr.innerHTML='<b>'+v+'</b> is the first value → it becomes the <b>root</b> (index 0).'; return; }
+    var cur=0, path=[];
+    while(true){
+      var c=nodes[cur];
+      if(v < c.data){
+        path.push(v+' &lt; '+c.data+' → left');
+        if(c.left===-1){ c.left=nodes.length; nodes.push(n);
+          narr.innerHTML=path.join(' · ')+' · left pointer is null → <b>attach here</b>; parent '+c.data+"'s LeftPtr ← "+(nodes.length-1)+'.'; return; }
+        cur=c.left;
+      } else {
+        path.push(v+' ≥ '+c.data+' → right');
+        if(c.right===-1){ c.right=nodes.length; nodes.push(n);
+          narr.innerHTML=path.join(' · ')+' · right pointer is null → <b>attach here</b>; parent '+c.data+"'s RightPtr ← "+(nodes.length-1)+'.'; return; }
+        cur=c.right;
+      }
+    }
+  }
+
+  // layout: in-order x positions, depth = y
+  function layout(){
+    var pos={}, x=0;
+    function walk(i,d){
+      if(i===-1) return;
+      walk(nodes[i].left,d+1);
+      pos[i]={x:x++,y:d};
+      walk(nodes[i].right,d+1);
+    }
+    if(nodes.length) walk(0,0);
+    return pos;
+  }
+  function draw(){
+    var pos=layout(), W=640, pad=40, count=Object.keys(pos).length||1;
+    var maxD=0; for(var k in pos) maxD=Math.max(maxD,pos[k].y);
+    var xs=function(p){ return pad + p.x*( (W-2*pad) / Math.max(count-1,1) ); };
+    var ys=function(p){ return 50 + p.y*( (320) / Math.max(maxD,1) ); };
+    var out='';
+    for(var i=0;i<nodes.length;i++){
+      var nd=nodes[i];
+      if(nd.left!==-1)  out+='<line x1="'+xs(pos[i])+'" y1="'+ys(pos[i])+'" x2="'+xs(pos[nd.left])+'" y2="'+ys(pos[nd.left])+'" stroke="#94a3b8" stroke-width="2"/>';
+      if(nd.right!==-1) out+='<line x1="'+xs(pos[i])+'" y1="'+ys(pos[i])+'" x2="'+xs(pos[nd.right])+'" y2="'+ys(pos[nd.right])+'" stroke="#94a3b8" stroke-width="2"/>';
+    }
+    for(var j=0;j<nodes.length;j++){
+      var p=pos[j], newest=(j===nodes.length-1);
+      out+='<circle cx="'+xs(p)+'" cy="'+ys(p)+'" r="24" fill="'+(newest?'#dcfce7':'#dbeafe')+'" stroke="'+(newest?'#16a34a':'#2563eb')+'" stroke-width="2.5"/>';
+      out+='<text x="'+xs(p)+'" y="'+(ys(p)+5)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+(newest?'#14532d':'#1e3a8a')+'">'+nodes[j].data+'</text>';
+    }
+    svg.innerHTML=out;
+    tbody.innerHTML=nodes.map(function(nd,i){
+      return '<tr'+(i===nodes.length-1?' style="background:#f0fdf4"':'')+'><td>'+i+'</td><td>'+nd.left+'</td><td>'+nd.data+'</td><td>'+nd.right+'</td></tr>';
+    }).join('');
+    ptrs.innerHTML=nodes.length?('<b>RootPtr = 0</b> &nbsp;·&nbsp; <b>FreePtr = '+nodes.length+'</b> &nbsp;·&nbsp; −1 = null'):'';
+    var seq=[];
+    (function io(i){ if(i===-1) return; io(nodes[i].left); seq.push(nodes[i].data); io(nodes[i].right); })(nodes.length?0:-1);
+    trav.innerHTML=nodes.length?('IN-ORDER traversal (L, node, R): <b>'+seq.join(', ')+'</b> — ascending, always.'):'';
+  }
+
+  function handle(){
+    var raw=input.value.trim(); if(!raw) return;
+    var vals=raw.split(/[\s,]+/).map(Number).filter(function(v){ return !isNaN(v); });
+    if(!vals.length){ narr.textContent='Enter a number (or a space-separated list).'; return; }
+    if(nodes.length+vals.length>31){ narr.textContent='Tree full for this demo (31 nodes max).'; return; }
+    vals.forEach(insert); draw(); input.value=''; input.focus();
+  }
+  document.getElementById('ins').onclick=handle;
+  input.addEventListener('keydown',function(e){ if(e.key==='Enter') handle(); });
+  document.getElementById('demo').onclick=function(){ nodes=[]; [36,12,40,3,15,41].forEach(insert); narr.innerHTML='Demo built: 36 (root), then each value walks left/right to a null pointer. Newest node highlighted.'; draw(); };
+  document.getElementById('clear').onclick=function(){ nodes=[]; draw(); narr.innerHTML='Cleared. Insert your first value — it becomes the <b>root</b>.'; };
+  draw();
+})();
+</script>
+</body>
+</html>

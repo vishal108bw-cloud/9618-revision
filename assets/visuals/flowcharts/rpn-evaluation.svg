@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="fE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Flowchart: Evaluating RPN with a Stack</text>
+
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="320" y="46" width="220" height="38" rx="19" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="430" y="70" font-weight="700" fill="#14532d">START — read left to right</text>
+
+    <polygon points="430,104 340,140 430,176 520,140" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="430" y="136" fill="#78350f" font-weight="600">any symbols left?</text>
+
+    <rect x="620" y="120" width="190" height="40" rx="19" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="715" y="139" fill="#14532d" font-weight="700">DONE — the single value</text>
+    <text x="715" y="154" fill="#14532d" font-size="11">on the stack is the answer</text>
+
+    <rect x="320" y="200" width="220" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="430" y="224" fill="#1e3a8a">take the next symbol</text>
+
+    <polygon points="430,262 330,300 430,338 530,300" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="430" y="296" fill="#78350f" font-weight="600">operand (number)</text>
+    <text x="430" y="313" fill="#78350f" font-weight="600">or operator?</text>
+
+    <rect x="90" y="280" width="170" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="175" y="305" fill="#14532d" font-weight="600">PUSH it onto the stack</text>
+
+    <rect x="600" y="272" width="220" height="44" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="710" y="291" fill="#7f1d1d" font-weight="600">POP two values:</text>
+    <text x="710" y="308" fill="#7f1d1d">1st popped = RIGHT, 2nd = LEFT</text>
+
+    <rect x="600" y="340" width="220" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="710" y="359" fill="#1e3a8a">apply:  LEFT  op  RIGHT</text>
+    <text x="710" y="374" font-size="11" fill="#475569">(order matters for − and ÷)</text>
+
+    <rect x="600" y="404" width="220" height="38" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="710" y="428" fill="#14532d" font-weight="600">PUSH the result</text>
+  </g>
+
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <line x1="430" y1="84"  x2="430" y2="102" marker-end="url(#fE)"/>
+    <line x1="522" y1="140" x2="618" y2="140" marker-end="url(#fE)"/>
+    <line x1="430" y1="176" x2="430" y2="198" marker-end="url(#fE)"/>
+    <line x1="430" y1="238" x2="430" y2="260" marker-end="url(#fE)"/>
+    <line x1="328" y1="300" x2="262" y2="300" marker-end="url(#fE)"/>
+    <line x1="532" y1="300" x2="598" y2="294" marker-end="url(#fE)"/>
+    <line x1="710" y1="316" x2="710" y2="338" marker-end="url(#fE)"/>
+    <line x1="710" y1="380" x2="710" y2="402" marker-end="url(#fE)"/>
+    <path d="M175,322 L175,470 L430,470" marker-end="url(#fE)" opacity="0"/>
+    <path d="M175,322 L175,472 L430,472 L430,478" opacity="0"/>
+  </g>
+  <path d="M175,322 L175,480 L60,480 L60,140 L338,140" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fE)"/>
+  <path d="M710,442 L710,480 L830,480 L830,90 L430,90" stroke="#475569" stroke-width="2" fill="none" opacity="0"/>
+  <path d="M710,442 L710,486 L60,486" stroke="#475569" stroke-width="2" fill="none"/>
+
+  <g font-size="12" font-weight="700">
+    <text x="545" y="132" fill="#dc2626">NO</text>
+    <text x="440" y="252" fill="#16a34a">YES</text>
+    <text x="288" y="288" fill="#16a34a">OPERAND</text>
+    <text x="538" y="286" fill="#dc2626">OPERATOR</text>
+  </g>
+
+  <text x="430" y="524" text-anchor="middle" font-size="12.5" fill="#334155">Worked: 5 2 − 5 4 + * 9 /  →  push 5,2 · − gives 3 · push 5,4 · + gives 9 · * gives 27 · push 9 · / gives 3.</text>
+  <text x="430" y="546" text-anchor="middle" font-size="12.5" fill="#334155">In exams, draw the stack after EVERY step — each shown state carries credit.</text>
+</svg>

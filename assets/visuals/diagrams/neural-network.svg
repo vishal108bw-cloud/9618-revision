@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Artificial Neural Network — layers, weights, learning</text>
+
+  <!-- connections -->
+  <g stroke="#cbd5e1" stroke-width="1.6">
+    <line x1="150" y1="130" x2="330" y2="110"/><line x1="150" y1="130" x2="330" y2="200"/><line x1="150" y1="130" x2="330" y2="290"/>
+    <line x1="150" y1="230" x2="330" y2="110"/><line x1="150" y1="230" x2="330" y2="200"/><line x1="150" y1="230" x2="330" y2="290"/>
+    <line x1="150" y1="330" x2="330" y2="110"/><line x1="150" y1="330" x2="330" y2="200"/><line x1="150" y1="330" x2="330" y2="290"/>
+    <line x1="330" y1="110" x2="510" y2="140"/><line x1="330" y1="110" x2="510" y2="260"/>
+    <line x1="330" y1="200" x2="510" y2="140"/><line x1="330" y1="200" x2="510" y2="260"/>
+    <line x1="330" y1="290" x2="510" y2="140"/><line x1="330" y1="290" x2="510" y2="260"/>
+    <line x1="510" y1="140" x2="690" y2="200"/><line x1="510" y1="260" x2="690" y2="200"/>
+  </g>
+  <text x="240" y="150" font-size="11" fill="#d97706" font-weight="700" transform="rotate(-6 240 150)">weight w</text>
+
+  <!-- nodes -->
+  <g>
+    <circle cx="150" cy="130" r="26" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <circle cx="150" cy="230" r="26" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <circle cx="150" cy="330" r="26" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <circle cx="330" cy="110" r="26" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="330" cy="200" r="26" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="330" cy="290" r="26" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="510" cy="140" r="26" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="510" cy="260" r="26" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <circle cx="690" cy="200" r="26" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  </g>
+
+  <g font-size="13" font-weight="700" text-anchor="middle" fill="#1f2937">
+    <text x="150" y="385">INPUT</text>
+    <text x="150" y="402">layer</text>
+    <text x="420" y="385">HIDDEN layers</text>
+    <text x="420" y="402">("deep" = many of these)</text>
+    <text x="690" y="385">OUTPUT</text>
+    <text x="690" y="402">layer</text>
+  </g>
+
+  <!-- backprop -->
+  <path d="M690,165 C 620,60 260,60 165,100" stroke="#dc2626" stroke-width="2.4" fill="none" stroke-dasharray="7 5" marker-end="url(#arrN)"/>
+  <text x="430" y="55" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">BACK PROPAGATION: error (output − expected) sent backwards → weights adjusted → error shrinks</text>
+
+  <g font-size="12.5" fill="#334155">
+    <text x="60" y="435">• Simulates the processing of a biological brain: nodes combine weighted inputs and fire forward.</text>
+    <text x="60" y="455">• LEARNING = adjusting the weights from training data. More hidden layers + more data ⇒ more complex patterns (deep learning).</text>
+  </g>
+</svg>

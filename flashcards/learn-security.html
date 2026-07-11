@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security: Encryption, TLS, Certificates &amp; Quantum · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Security: Encryption, TLS, Certificates &amp; Quantum</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Security: Encryption, TLS, Certificates &amp; Quantum</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">23 cards · concept recall</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../learn/security.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"Define plain text and cipher text.","back":"Plain text: the original readable data. Cipher text: the scrambled, meaningless output of encryption."},{"front":"What is symmetric key cryptography?","back":"Encryption where a SINGLE shared key both encrypts and decrypts. Fast and simple, but the key must be secretly shared — interception of the key compromises everything."},{"front":"What is asymmetric key cryptography?","back":"Each party has a matching key pair — a public key (given to anyone) and a private key (never shared). What one key of the pair encrypts, only the other can decrypt."},{"front":"How is a CONFIDENTIAL message sent with asymmetric keys?","back":"Receiver generates a key pair and shares the public key; sender encrypts with the receiver's PUBLIC key; only the receiver's PRIVATE key can decrypt. Interceptors learn nothing."},{"front":"How is a VERIFIED (signed) message sent to the public?","back":"Sender encrypts (a digest) with their PRIVATE key; anyone can decrypt with the sender's PUBLIC key — successful decryption proves origin and integrity. Basis of digital signatures."},{"front":"Give three differences between symmetric and asymmetric cryptography.","back":"One shared key vs a public/private pair; the symmetric key itself must be shared (risk) vs only the public key travels; symmetric is fast with shorter keys (128/256-bit) vs asymmetric slower with long keys (2048-bit); asymmetric more secure for key exchange."},{"front":"Why do real systems use BOTH kinds of cryptography?","back":"Asymmetric crypto safely exchanges a symmetric session key; the bulk data is then encrypted with the fast symmetric key — TLS works exactly this way."},{"front":"What is a digital certificate?","back":"An electronic document that authenticates the online identity of an organisation/website/individual; issued by a Certificate Authority; contains identity details and the subject's public key, signed by the CA."},{"front":"List four things a digital certificate contains.","back":"Subject's identity (domain/organisation), subject's public key, serial number + validity dates, the CA's digital signature (also: CA name, algorithm used)."},{"front":"Outline how a digital certificate is acquired.","back":"1) Organisation generates a key pair. 2) Sends a certificate signing request (identity + public key) to a CA. 3) CA verifies the identity. 4) CA signs and issues the certificate. 5) Certificate installed on the server."},{"front":"What is the role of a digital certificate in validating a digital signature?","back":"It provides the trusted public key: the signature decrypts with that key, proving it was made by the matching private key of the certified organisation — the CA's endorsement stops impostors substituting their own keys."},{"front":"What is the purpose of SSL/TLS?","back":"To secure client-server communication: encryption of data in transit, authentication of the server via its certificate, and data integrity. TLS is SSL's successor (the S in HTTPS)."},{"front":"Name TLS's two component protocols.","back":"The handshake protocol (authenticates parties, negotiates and exchanges keys) and the record protocol (carries the application data encrypted with the session key)."},{"front":"Outline the TLS handshake.","back":"Client hello (supported ciphers) → server responds with chosen cipher + its digital certificate → client validates certificate against trusted CAs → session key established (secured with the server's public key) → both switch to symmetric encryption."},{"front":"Give three situations where SSL/TLS is appropriate.","back":"Online banking/payments, online shopping checkout, any login, webmail, transfer of personal or confidential data, VPN connections."},{"front":"What is quantum cryptography (QKD)?","back":"Using quantum mechanics — polarisation states of photons over fibre — to distribute encryption keys, with security based on the laws of physics rather than mathematical difficulty."},{"front":"Why does quantum cryptography detect eavesdropping?","back":"Measuring a photon disturbs its quantum state, so any interception changes the transmitted key material and is revealed — the compromised key is discarded."},{"front":"Give three benefits of quantum cryptography.","back":"Security from physics — virtually unbreakable; eavesdropping is detectable; supports longer/frequently refreshed keys; future-proof against quantum computers breaking maths-based ciphers."},{"front":"Give three drawbacks of quantum cryptography.","back":"Expensive specialist equipment; works only over relatively short distances; high error rates / polarisation disturbance; still-maturing technology; lacks features like digital signatures; could hide criminal communications."},{"front":"Fred wants to be sure a public key really belongs to Sheila's shop. What guarantees it?","back":"The shop's digital certificate — a trusted CA has verified the identity and signed the certificate binding that public key to the shop."},{"front":"What is a PRIVATE key?","back":"The key of an asymmetric pair that is never published and never transmitted anywhere — it stays with its owner and decrypts what its matching public key encrypted."},{"front":"How is a digital signature VERIFIED on receipt? (4 steps)","back":"1) Decrypt the signature with the sender's PUBLIC key → recovers the digest that was sent. 2) Hash the received message with the same agreed algorithm. 3) Compare the two digests. 4) Same = unaltered and genuinely from the sender; different = tampered."},{"front":"Why is the DIGEST signed rather than the whole message?","back":"Asymmetric encryption is slow; a hash digest is a tiny fixed-size fingerprint of the message, so signing it is fast — and any change to the message changes the digest, so the integrity check still works."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

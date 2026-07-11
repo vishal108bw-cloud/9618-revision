@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boolean Algebra, Logic Circuits, K-Maps &amp; Flip-Flops · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › Boolean Algebra, Logic Circuits, K-Maps &amp; Flip-Flops</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 7 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">Boolean Algebra, Logic Circuits, K-Maps &amp; Flip-Flops</h1>
+  <div class="pill-row"><span class="chip">syllabus 15.2</span>
+    <a class="chip" href="../flashcards/learn-boolean-logic.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><h2>Notation</h2>
+<p><code>A.B</code> = A AND B  <code>A+B</code> = A OR B  <code>Ā</code> (or A̅, here written <code>NOT A</code>) = NOT A  <code>⊕</code> = XOR.
+A <strong>sum-of-products (SOP)</strong> is OR of AND-terms: <code>A.B̄.C + Ā.B.C + …</code> — one product term per row of the truth table where the output is 1.</p>
+<h2>From truth table to expression (and back)</h2>
+<p>For every row where output Z = 1, write a product term: variable if the input is 1, negated variable if 0. OR the terms together.</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>Z</th>
+<th>term</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>Ā.B.C</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>A.B̄.C</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>A.B.C̄</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>A.B.C</td>
+</tr>
+</tbody></table>
+<p>Z = Ā.B.C + A.B̄.C + A.B.C̄ + A.B.C</p>
+<p>Working a <strong>circuit</strong> to a truth table: label every intermediate gate output (P, Q, R…), fill in their columns row by row, then combine for Z. Writing the intermediate columns <em>is</em> the &quot;show your working&quot; the mark scheme pays for.</p>
+<h2>Half adder and full adder</h2>
+<p><strong>Half adder</strong> — adds two bits, outputs Sum and Carry:</p>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>Sum (A⊕B)</th>
+<th>Carry (A.B)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<p>It cannot accept a carry from a previous column — that&#39;s its limitation.</p>
+<p><strong>Full adder</strong> — adds <strong>three</strong> bits (A, B, Carry-in), outputs Sum and Carry-out. Built from <strong>two half adders plus an OR gate</strong>. Chain n full adders to add n-bit numbers (ripple-carry adder).</p>
+<pre><code>Sum  = A ⊕ B ⊕ Cin
+Cout = A.B + Cin.(A ⊕ B)
+</code></pre>
+<p><strong>Recognising an adder from its circuit</strong> is its own exam skill (June 2021: an unlabelled gate diagram, then <em>&quot;state the name of the logic circuit&quot;</em>). The give-aways: an adder has <strong>two outputs</strong>; a half adder has <strong>two inputs</strong>, a full adder <strong>three</strong>. And you must be able to say what each output is <em>for</em> — one is the <strong>Sum bit</strong> (the ⊕ chain), the other the <strong>Carry output</strong> (the AND/OR side). If a truth table shows two output columns where one behaves like XOR of the inputs and the other goes to 1 only when two-or-more inputs are 1, you&#39;re looking at an adder — name it by counting the inputs.</p>
+<h2>Boolean algebra — the laws</h2>
+<table>
+<thead>
+<tr>
+<th>Law</th>
+<th>AND form</th>
+<th>OR form</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Commutative</td>
+<td>A.B = B.A</td>
+<td>A+B = B+A</td>
+</tr>
+<tr>
+<td>Associative</td>
+<td>A.(B.C) = (A.B).C</td>
+<td>A+(B+C) = (A+B)+C</td>
+</tr>
+<tr>
+<td><strong>Distributive</strong></td>
+<td>A.(B+C) = A.B + A.C</td>
+<td>A+(B.C) = (A+B).(A+C)</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>A.1 = A</td>
+<td>A+0 = A</td>
+</tr>
+<tr>
+<td>Null (annulment)</td>
+<td>A.0 = 0</td>
+<td>A+1 = 1</td>
+</tr>
+<tr>
+<td>Idempotent</td>
+<td>A.A = A</td>
+<td>A+A = A</td>
+</tr>
+<tr>
+<td><strong>Complement</strong></td>
+<td>A.Ā = 0</td>
+<td>A+Ā = 1</td>
+</tr>
+<tr>
+<td>Double negation</td>
+<td>NOT(NOT A) = A</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Absorption</strong></td>
+<td>A.(A+B) = A</td>
+<td>A + A.B = A</td>
+</tr>
+<tr>
+<td><strong>Redundancy</strong></td>
+<td>A + Ā.B = A + B</td>
+<td>A.(Ā+B) = A.B</td>
+</tr>
+</tbody></table>
+<p><strong>De Morgan&#39;s laws</strong> — the negation-splitters (break the bar, flip the operator):</p>
+<pre><code>NOT (A + B) = NOT A . NOT B        NOT (A . B) = NOT A + NOT B
+</code></pre>
+<p><strong>Worked simplification</strong> (name the laws — mark schemes do):</p>
+<pre><code>T = X.Y.Z + X.Ȳ.Z + X̄
+  = X.Z.(Y + Ȳ) + X̄        distributive
+  = X.Z.(1) + X̄             complement
+  = X.Z + X̄                 identity
+  = Z + X̄                   redundancy    → T = X̄ + Z
+</code></pre>
+<h2>Karnaugh maps (K-maps)</h2>
+<p>A K-map is a truth table folded so that <strong>adjacent cells differ by exactly one variable</strong> (Gray-code ordering <code>00 01 11 10</code>). Groups of adjacent 1s then <em>show you</em> which variables drop out — simplification by eye instead of algebra.</p>
+<p>Layout for 4 variables (AB across the top, CD down the side):</p>
+<pre><code>            AB
+        00   01   11   10
+      ┌────┬────┬────┬────┐
+   00 │    │    │    │    │
+      ├────┼────┼────┼────┤
+   01 │    │    │    │    │
+CD    ├────┼────┼────┼────┤
+   11 │    │    │    │    │
+      ├────┼────┼────┼────┤
+   10 │    │    │    │    │
+      └────┴────┴────┴────┘
+</code></pre>
+<p><strong>Rules for looping:</strong></p>
+<ol>
+<li>Fill cells with 1 for each minterm (from the truth table/expression); 0 elsewhere.</li>
+<li>Draw loops around groups of 1s of size <strong>1, 2, 4, 8</strong> (powers of 2), rectangular only.</li>
+<li>Loops <strong>wrap around</strong> edges (left–right and top–bottom are adjacent) and corners.</li>
+<li>Make each loop <strong>as large as possible</strong>; use <strong>as few loops as possible</strong>; every 1 must be in ≥1 loop; loops may <strong>overlap</strong>; <strong>never</strong> include a 0.</li>
+<li>For each loop, write the product of the variables that are <strong>constant</strong> throughout the loop (a variable that changes inside the loop disappears).</li>
+<li>OR the products → the <strong>optimal sum-of-products</strong>. Don&#39;t simplify further unless asked — the answer must come <em>from the loops</em>.</li>
+</ol>
+<p>Example: 1s at ĀB̄C̄D̄? Say loops give <code>A.C̄</code> (a 4-cell loop where A=1, C=0 throughout, B and D vary) plus <code>B.D</code> — answer <code>Z = A.C̄ + B.D</code>.</p>
+<p><strong>Why K-maps?</strong> Faster and less error-prone than algebraic simplification; makes the minimal SOP visually obvious; fewer gates → cheaper, faster circuits.</p>
+<h2>Flip-flops — logic that remembers</h2>
+<p>Combinational circuits (everything above) have outputs determined only by current inputs. A <strong>flip-flop</strong> is the simplest <strong>sequential</strong> circuit: its output depends on its <strong>history</strong> — it <strong>stores one bit</strong>, which is why flip-flops are the building blocks of registers and static RAM.</p>
+<h3>SR flip-flop (set–reset latch)</h3>
+<p>Built from <strong>two cross-coupled NOR gates</strong> (or NAND). Inputs S(et) and R(eset); outputs Q and Q̄.</p>
+<pre><code>   S ────▶ NOR ───┬──── Q
+            ▲     │
+            └──┐  │        (each NOR&#39;s output feeds
+            ┌──┘  │         the other NOR&#39;s input)
+            ▼     │
+   R ────▶ NOR ───┴──── Q̄
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>S</th>
+<th>R</th>
+<th>Q (next)</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td><strong>set</strong> Q to 1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td><strong>reset</strong> Q to 0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>Q (unchanged)</td>
+<td><strong>hold/remember</strong> current value</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>✗</td>
+<td><strong>invalid/indeterminate</strong> — both outputs forced the same; unstable</td>
+</tr>
+</tbody></table>
+<p>The 0,0 &quot;hold&quot; state is the memory; the 1,1 state is the SR flip-flop&#39;s flaw.</p>
+<h3>JK flip-flop</h3>
+<p>An improved flip-flop that <strong>fixes the invalid state</strong> and adds a <strong>clock</strong> input, so state changes only on clock pulses (synchronised storage).</p>
+<table>
+<thead>
+<tr>
+<th>J</th>
+<th>K</th>
+<th>Q (on clock)</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>hold</td>
+<td>no change</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>set</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>reset</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td><strong>toggles</strong> (Q̄ previous)</td>
+<td>flip — the previously-invalid input now useful</td>
+</tr>
+</tbody></table>
+<h3>Role as storage</h3>
+<ul>
+<li>One flip-flop stores <strong>one bit</strong>; <strong>8 flip-flops = a register storing a byte</strong>.</li>
+<li>Static RAM cells and CPU registers are arrays of flip-flops.</li>
+<li>Because output feeds back into input, the circuit holds its value as long as power lasts.</li>
+</ul>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/adders.svg" alt="Half Adder &amp; Full Adder"></div><div class="cap">Half Adder &amp; Full Adder</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/flip-flop.svg" alt="SR &amp; JK Flip-Flops"></div><div class="cap">SR &amp; JK Flip-Flops</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/kmap.svg" alt="Karnaugh Map with Loops"></div><div class="cap">Karnaugh Map with Loops</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/15-hardware.svg" alt="15 Hardware &amp; VMs"></div><div class="cap">15 Hardware &amp; VMs</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-boolean-logic.html">Practise the Boolean Algebra, Logic Circuits, K-Maps & Flip-Flops flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="processors.html"><div class="dir">← Previous</div>Processors: RISC/CISC, Pipelining, Parallel &amp; Virtual Machines</a>
+    <a class="card next" href="operating-systems.html"><div class="dir">Next →</div>Operating Systems: Resources, Processes, Scheduling &amp; Memory</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

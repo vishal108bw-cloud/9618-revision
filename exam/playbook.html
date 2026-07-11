@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question-Type Playbook · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html" class="active">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Exam Notes</a> › Question-Type Playbook</div>
+  <h1 style="letter-spacing:-.02em">Question-Type Playbook</h1>
+  <article class="article"><p>Paper 3 and Paper 4 are built from repeating question shapes. Recognise the shape → run the drill. (Statistics from all 19+19 papers, 2021–2025.)</p>
+<h2>Paper 3 playbook (75 marks, 1h30 — ~72 sec/mark)</h2>
+<h3>P3-1 · The floating-point opener (every paper, 5–6 marks)</h3>
+<p>Forms: denary→FP, FP→denary, normalise-this, bit-allocation effect.
+Drill: write the fixed-point binary FIRST and visibly; count point-moves for the exponent; two&#39;s complement negatives mantissa-only; pad mantissa right / exponent left. Working = marks.</p>
+<h3>P3-2 · The UDT declaration (every paper, 4–8 marks)</h3>
+<p>Forms: declare enumerated/set/record/pointer; assign to fields; pick types.
+Drill: exact pseudocode-guide syntax (TYPE…ENDTYPE, DEFINE for sets, ^ for pointers); phone/ID = STRING, count = INTEGER, yes-no = BOOLEAN, date = DATE; dot-notation with ←.</p>
+<h3>P3-3 · The logic chain (every paper, 8–10 marks)</h3>
+<p>Truth table (working columns!) → SOP (don&#39;t simplify!) → K-map (fill all cells, Gray order) → loops (1/2/4/8, biggest, fewest, wrap) → SOP from loops (no extra simplification) → algebra simplest form (only if asked).
+Also: Boolean-algebra-with-laws simplification; De Morgan&#39;s; half/full adder (incl. name-the-circuit recognition, June 2021); flip-flops (SR drawn Nov 2022 — absent since, due back).</p>
+<h3>P3-4 · The BNF/syntax-diagram set (every paper, 4–9 marks)</h3>
+<p>Valid/invalid + reason → complete/write BNF (recursion for repetition) → draw/amend a diagram (arrows in+out, name, loop, bypass) → give an example string.</p>
+<h3>P3-5 · The RPN set (every paper, 4–9 marks)</h3>
+<p>Convert both directions; evaluate showing EVERY stack state; explain the stack algorithm (left-to-right, push, pop-two-apply-push).
+Second-popped = left operand.</p>
+<h3>P3-6 · The networking slot (most papers, 4–10 marks)</h3>
+<p>Rotates: TCP/IP layers (order/purpose/interaction) · named protocols (+expansion) · BitTorrent · circuit vs packet (benefits/drawbacks/differences — PAIRED statements) · router function.</p>
+<h3>P3-7 · The OS slot (14 of 19 papers, 4–9 marks)</h3>
+<p>Rotates: process states &amp; transitions · scheduling routine function+benefit (FCFS/SJF/SRT/RR) · kernel as interrupt handler · multi-tasking · paging/segmentation/virtual memory/thrashing.</p>
+<h3>P3-8 · The security slot (13 of 19, 4–8 marks)</h3>
+<p>Rotates: asymmetric scenario (name the parties!) · symmetric vs asymmetric · certificates (describe/acquire/signature role) · SSL/TLS (functions/situations/handshake/two protocols) · quantum (purpose/benefits/drawbacks).</p>
+<h3>P3-9 · The AI slot (17 of 19, 3–10 marks)</h3>
+<p>Rotates: ML category definitions/matching · deep learning / reinforcement specifics · ANN · back propagation · Dijkstra/A* trace with working (g/h/f table for A*; init-∞/updates/visited for Dijkstra).</p>
+<h3>P3-10 · The ADT pseudocode question (every paper, ~10 marks)</h3>
+<p>Declarations [3] → complete Push/Pop/Enqueue/Dequeue [4–5] → compare/justify [2–3]. Or: binary-tree/linked-list diagram completion [4+4] + search-function gaps [4]. Use the exact identifiers given.</p>
+<h3>P3-11 · The paradigm slot (rotating)</h3>
+<p>2021: definitions + identify/match paradigms [4–8] (incl. an event-driven distractor). 2021–June 2024: declarative facts/goal/rule [8–9]. Nov 2022: CLASS pseudocode completion [5] + OOP term definitions. Nov 2025: assembly write-code [7]. Prepare all rotations: clause syntax (lowercase, full stops) + rule operators; LDM/LDD/LDI/ADD/SUB/STO with labelled data table; CLASS/ENDCLASS with PRIVATE attributes and PUBLIC PROCEDURE NEW.</p>
+<h3>P3-12 · The file-handling gap-fill (most papers, 5–7 marks)</h3>
+<p>Three templates: text copy/filter; random direct-read via hash; random linear-search with flag. Keywords: OPENFILE FOR mode, WHILE NOT EOF, SEEK, GETRECORD/PUTRECORD, CLOSEFILE ×every file.</p>
+<h2>Paper 4 playbook (75 marks, 2h30 — three ~25-mark questions)</h2>
+<h3>P4-A · The data-structure build (every paper)</h3>
+<p>One of: stack / linear queue / circular queue / linked list (array+free list or objects) / binary tree (objects or 2D array) / hash table.
+Mark rhythm per routine: header+params [1] · guard (full/empty) [1] · core action [1] · pointer update [1] · return value [1].
+Universal rules: initialise structures exactly as specified (null values!); full-check before insert, empty-check before remove; wrap with MOD for circular; mirror insert strategy when searching hash tables.</p>
+<h3>P4-B · The OOP scenario (every paper, 26–34 marks)</h3>
+<p>Build sequence: class+constructor → getters → setters → behaviour methods (caps/rules in ALL cases) → child class (Inherits, MyBase.New) → Overrides method (adjust then reuse parent) → containment array (instantiate elements!) → main (exact literals, store returns, output).
+Traps: constructor from parameters only; getter no-param; is-a vs has-a; methods called ON objects.</p>
+<h3>P4-C · The algorithm task (every paper)</h3>
+<p>One of: bubble/insertion sort (from scratch or from pseudocode) · linear/binary search (iterative or recursive — read which!) · recursion↔iteration conversion (BOTH directions examined) · tree traversals (in-order AND post-order have been asked; know pre-order too) · string processing (split/compare/check-digit/RLE without built-ins when banned).
+Plus, woven into any question: file read/write with Try-Catch; validated-input loops (validate the RIGHT variable, re-prompt until valid).</p>
+<h3>P4 evidence discipline (free marks, often lost)</h3>
+<p>Code pasted as TEXT (not screenshots); screenshots of OUTPUT must show the INPUTS typed; test with the exact data given; label parts correctly; attempt later parts even if earlier ones failed (follow-through marks exist).</p>
+<h2>Time budgets</h2>
+<p>P3: ~72 s/mark ⇒ a 6-mark question ≈ 7 min. Don&#39;t overshoot the low-tariff definitions.
+P4: ~2 min/mark including typing+testing ⇒ a 5-mark routine ≈ 10 min. Save every &#39;Save your program&#39; point. Test screenshots immediately after each part works.</p>
+</article>
+  
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

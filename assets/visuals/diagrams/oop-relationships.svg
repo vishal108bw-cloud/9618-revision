@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="tri" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+      <path d="M0,0 L12,6 L0,12 z" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    </marker>
+    <marker id="dia" viewBox="0 0 14 10" refX="12" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse">
+      <path d="M0,5 L7,0 L14,5 L7,10 z" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Inheritance (is-a) vs Containment (has-a)</text>
+
+  <!-- INHERITANCE side -->
+  <text x="215" y="64" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">INHERITANCE — Helicopter IS A Vehicle</text>
+  <!-- parent class -->
+  <g font-size="12" font-family="ui-monospace, monospace">
+    <rect x="110" y="80" width="210" height="118" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="215" y="100" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif" font-size="13.5" fill="#1e3a8a">Vehicle</text>
+    <line x1="110" y1="108" x2="320" y2="108" stroke="#2563eb"/>
+    <text x="122" y="126" fill="#334155">- ID : STRING</text>
+    <text x="122" y="142" fill="#334155">- MaxSpeed : INTEGER</text>
+    <line x1="110" y1="152" x2="320" y2="152" stroke="#2563eb"/>
+    <text x="122" y="170" fill="#334155">+ Constructor()</text>
+    <text x="122" y="186" fill="#334155">+ IncreaseSpeed()  «Overridable»</text>
+  </g>
+  <!-- child -->
+  <g font-size="12" font-family="ui-monospace, monospace">
+    <rect x="110" y="280" width="210" height="118" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="215" y="300" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif" font-size="13.5" fill="#1e3a8a">Helicopter : Inherits Vehicle</text>
+    <line x1="110" y1="308" x2="320" y2="308" stroke="#2563eb"/>
+    <text x="122" y="326" fill="#334155">- VerticalPosition : INTEGER</text>
+    <text x="122" y="342" fill="#334155">- MaxHeight : INTEGER</text>
+    <line x1="110" y1="352" x2="320" y2="352" stroke="#2563eb"/>
+    <text x="122" y="370" fill="#334155">+ New() → MyBase.New(...)</text>
+    <text x="122" y="386" fill="#334155">+ IncreaseSpeed() «Overrides»</text>
+  </g>
+  <line x1="215" y1="278" x2="215" y2="202" stroke="#2563eb" stroke-width="2.4" marker-end="url(#tri)"/>
+  <text x="228" y="245" font-size="11.5" fill="#475569">inherits attributes + methods;</text>
+  <text x="228" y="261" font-size="11.5" fill="#475569">adds and OVERRIDES its own</text>
+  <text x="215" y="430" text-anchor="middle" font-size="12" fill="#334155">polymorphism: calling IncreaseSpeed() runs</text>
+  <text x="215" y="448" text-anchor="middle" font-size="12" fill="#334155">the version of the object's ACTUAL class</text>
+
+  <!-- CONTAINMENT side -->
+  <text x="640" y="64" text-anchor="middle" font-size="14.5" font-weight="700" fill="#78350f">CONTAINMENT — a Station HAS Trains</text>
+  <g font-size="12" font-family="ui-monospace, monospace">
+    <rect x="530" y="80" width="220" height="118" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="640" y="100" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif" font-size="13.5" fill="#78350f">Station</text>
+    <line x1="530" y1="108" x2="750" y2="108" stroke="#d97706"/>
+    <text x="542" y="126" fill="#334155">- StationID : STRING</text>
+    <text x="542" y="142" fill="#7f1d1d" font-weight="700">- Trains(9) : Train  ◄ contains!</text>
+    <text x="542" y="158" fill="#334155">- NumberTrains : INTEGER</text>
+    <line x1="530" y1="166" x2="750" y2="166" stroke="#d97706"/>
+    <text x="542" y="184" fill="#334155">+ AddTrain(t : Train)</text>
+  </g>
+  <g font-size="12" font-family="ui-monospace, monospace">
+    <rect x="530" y="280" width="220" height="100" rx="6" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+    <text x="640" y="300" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif" font-size="13.5" fill="#78350f">Train</text>
+    <line x1="530" y1="308" x2="750" y2="308" stroke="#d97706"/>
+    <text x="542" y="326" fill="#334155">- TrainID : STRING</text>
+    <text x="542" y="342" fill="#334155">- Route : INTEGER</text>
+    <line x1="530" y1="352" x2="750" y2="352" stroke="#d97706"/>
+    <text x="542" y="370" fill="#334155">+ GetTrainID()</text>
+  </g>
+  <line x1="640" y1="278" x2="640" y2="202" stroke="#d97706" stroke-width="2.4" marker-end="url(#dia)"/>
+  <text x="653" y="245" font-size="11.5" fill="#475569">holds an ARRAY of Train objects</text>
+  <text x="653" y="261" font-size="11.5" fill="#475569">as an attribute — no inheritance</text>
+  <text x="640" y="430" text-anchor="middle" font-size="12" fill="#7f1d1d" font-weight="600">Examiner-flagged error: making Station INHERIT Train.</text>
+  <text x="640" y="448" text-anchor="middle" font-size="12" fill="#334155">Ask: "is a"? → inherit.  "has a / consists of"? → contain.</text>
+</svg>

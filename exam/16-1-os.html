@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16.1 Operating Systems · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html" class="active">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Exam Notes</a> › 16.1 Operating Systems</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">EXAM-READY · TOPIC 16.1</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">16.1 Operating Systems</h1>
+  <div class="tested-banner"><span class="chip amber">rotating slot</span> <span><b>Tested:</b> June 2021, Nov 2022, Nov 2023, Nov 2024, June 2025, Nov 2025 (14 P3 papers). Absent June 2023 &amp; June 2024.</span></div>
+  <div class="pill-row">
+    <a class="chip" href="../search.html#16.1" style="text-decoration:none">🔎 every past question on 16.1</a>
+    <a class="chip" href="../flashcards/exam-16-1.html" style="text-decoration:none">🃏 exam flashcards</a>
+  </div>
+  <article class="article"><p><strong>Frequency/weight:</strong> 14 of 19 P3 papers (79 primary marks), 4–9 marks. Process management (16.1.c) dominates. Scheduling routines get asked singly (2025) or THREE in one question (SJF+RR+FCFS, Nov 2022 [6]); June 2021 used an OS-terms matching format (multi-tasking, paging, interrupt handling, scheduling, virtual memory).</p>
+<h2>How it&#39;s asked</h2>
+<ol>
+<li><strong>Process states</strong> — identify [1–3]; give reasons a process is in each state [3]; conditions for a transition [2].</li>
+<li><strong>Scheduling</strong> — identify routines [2]; <em>function of + benefit of</em> a named routine [4]; why scheduling is necessary [2].</li>
+<li><strong>Kernel/interrupts</strong> — how the kernel acts as interrupt handler [2]; interrupt handling in low-level scheduling [2].</li>
+<li><strong>Multi-tasking</strong> — define [1]; how implemented/kept efficient [2–3].</li>
+<li><strong>Memory management</strong> — paging vs segmentation, virtual memory, disk thrashing [2–4].</li>
+<li><strong>UI hiding complexity</strong> [2] and (⚠ untested directly) <strong>resource maximisation</strong> [2].</li>
+</ol>
+<h2>Mark-point bank</h2>
+<p><strong>Multi-tasking</strong> [1]: computer carries out (appears to carry out) <strong>more than one process at a time</strong>. <strong>Implementation</strong> [2–3]: <strong>processor time/resources shared</strong> between tasks; <strong>scheduling</strong> decides which process runs → efficient/no clashes; <strong>time slices</strong> allocated; higher-priority tasks can <strong>interrupt</strong> lower ones.</p>
+<p><strong>Process states — reasons</strong> [1 each]: <strong>running</strong> — currently allocated the CPU / executing; <strong>ready</strong> — waiting for CPU time (only thing missing is the processor); <strong>blocked</strong> — waiting for an event/I-O to complete (can&#39;t use CPU even if free).
+<strong>Running → ready</strong> [2]: <strong>time slice expires</strong>; <strong>higher-priority</strong> process pre-empts (interrupt arrives).
+<strong>Blocked → ready</strong>: awaited I/O/event completes. (Never blocked → running directly.)</p>
+<p><strong>Why scheduling is necessary</strong> [2–3] (Nov 2022 asked it at 3): more processes than processors — must <strong>share CPU fairly</strong> / keep CPU <strong>busy</strong> (maximise utilisation); ensure <strong>response times</strong> / priorities honoured; prevent <strong>starvation</strong>.</p>
+<p><strong>Scheduling routines — function + benefit</strong> [3+1 pattern]:</p>
+<ul>
+<li><strong>FCFS</strong>: processes handled <strong>in order of arrival</strong> (queue); each runs until done/blocked. <em>Benefit</em>: simple to implement / no starvation by ordering.</li>
+<li><strong>SJF</strong>: process with the <strong>shortest total estimated run time</strong> is selected next; non-pre-emptive. <em>Benefit</em>: <strong>minimises average waiting time</strong> / more short jobs completed per time.</li>
+<li><strong>SRT</strong>: like SJF but <strong>pre-emptive</strong> — if a new process&#39;s <strong>remaining</strong> time is shorter than the running one&#39;s, it <strong>takes the CPU</strong>. <em>Benefit</em>: shortest jobs complete fastest / very responsive to short tasks.</li>
+<li><strong>Round robin</strong>: each process gets a <strong>fixed time slice (quantum)</strong> in rotation; unfinished processes rejoin the <strong>back of the ready queue</strong>. <em>Benefit</em>: <strong>every process gets regular CPU time</strong> — fair, good interactive response.</li>
+</ul>
+<p><strong>Kernel as interrupt handler</strong> [2, any two]: kernel <strong>receives the interrupt signal</strong>; <strong>checks/compares priority</strong> with current process; enters <strong>kernel mode</strong> if it must be serviced; <strong>saves the process state/registers on the kernel stack</strong> (consulting the interrupt dispatch table for the ISR); <strong>restores</strong> the state after the ISR — or invokes the <strong>scheduler</strong> (that&#39;s how time slices are enforced = interrupt handling in low-level scheduling).</p>
+<p><strong>UI hides complexity</strong> [1+1: point+example]: hides hardware/OS complexity from the user; complex commands/memory addressing avoided; <em>examples</em>: clicking an icon instead of typing commands; GUI navigation; drivers handling device detail.</p>
+<p><strong>OS maximising resources</strong> ⚠ <em>untested directly</em> [2]: keeps <strong>CPU busy</strong> by scheduling another process during I/O waits; allocates/reclaims <strong>memory</strong>; <strong>buffers/queues</strong> device access — aim: no idle resources. Expect <em>Explain/Describe</em> [2–3].</p>
+<p><strong>Paging</strong> [per point]: memory split into <strong>fixed-size</strong> pages (logical) / frames (physical); page fits any free frame; <strong>page table</strong> maps page→frame.
+<strong>Segmentation</strong> [4]: logical address space split into <strong>variable-size segments</strong> (name+size) reflecting <strong>program structure</strong>; loaded into physical memory at execution; address = <strong>segment number + offset</strong>; <strong>segment map table</strong> maps to physical addresses.
+<strong>Paging vs segmentation — one difference</strong> [1] (Nov 2022): paging divides memory into <strong>fixed-size</strong> blocks whereas segmentation uses <strong>variable-size</strong> blocks; or the <strong>OS</strong> divides pages whereas the <strong>compiler</strong> calculates segment sizes; or paging gives <strong>faster access</strong>. Fuller pairs: physical division whereas logical; page table whereas segment map table; internal whereas external fragmentation.
+<strong>Page replacement</strong> ⚠ <em>untested</em>: on a page fault with full RAM, a resident page is swapped out — chosen by <strong>LRU/FIFO</strong>.
+<strong>Virtual memory</strong> [2]: used when <strong>RAM is low/full</strong> (many processes); moves <strong>not-immediately-needed pages</strong> to disk (swap area) — RAM used efficiently; allows programs <strong>larger than RAM</strong>.
+<strong>Disk thrashing</strong> [3]: occurs when <strong>virtual memory heavily used</strong>; as RAM fills, <strong>pages swapped in/out at a high rate</strong>; <strong>excessive disk-head movement</strong>; eventually <strong>more time swapping than processing</strong> (thrash point) — system slows/freezes.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Scheduling answers without the benefit (question asks function <strong>and</strong> benefit).</li>
+<li>&quot;Blocked because it was interrupted&quot; — pre-emption sends a process to <strong>ready</strong>, not blocked; blocked is only for <strong>waiting on events/I-O</strong>.</li>
+<li>SJF vs SRT: forgetting SRT is the <strong>pre-emptive</strong> one comparing <strong>remaining</strong> time.</li>
+<li>Disk thrashing without the <em>more-time-swapping-than-processing</em> clincher.</li>
+<li>Virtual machine content in virtual memory answers (and vice versa).</li>
+</ul>
+</article>
+  <div class="sechead"><h2>Visuals for this topic</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/process-states.svg" alt="Process States &amp; Transitions"></div><div class="cap">Process States &amp; Transitions</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/virtual-memory.svg" alt="Virtual Memory, Paging &amp; Thrashing"></div><div class="cap">Virtual Memory, Paging &amp; Thrashing</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/interrupt-handling.svg" alt="Interrupt Handling (kernel)"></div><div class="cap">Interrupt Handling (kernel)</div></div></div>
+  <p style="margin-top:26px"><a class="btn solid" href="../search.html#16.1">See every past question on 16.1 →</a>
+     <a class="btn" style="border:1px solid var(--line)" href="../flashcards/exam-16-1.html">Drill the flashcards</a></p>
+  <div class="pager">
+    <a class="card" href="15-2-boolean.html"><div class="dir">← Previous</div>15.2 Boolean Algebra &amp; Logic</a>
+    <a class="card next" href="16-2-translation.html"><div class="dir">Next →</div>16.2 Translation, BNF &amp; RPN</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

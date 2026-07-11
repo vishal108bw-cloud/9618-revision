@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming Paradigms: Low-Level, Imperative &amp; Declarative · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › Programming Paradigms: Low-Level, Imperative &amp; Declarative</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 15 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">Programming Paradigms: Low-Level, Imperative &amp; Declarative</h1>
+  <div class="pill-row"><span class="chip">syllabus 20.1</span>
+    <a class="chip" href="../flashcards/learn-paradigms.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><p><em>(Object-oriented programming — the fourth paradigm — has its own section.)</em></p>
+<h2>What a paradigm is</h2>
+<p>A <strong>programming paradigm</strong> is a style or way of thinking about and approaching programming — a model of how solutions are expressed. Different paradigms suit different problems; the syllabus&#39;s four are <strong>low-level</strong>, <strong>imperative (procedural)</strong>, <strong>object-oriented</strong> and <strong>declarative</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Paradigm</th>
+<th>You express…</th>
+<th>Example languages</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Low-level</td>
+<td>individual machine operations on registers/memory</td>
+<td>assembly</td>
+</tr>
+<tr>
+<td>Imperative (procedural)</td>
+<td>step-by-step instructions changing state, organised in procedures</td>
+<td>VB, Python, C</td>
+</tr>
+<tr>
+<td>Object-oriented</td>
+<td>interacting objects combining data + behaviour</td>
+<td>VB.NET, Java, C#</td>
+</tr>
+<tr>
+<td>Declarative</td>
+<td><em>what</em> is true / <em>what</em> you want — not <em>how</em> to compute it</td>
+<td>Prolog, SQL</td>
+</tr>
+</tbody></table>
+<h2>Low-level programming</h2>
+<p>Programming near the hardware: each statement corresponds to one machine instruction. The exam model machine has <strong>one general-purpose register, the Accumulator (ACC)</strong>, and this instruction set:</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Operand</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LDM</td>
+<td>#n</td>
+<td>load the <strong>number</strong> n into ACC (immediate)</td>
+</tr>
+<tr>
+<td>LDD</td>
+<td>&lt;address&gt;</td>
+<td>load the <strong>contents of</strong> that address into ACC (direct)</td>
+</tr>
+<tr>
+<td>LDI</td>
+<td>&lt;address&gt;</td>
+<td>the address holds <em>another address</em>; load the contents of <strong>that second address</strong> (indirect)</td>
+</tr>
+<tr>
+<td>LDX</td>
+<td>&lt;address&gt;</td>
+<td>load contents of (address + <strong>IX</strong> index register) (indexed)</td>
+</tr>
+<tr>
+<td>ADD/SUB</td>
+<td>&lt;address&gt; or #n</td>
+<td>add/subtract contents (or number) to/from ACC</td>
+</tr>
+<tr>
+<td>STO</td>
+<td>&lt;address&gt;</td>
+<td>store ACC at the address</td>
+</tr>
+<tr>
+<td><code>&lt;label&gt;: &lt;data&gt;</code></td>
+<td></td>
+<td>give a symbolic name (label) to a memory location holding &lt;data&gt;</td>
+</tr>
+</tbody></table>
+<p>Labels can stand in for addresses — this is how &quot;variables&quot; and &quot;constants&quot; exist in assembly.</p>
+<h3>The five addressing modes</h3>
+<p>How the operand is interpreted:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Operand means</th>
+<th>Example</th>
+<th>ACC gets</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Immediate</strong></td>
+<td>the value itself</td>
+<td><code>LDM #100</code></td>
+<td>100</td>
+</tr>
+<tr>
+<td><strong>Direct</strong></td>
+<td>address of the value</td>
+<td><code>LDD 632</code></td>
+<td>contents(632)</td>
+</tr>
+<tr>
+<td><strong>Indirect</strong></td>
+<td>address of the address of the value</td>
+<td><code>LDI 420</code></td>
+<td>contents(contents(420))</td>
+</tr>
+<tr>
+<td><strong>Indexed</strong></td>
+<td>base address + index register</td>
+<td><code>LDX 100</code> (IX=3)</td>
+<td>contents(103)</td>
+</tr>
+<tr>
+<td><strong>Relative</strong></td>
+<td>offset from the current instruction (PC)</td>
+<td>branch +4</td>
+<td>jump 4 instructions on</td>
+</tr>
+</tbody></table>
+<h3>Worked example</h3>
+<p>&quot;Store 100 as a constant; subtract it from the value at address 632; store the result in Total.&quot;</p>
+<pre><code>        LDD  632        ; ACC ← contents of 632
+        SUB  HUNDRED    ; ACC ← ACC − 100
+        STO  TOTAL      ; Total ← ACC
+
+HUNDRED: 100            ; label giving address containing 100
+TOTAL:   0              ; label for the result
+</code></pre>
+<p>Walk it through as the processor would:</p>
+<ol>
+<li><code>LDD 632</code> — <strong>direct</strong> addressing: go to memory location 632, copy whatever number lives there into the Accumulator. The ACC is the processor&#39;s only workspace; nothing can be calculated until an operand is loaded into it.</li>
+<li><code>SUB HUNDRED</code> — HUNDRED is a <em>label</em>, a name standing in for the address of the line <code>HUNDRED: 100</code>. So this means &quot;fetch the contents of that address (the value 100) and subtract it from what&#39;s in ACC&quot;. The result replaces ACC&#39;s old contents.</li>
+<li><code>STO TOTAL</code> — copy ACC&#39;s value out to the memory location labelled TOTAL. STO is the only way results get back into memory; until then they exist only in the register.</li>
+<li>The two labelled lines at the bottom aren&#39;t instructions at all — they&#39;re <strong>data declarations</strong>: &quot;reserve a memory cell here, call it HUNDRED, put 100 in it&quot;. Exam answers must include these in the label/contents table, with their initial values.</li>
+</ol>
+<p>Trace the indirect mode carefully: if location 420 contains 150, and 150 contains 26, then <code>LDI 420</code> puts <strong>26</strong> in ACC. Two hops: 420&#39;s contents (150) are not the data — they are <em>the address of</em> the data. Direct addressing stops after one hop; indirect follows the trail one step further. This is the pointer idea from section 13.1 implemented in hardware.</p>
+<p><strong>VB perspective:</strong> one line of VB compiles to many such instructions. <code>Total = Value - 100</code> is the whole program above — which is exactly the point of high-level languages.</p>
+<h2>Imperative (procedural) programming</h2>
+<p>The paradigm you already program in: a program is a <strong>sequence of statements that change the program&#39;s state</strong> (variables), using the classic constructs — <strong>sequence, selection (If/Select Case), iteration (For/While/Do)</strong> — organised into <strong>procedures and functions</strong> with parameters and return values. Structured programming (no jumps; single-entry single-exit blocks; modules) is its disciplined form.</p>
+<pre><code class="language-vb">&#39; imperative flavour: explicit steps, explicit state
+Function CountVowels(s As String) As Integer
+    Dim total As Integer = 0                          &#39; state
+    For i As Integer = 0 To s.Length - 1              &#39; iteration
+        If &quot;aeiou&quot;.Contains(s(i).ToString().ToLower()) Then     &#39; selection
+            total += 1                                &#39; state change
+        End If
+    Next
+    Return total
+End Function
+</code></pre>
+<p>Procedures (<code>Sub</code> — do something) vs functions (<code>Function</code> — return a value); parameters by value (<code>ByVal</code>, default — a copy) or by reference (<code>ByRef</code> — the caller&#39;s variable itself).</p>
+<h2>Declarative programming</h2>
+<p>You state <strong>facts</strong> and <strong>rules</strong> — knowledge — and ask <strong>goals</strong> (queries). The language&#39;s inference engine works out <em>how</em> to satisfy the goal; you never write the control flow. (Prolog-style syntax below, as used in P3.)</p>
+<h3>Facts</h3>
+<pre><code>01  subject(mathematics).            &#39; mathematics is a subject
+02  subject(physics).
+03  student(tomaz).                  &#39; tomaz is a student
+04  choice(tomaz, mathematics).      &#39; tomaz chose mathematics
+</code></pre>
+<p>Syntax discipline (marks hang on it): predicate names and atoms in <strong>lower case</strong>; each clause ends with a <strong>full stop</strong>; constants inside brackets.</p>
+<h3>Goals (queries)</h3>
+<p>A goal asks the system to find values that make a statement true. Variables are <strong>upper case</strong>.</p>
+<pre><code>choice(X, mathematics)        &#39; who chose mathematics?
+X = tomaz, pietre, nico       &#39; all matches, in the order the facts appear
+</code></pre>
+<p>Results are returned <strong>in the order the facts are listed</strong>, no capitals, no full stop.</p>
+<h3>Rules</h3>
+<p>A rule derives new knowledge from existing facts:</p>
+<pre><code>may_choose(N, S)
+    IF student(N) AND subject(S) AND NOT choice(N, S)
+</code></pre>
+<p>&quot;N may choose S if N is a student and S is a subject and N has not already chosen S.&quot;
+Building blocks: <strong>AND</strong> joins conditions, <strong>NOT</strong> negates one, and every condition is itself a fact pattern. (Comma <code>,</code> is accepted for AND.)</p>
+<h3>Thinking declaratively</h3>
+<p>Imperative asks &quot;what steps produce the answer?&quot; Declarative asks &quot;what is true about the answer?&quot; — you <em>describe</em> the solution space; the engine searches it. Strengths: knowledge bases, expert systems, logic puzzles, database queries. SQL is everyday declarative programming: <code>SELECT name FROM students WHERE grade &gt; 60</code> states <em>what</em> you want, never <em>how</em> to loop over rows.</p>
+<p>One refinement the June 2021 mark scheme credits: declarative programming has <strong>two flavours</strong>. The <strong>logic</strong> flavour is the Prolog-style facts-and-rules above — a program is a set of logical relations. The <strong>functional</strong> flavour builds programs by <em>applying functions to arguments</em> in a mathematical style (no state changes, no loops — just functions composed with functions; Haskell is the famous example). You won&#39;t write functional code in this course, but &quot;declarative can be logical or functional&quot; is a creditable point when describing the paradigm.</p>
+<p>And a distractor to recognise: exam matching questions have included &quot;<strong>programs based on events such as user actions or sensor outputs</strong>&quot; — that describes <em>event-driven</em> programming (how GUI apps work), which is <strong>not one of the four syllabus paradigms</strong>. It exists purely to catch candidates who match every line. If four paradigms are listed and five descriptions given, the event-driven one is the leftover.</p>
+<h3>VB contrast (same problem, two paradigms)</h3>
+<pre><code class="language-vb">&#39; Imperative: HOW — loop, test, collect
+For Each s In Students
+    If Not Chosen.Contains((s, &quot;physics&quot;)) Then
+        Console.WriteLine(s &amp; &quot; may choose physics&quot;)
+    End If
+Next
+</code></pre>
+<pre><code>&#39; Declarative: WHAT — one rule; the engine does the search
+may_choose(N, physics) IF student(N) AND NOT choice(N, physics)
+</code></pre>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/20-further-programming.svg" alt="20 Further Programming"></div><div class="cap">20 Further Programming</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-paradigms.html">Practise the Programming Paradigms: Low-Level, Imperative & Declarative flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="recursion.html"><div class="dir">← Previous</div>Recursion</a>
+    <a class="card next" href="oop.html"><div class="dir">Next →</div>Object-Oriented Programming</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

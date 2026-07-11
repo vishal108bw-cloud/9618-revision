@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Asymmetric Keys — two jobs, opposite directions</text>
+
+  <!-- PANEL 1: privacy -->
+  <rect x="30" y="50" width="800" height="200" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="430" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">1 · PRIVATE MESSAGE — encrypt with the RECEIVER'S PUBLIC key</text>
+
+  <rect x="60" y="110" width="130" height="90" rx="8" fill="#ffffff" stroke="#2563eb"/>
+  <text x="125" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">FRED</text>
+  <text x="125" y="160" text-anchor="middle" font-size="11" fill="#334155">(sender)</text>
+  <text x="125" y="182" text-anchor="middle" font-size="11" fill="#334155">has Sheila's 🔓 public</text>
+
+  <rect x="660" y="110" width="140" height="90" rx="8" fill="#ffffff" stroke="#2563eb"/>
+  <text x="730" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">SHEILA</text>
+  <text x="730" y="160" text-anchor="middle" font-size="11" fill="#334155">(receiver) generated</text>
+  <text x="730" y="178" text-anchor="middle" font-size="11" fill="#334155">the key pair; keeps</text>
+  <text x="730" y="196" text-anchor="middle" font-size="11" fill="#334155">🔑 private secret</text>
+
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <path d="M655,95 C 500,70 350,70 195,102" marker-end="url(#arrE)" stroke-dasharray="5 4"/>
+    <line x1="195" y1="155" x2="655" y2="155" marker-end="url(#arrE)"/>
+  </g>
+  <text x="425" y="88" text-anchor="middle" font-size="11.5" fill="#475569">① Sheila publishes / sends her PUBLIC key</text>
+  <rect x="330" y="132" width="190" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="425" y="154" text-anchor="middle" font-size="12" font-weight="600" fill="#78350f">② cipher text travels</text>
+  <text x="240" y="192" font-size="11.5" fill="#334155">encrypts with Sheila's PUBLIC key</text>
+  <text x="425" y="228" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">③ only Sheila's PRIVATE key decrypts — an interceptor with the public key learns nothing</text>
+
+  <!-- PANEL 2: signature -->
+  <rect x="30" y="270" width="800" height="200" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="430" y="298" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">2 · VERIFIED MESSAGE (digital signature) — encrypt with the SENDER'S PRIVATE key</text>
+
+  <rect x="60" y="330" width="130" height="90" rx="8" fill="#ffffff" stroke="#16a34a"/>
+  <text x="125" y="360" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">SENDER</text>
+  <text x="125" y="382" text-anchor="middle" font-size="11" fill="#334155">signs (encrypts digest)</text>
+  <text x="125" y="400" text-anchor="middle" font-size="11" fill="#334155">with own 🔑 PRIVATE</text>
+
+  <rect x="660" y="330" width="140" height="90" rx="8" fill="#ffffff" stroke="#16a34a"/>
+  <text x="730" y="360" text-anchor="middle" font-size="13.5" font-weight="700" fill="#14532d">ANYONE</text>
+  <text x="730" y="382" text-anchor="middle" font-size="11" fill="#334155">verifies with sender's</text>
+  <text x="730" y="400" text-anchor="middle" font-size="11" fill="#334155">🔓 PUBLIC key</text>
+
+  <line x1="195" y1="375" x2="655" y2="375" stroke="#475569" stroke-width="2" marker-end="url(#arrE)"/>
+  <rect x="320" y="352" width="210" height="34" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="425" y="374" text-anchor="middle" font-size="12" font-weight="600" fill="#14532d">message + signature travel</text>
+  <text x="425" y="440" text-anchor="middle" font-size="12" font-weight="600" fill="#14532d">it decrypts with the public key ⇒ it MUST have come from the private key's owner — origin + integrity proved.</text>
+  <text x="425" y="460" text-anchor="middle" font-size="11.5" fill="#334155">(The DIGITAL CERTIFICATE, issued by a CA, is what guarantees whose public key it really is.)</text>
+</svg>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abstract Data Types · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Abstract Data Types</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Abstract Data Types</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">36 cards · concept recall</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../learn/adts.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"What is an Abstract Data Type?","back":"A collection of data defined by the OPERATIONS allowed on it (its behaviour), independent of how it is implemented — e.g. a stack is 'push/pop, LIFO' whether built on an array or linked list."},{"front":"Stack: discipline and operations?","back":"LIFO (last in, first out). Push adds at the top, pop removes from the top; also peek, isEmpty, isFull. One accessible end."},{"front":"Queue: discipline and operations?","back":"FIFO (first in, first out). Enqueue adds at the tail, dequeue removes from the head. Two accessible ends."},{"front":"Give two uses of a stack and two of a queue.","back":"Stack: call stack for procedures/recursion, undo history, RPN evaluation, backtracking. Queue: print queues, keyboard buffers, process/ready queues, any first-come-first-served service."},{"front":"Why is a queue better than a stack for print jobs?","back":"Jobs should print in the order submitted (FIFO). With a stack the newest job would print first and the first job might never print until all others finished."},{"front":"What must Push check before adding, and Pop before removing?","back":"Push: stack not full (TopPointer at max). Pop: stack not empty (TopPointer = -1 / below base). Guard first, then move pointer and read/write in the right order."},{"front":"Array stack: what does TopOfStack = -1 mean, and what happens on push/pop?","back":"-1 = empty. Push: increment TopOfStack THEN store. Pop: read at TopOfStack THEN decrement."},{"front":"Weakness of a linear queue on an array?","back":"Dequeued cells at the front are never reused — the queue migrates down the array and reports 'full' even when mostly empty."},{"front":"How does a circular queue fix the linear queue's waste?","back":"Head and Tail pointers wrap to index 0 using MOD arithmetic (Tail = (Tail+1) MOD size); a NumberItems count distinguishes full from empty."},{"front":"Why does a circular queue need a NumberItems count?","back":"With wrapping, Head = Tail could mean either empty or full — the count (0 vs capacity) resolves the ambiguity."},{"front":"Compare and contrast a stack and a queue.","back":"Stack: LIFO, one accessible end, one moving pointer. Queue: FIFO, items added at one end and removed from the other, two pointers. Both are sequences of variable length."},{"front":"What is a linked list?","back":"A chain of nodes, each holding data plus a pointer/reference to the next node; a head pointer locates the first node; the last node's pointer is null."},{"front":"Justify a linked list over an array for a stack/list.","back":"Linked list is DYNAMIC — grows/shrinks as needed with no fixed capacity, and insert/delete just re-aim pointers (no shifting). An array is static/fixed size; when full the structure can't extend (though it gives direct index access)."},{"front":"How do you insert a node at the HEAD of a linked list?","back":"Create the node; point the new node's next at the current head; then move the head pointer to the new node. (Aim the new node FIRST or the chain is lost.)"},{"front":"How do you delete a node from the middle of a linked list?","back":"Walk with two references (previous, current) until current holds the target; set previous.Next to current.Next, bypassing the node. Special-case: target at head → move the head pointer."},{"front":"How is a linked list stored in an ARRAY?","back":"Rows hold Data + Pointer(next index); FirstNode points to the start of the data chain, FirstEmpty/FreePtr heads a chain of unused cells; -1 = null. Insert takes a cell from the free list; delete returns it."},{"front":"What is the free list (array-based linked list)?","back":"The chain of unused array cells, linked by their pointer fields and headed by FirstEmpty — insertions pop a cell from it, deletions push the freed cell back."},{"front":"What is an ordered binary (search) tree?","back":"Nodes each with data + left and right pointers, arranged so left subtree < node ≤ right subtree — enabling binary-search-style lookup and ordered traversal."},{"front":"How is a new value INSERTED into an ordered binary tree?","back":"Start at the root: go left if the value is smaller, right if greater/equal; repeat until the required pointer is null; attach the new node there and update the parent's pointer. Insertion is always at a leaf."},{"front":"How do you SEARCH an ordered binary tree?","back":"Compare with the current node: equal → found; smaller → follow left pointer; larger → follow right pointer; null pointer → not present. Each step discards a whole subtree."},{"front":"What is in-order traversal and why is it special?","back":"Recursively visit left subtree, then the node, then right subtree — on an ordered binary tree this outputs the values in ascending order."},{"front":"How is a binary tree stored in an array?","back":"An array of records/rows: LeftPtr | Data | RightPtr, plus a RootPtr to the root's index and a FreePtr/FreeNode for the next unused row; -1 for null pointers."},{"front":"How can a queue be implemented from TWO stacks?","back":"To enqueue: pop everything from stack 1 onto stack 2 (reversing order), push the new item, then pop all back to stack 1. The double reversal keeps the oldest item on top of stack 1, so pop = dequeue."},{"front":"What is a dictionary ADT?","back":"A collection of key→value pairs accessed BY KEY (not position): add(key,value), lookup(key), remove(key); keys unique. E.g. name → phone number."},{"front":"Give two ways to implement a dictionary.","back":"Parallel key/value arrays (linear search on keys); an array of key-value records; or a hash table for direct O(1) access. VB built-in: Dictionary(Of K, V)."},{"front":"What is a hash table?","back":"An array where each item's index is computed from its key by a hash function (e.g. key MOD size) — lookup re-hashes the key and goes straight to the slot: O(1) access."},{"front":"How are hash-table collisions handled?","back":"Linear probing (store/search onwards to the next free/matching slot, wrapping), a separate overflow area, or chaining (each slot holds a list). Reads must repeat the same strategy used for writes."},{"front":"What are the key features of a graph, and when is it the right ADT?","back":"A set of nodes/vertices connected by edges, optionally weighted and directed. Right choice for many-to-many relationships: road networks, social networks, computer networks, routes for Dijkstra/A*."},{"front":"Do you need to write code for graphs?","back":"No — the syllabus explicitly excludes writing graph code; you describe features, justify use, and trace A*/Dijkstra."},{"front":"Which ADT for: undo feature / job queue / sorted fast-search collection / lookup by key?","back":"Undo → stack; job queue → queue; sorted fast search+insert → binary tree; lookup by key → dictionary/hash table."},{"front":"Name the three binary-tree traversals and their visiting orders.","back":"Pre-order: node, left, right. In-order: left, node, right. Post-order: left, right, node. The prefix says when the node itself is visited."},{"front":"Why does IN-ORDER traversal of an ordered binary tree output ascending order?","back":"The tree stores smaller values down the left and larger down the right; visiting all-left, then the node, then all-right reads values back in exactly that sorted order."},{"front":"In post-order traversal, when is the ROOT output — and why?","back":"Last of all. Each call finishes both subtrees before announcing its own node, and every node sits below the root — so the root's turn comes at the very end. (Pre-order: root comes FIRST.)"},{"front":"A linked list stored in TWO parallel arrays — how does it work?","back":"One array holds the data, the other holds each index's NEXT pointer; HeadPointer gives the start. Walk with Pointer ← NextPointer(Pointer) until the terminator (0 or -1, as defined)."},{"front":"How is an item DELETED from an array-based linked list?","back":"The data isn't erased — the previous node's pointer is re-aimed past it, making the row unreachable. Exam tables just need each survivor pointing to the next survivor in order."},{"front":"'Explain how you could improve this simplified linked list' — the expected answer?","back":"Add a FREE-LIST pointer chaining the unused/deleted cells, so that space can be reused for future insertions (Nov 2022)."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

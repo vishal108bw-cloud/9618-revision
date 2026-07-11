@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Organisation, Access &amp; Hashing · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › File Organisation, Access &amp; Hashing</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 3 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">File Organisation, Access &amp; Hashing</h1>
+  <div class="pill-row"><span class="chip">syllabus 13.2</span>
+    <a class="chip" href="../flashcards/learn-file-organisation.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><h2>The problem</h2>
+<p>A file on disk is just a long sequence of records. <em>Organisation</em> is how records are physically arranged in the file; <em>access</em> is how you get a particular record back. Choosing well is the difference between finding 1 record among a million instantly and reading all million.</p>
+<p>Keep the vocabulary straight (examiners police it): you access a <strong>record within a file</strong>, not &quot;the file&quot;.</p>
+<h2>The three organisations</h2>
+<h3>Serial</h3>
+<p>Records are stored <strong>one after another in the order they arrive</strong> (chronological). No ordering by any field.</p>
+<ul>
+<li>Adding is trivial: append at the end.</li>
+<li>Finding means starting at record 1 and checking every record until hit or end-of-file.</li>
+<li>Natural fit: <strong>transaction logs</strong>, unprocessed orders, sensor readings — data that arrives over time and is processed in bulk later.</li>
+</ul>
+<h3>Sequential</h3>
+<p>Records are stored <strong>in order of a key field</strong> (a field that uniquely identifies each record, e.g. CustomerID).</p>
+<ul>
+<li>Finding: read from the start comparing keys — but you can <strong>stop early</strong> once the current key exceeds the target (the record can&#39;t be further on).</li>
+<li>Updating is awkward: inserting a record in the middle means <strong>rewriting the file</strong> (a new version is created — this is why master files are updated in batch runs).</li>
+<li>Natural fit: <strong>master files</strong> processed in key order (payroll, billing) — especially paired with a serial transaction file sorted then merged.</li>
+</ul>
+<h3>Random (direct)</h3>
+<p>Records are stored at locations <strong>computed from the key</strong> by a <strong>hashing algorithm</strong> — no physical ordering at all.</p>
+<ul>
+<li>Finding: recompute the hash from the key → jump straight to that address. One read (usually).</li>
+<li>Updating in place is easy — no rewriting.</li>
+<li>Natural fit: any application needing <strong>fast lookup/insert/update of individual records</strong> — customer databases, stock systems, DNS-style lookups.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Serial</th>
+<th>Sequential</th>
+<th>Random</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Physical order</td>
+<td>arrival order</td>
+<td>key-field order</td>
+<td>none (hash decides)</td>
+</tr>
+<tr>
+<td>Find a record</td>
+<td>check all from start</td>
+<td>from start, stop when key passed</td>
+<td>hash the key → direct jump</td>
+</tr>
+<tr>
+<td>Add a record</td>
+<td>append at end</td>
+<td>rewrite file in order</td>
+<td>store at hashed address</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>logs / transaction files</td>
+<td>batch master files</td>
+<td>on-line direct lookup</td>
+</tr>
+</tbody></table>
+<h2>The two access methods</h2>
+<p><strong>Sequential access</strong> — start at the beginning, read records one after another until the target is found (or, for a sequential file, until the key field exceeds the target / EOF). Works for <strong>serial and sequential</strong> files.</p>
+<p><strong>Direct access</strong> — jump straight to a record without reading the others. Works for:</p>
+<ul>
+<li><strong>random files</strong>: apply the hashing algorithm to the key → address.</li>
+<li><strong>sequential files</strong>: keep an <strong>index</strong> (a table of key → position); look up the key in the index, jump to the position. (An indexed-sequential file.)</li>
+</ul>
+<h2>Hashing algorithms</h2>
+<p>A <strong>hash function</strong> is a mathematical formula applied to the <strong>key field</strong> of a record, whose result is the <strong>address/location</strong> where that record is stored (or found). The classic exam example:</p>
+<pre><code>address = key MOD number_of_locations
+</code></pre>
+<p>e.g. <code>1030 MOD 3 = 1</code>, so record with key 1030 lives at location 1.</p>
+<p>Properties that matter: repeatable (same key → same address every time), fast, and spreads keys evenly across available locations.</p>
+<h3>Collisions</h3>
+<p>Two different keys can hash to the <strong>same address</strong> (<code>1030 MOD 3 = 1</code> and <code>1033 MOD 3 = 1</code>). That&#39;s a <strong>collision</strong>: the computed location is already occupied by a record with a <em>different</em> key.</p>
+<p>Three standard resolutions:</p>
+<ol>
+<li><strong>Open/linear probing (&quot;closed hashing&quot;)</strong> — store the record in the <strong>next free location</strong> after the hashed one, searching forward linearly (wrapping at the end).</li>
+<li><strong>Overflow area (&quot;open hashing&quot;)</strong> — keep a separate region of the file; colliding records go into the <strong>next free slot in the overflow area</strong>.</li>
+<li><strong>Chaining</strong> — each location holds a pointer to a <strong>list of records</strong> that hashed there; search that short list.</li>
+</ol>
+<p><strong>Reading back</strong> must mirror the writing rule: hash the key, look at that location, and if the key there doesn&#39;t match, continue the linear search / search the overflow area / walk the chain <strong>until the key matches</strong> — or conclude the record is absent.</p>
+<pre><code>   keys:   1030      1033        1036
+   hash:     1         1           1        (all collide!)
+             │         │           │
+   file:  [0]  [1:1030] [2:1033] [3:1036] [4]...     ← linear probing: next free slot
+</code></pre>
+<h2>File processing in VB</h2>
+<p>Text files (serial-style) use <code>StreamReader</code>/<code>StreamWriter</code> — covered fully in the File Processing section. For the <em>random-access</em> concept, VB&#39;s classic file functions map directly onto the exam&#39;s pseudocode (<code>SEEK</code>, <code>GETRECORD</code>, <code>PUTRECORD</code>):</p>
+<pre><code class="language-vb">Structure TAccount
+    &lt;VBFixedString(20)&gt; Dim Name As String
+    Dim AccountNumber As Integer
+End Structure
+
+Sub RandomFileDemo()
+    Dim Rec As TAccount
+    FileOpen(1, &quot;Accounts.dat&quot;, OpenMode.Random, , , Len(Rec))
+    &#39; write record to the address computed by a hash
+    Rec.Name = &quot;Ana&quot; : Rec.AccountNumber = 1030
+    Dim Address As Integer = Rec.AccountNumber Mod 100 + 1   &#39; hash: MOD 100 (VB record numbers start at 1)
+    FilePut(1, Rec, Address)                                  &#39; = SEEK + PUTRECORD
+    &#39; read it back directly
+    Dim Found As TAccount
+    FileGet(1, Found, Address)                                &#39; = SEEK + GETRECORD
+    Console.WriteLine(Found.Name)
+    FileClose(1)
+End Sub
+</code></pre>
+<p>The pseudocode equivalents you&#39;ll meet in Paper 3, and what each line is actually doing:</p>
+<pre><code>OPENFILE &quot;Accounts.dat&quot; FOR RANDOM
+Address ← Hash(Customer.AccountNumber)
+SEEK &quot;Accounts.dat&quot;, Address
+GETRECORD &quot;Accounts.dat&quot;, Customer
+CLOSEFILE &quot;Accounts.dat&quot;
+</code></pre>
+<ul>
+<li><code>OPENFILE … FOR RANDOM</code> — opening establishes the connection to the file and, crucially, the <strong>mode</strong>. RANDOM mode means &quot;I intend to jump to arbitrary record positions&quot;, unlike READ/WRITE modes which process from the start. Getting the mode right is usually a whole mark.</li>
+<li><code>Address ← Hash(Customer.AccountNumber)</code> — the hash function converts the record&#39;s <em>key</em> into the <em>position</em> where that record belongs. This is the line that makes the access &quot;direct&quot;: we compute where to look instead of searching.</li>
+<li><code>SEEK file, Address</code> — moves the file&#39;s internal position pointer straight to that record slot. Think of it as the disk equivalent of array indexing: no records before it are read.</li>
+<li><code>GETRECORD file, Customer</code> — copies the record at the current position into the program variable <code>Customer</code> (a record/UDT variable, so its fields are then reachable with dot notation). Writing is the mirror image: <code>PUTRECORD file, Customer</code> copies the variable&#39;s contents into the current slot.</li>
+<li><code>CLOSEFILE</code> — releases the file and flushes any buffered writes to disk. Written data can genuinely be lost without it, which is why the mark scheme always reserves a mark for closing.</li>
+</ul>
+<h2>Choosing organisation for a scenario (the design question)</h2>
+<p>Ask two things: <strong>how does data arrive?</strong> and <strong>how is it retrieved?</strong></p>
+<ul>
+<li>Arrives continuously, processed later in bulk → serial.</li>
+<li>Processed in key order against the whole file at once → sequential.</li>
+<li>Individual records needed instantly by key → random (hashing).</li>
+</ul>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/hash-table.svg" alt="Hashing &amp; Collision Resolution"></div><div class="cap">Hashing &amp; Collision Resolution</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/13-data-representation.svg" alt="13 Data Representation"></div><div class="cap">13 Data Representation</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/hash-insert-lookup.svg" alt="Hash Insert &amp; Lookup with Probing"></div><div class="cap">Hash Insert &amp; Lookup with Probing</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/choose-file-org.svg" alt="Decision: Which File Organisation?"></div><div class="cap">Decision: Which File Organisation?</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-file-organisation.html">Practise the File Organisation, Access & Hashing flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="user-defined-types.html"><div class="dir">← Previous</div>User-Defined Data Types</a>
+    <a class="card next" href="protocols.html"><div class="dir">Next →</div>Protocols &amp; the TCP/IP Stack</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

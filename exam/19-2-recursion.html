@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19.2 Recursion · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html" class="active">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Exam Notes</a> › 19.2 Recursion</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">EXAM-READY · TOPIC 19.2</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">19.2 Recursion</h1>
+  <div class="tested-banner"><span class="chip green">high frequency</span> <span><b>Tested:</b> 7 of 9 sessions 2021–2025 (P3 definitions/traces + P4 recursive questions worth 16–28 marks; iterative↔recursive rewrites BOTH directions)</span></div>
+  <div class="pill-row">
+    <a class="chip" href="../search.html#19.2" style="text-decoration:none">🔎 every past question on 19.2</a>
+    <a class="chip" href="../flashcards/exam-19-2.html" style="text-decoration:none">🃏 exam flashcards</a>
+  </div>
+  <article class="article"><p><strong>Frequency/weight:</strong> 67 primary marks + secondary presence in 8 more papers. P3: define/describe [2–3], trace table [4–5], compiler-and-stack [3–4]. P4: implement recursive function from pseudocode; convert iterative↔recursive [5–7 each].</p>
+<h2>Mark-point bank</h2>
+<p><strong>Describe recursion</strong> [2]: a process/function/procedure <strong>defined in terms of itself / calls itself</strong>; must have a <strong>base case</strong> (a way to return <strong>without</strong> a recursive call / terminating condition); (and) a <strong>general case</strong> where the recursive call happens.</p>
+<p><strong>Three essential features</strong> [3]: <strong>base case</strong> (stopping condition); <strong>general/recursive case</strong> (calls itself with a changed argument); calls <strong>converge on the base case</strong> so winding stops / unwinding can occur.</p>
+<p><strong>When beneficial + example</strong> [2–3]: when the problem is <strong>naturally defined in terms of smaller versions of itself</strong> — the recursive solution is <strong>simpler/shorter/clearer</strong>; examples: <strong>tree traversal</strong>, binary search, quicksort/merge sort, factorial/Fibonacci, directory traversal.</p>
+<p><strong>What the compiler does (stack)</strong> [4]: compiler produces <strong>object code</strong>; that <strong>pushes return addresses / parameter &amp; local-variable values onto a stack</strong> <strong>with each recursive call</strong> (= winding); after the <strong>base case</strong>, values/addresses are <strong>popped in reverse order</strong> (= unwinding); each level thus keeps its own state. <em>Why a stack</em>: calls complete in <strong>reverse order</strong> of being made — LIFO.</p>
+<h2>Trace tables (the 5-mark question)</h2>
+<p>Format used by mark schemes (learn the credit split):</p>
+<table>
+<thead>
+<tr>
+<th>Credit</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>call numbers column correct</td>
+</tr>
+<tr>
+<td>1</td>
+<td>function-call + parameter columns correct (winding calls listed)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>results down to the base case (winding rows)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>results back up from the base case (unwinding rows)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>return-value column correct</td>
+</tr>
+</tbody></table>
+<p>Method: number each call; write its arguments; when the body makes a recursive call, write the <em>pending</em> expression (e.g. <code>Fib(4)+Fib(3)</code>) and start a new row for the inner call; at the base case write its concrete return; then work <strong>back up</strong>, substituting returned values, bracketing the original call numbers on the unwinding rows.</p>
+<p>Also traced: recursive procedures that <strong>mutate arrays</strong> (Nov-style) — one row per call showing the array&#39;s state after that call&#39;s statements; follow the code mechanically, don&#39;t guess the intent.</p>
+<h2>P4 patterns (VB)</h2>
+<p><strong>Write recursive from iterative given</strong> — parameter carries the loop variable; loop-condition inverts into base case:</p>
+<pre><code class="language-vb">Function RecursiveVowels(Value As String) As Integer
+    If Value.Length = 0 Then Return 0                          &#39; base case
+    Dim First As String = Value.Substring(0, 1)
+    Dim Rest As String = Value.Substring(1)
+    If &quot;aeiou&quot;.Contains(First) Then
+        Return 1 + RecursiveVowels(Rest)                       &#39; general case (+1)
+    Else
+        Return RecursiveVowels(Rest)                           &#39; general case
+    End If
+End Function
+</code></pre>
+<p><strong>Recursive binary search</strong> (the 6-mark classic): base cases <code>First &gt; Last → -1</code> and <code>Data(Mid) = ToFind → Mid</code>; recursive calls with <code>Mid+1, Last</code> or <code>First, Mid-1</code>; <strong>Return in front of every recursive call</strong> (missing Returns = −1 bubbles up wrongly — a reported error).
+<strong>Convert recursive → iterative</strong>: remove the self-call; wrap the body in a loop driven by the old parameter; keep all the selection logic (another reported error: deleting the recursion line and changing nothing else). Both directions are examined at 6–7 marks: recursive→iterative on a TWO-branch function (Nov 2021 — X counts up or down toward Y depending on which is larger, so the loop needs both cases) and iterative→recursive on a queue-total (Nov 2022 — the FOR-loop counter becomes the parameter, loop test inverts to the base case returning 0, body becomes Queue[n] + RecCall(n−1)).</p>
+<p><strong>Implement given recursive pseudocode faithfully</strong> — every IF, every parameter, no added loops (iteration inside a recursive function = infinite calls).</p>
+<h2>Common mistakes (examiner-reported)</h2>
+<ul>
+<li>Definitions without the <strong>base case</strong> — &quot;calls itself&quot; alone is 1 mark, not 2.</li>
+<li>Traces: skipping the unwinding rows; wrong return-value propagation.</li>
+<li>P4: recursive answer to an &quot;iterative&quot; demand or vice versa — read the requirement word.</li>
+<li>Missing <code>Return</code> before recursive calls in functions.</li>
+<li>Compiler question answered with &quot;uses RAM&quot; instead of <strong>stack + return addresses + winding/unwinding</strong>.</li>
+</ul>
+</article>
+  <div class="sechead"><h2>Visuals for this topic</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/call-stack.svg" alt="Recursion: Winding &amp; Unwinding"></div><div class="cap">Recursion: Winding &amp; Unwinding</div></div></div>
+  <p style="margin-top:26px"><a class="btn solid" href="../search.html#19.2">See every past question on 19.2 →</a>
+     <a class="btn" style="border:1px solid var(--line)" href="../flashcards/exam-19-2.html">Drill the flashcards</a></p>
+  <div class="pager">
+    <a class="card" href="19-1-algorithms-adts.html"><div class="dir">← Previous</div>19.1 Algorithms &amp; ADTs</a>
+    <a class="card next" href="20-1-paradigms-oop.html"><div class="dir">Next →</div>20.1 Paradigms &amp; OOP</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

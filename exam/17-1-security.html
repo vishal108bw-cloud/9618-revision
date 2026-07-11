@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17.1 Security · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html" class="active">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Exam Notes</a> › 17.1 Security</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">EXAM-READY · TOPIC 17.1</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">17.1 Security</h1>
+  <div class="tested-banner"><span class="chip amber">rotating slot</span> <span><b>Tested:</b> Nov 2021, Nov 2022, June 2023, June 2024, June 2025, Nov 2025 (13 P3 papers). Absent Nov 2023 &amp; Nov 2024. Quantum: June 2023 only.</span></div>
+  <div class="pill-row">
+    <a class="chip" href="../search.html#17.1" style="text-decoration:none">🔎 every past question on 17.1</a>
+    <a class="chip" href="../flashcards/exam-17-1.html" style="text-decoration:none">🃏 exam flashcards</a>
+  </div>
+  <article class="article"><p><strong>Frequency/weight:</strong> 13 of 19 P3 papers (66 primary marks), 4–8 marks. Sub-topics rotate: SSL/TLS (2021, 2025), signatures+private keys (2022), asymmetric scenarios (2023–24), certificates (2022, 2024–25), quantum (2023).</p>
+<h2>How it&#39;s asked</h2>
+<ol>
+<li><strong>Asymmetric encryption scenario</strong> (Explain, 4): &quot;how does X send Y a confidential document&quot; — the four-step story.</li>
+<li><strong>Symmetric vs asymmetric</strong> (Explain differences, 3).</li>
+<li><strong>Purpose of quantum cryptography</strong> [2]; benefits/drawbacks [4].</li>
+<li><strong>Digital certificates</strong>: describe [3]; role in signatures [2]; contents [2]; <strong>how acquired</strong> [4].</li>
+<li><strong>SSL/TLS</strong>: functions [2]; appropriate situations [2]; <strong>use at client-server initiation</strong> [4]; the <strong>two TLS protocols</strong> [4].</li>
+</ol>
+<h2>Mark-point bank</h2>
+<p><strong>Asymmetric — send a private message</strong> [4, in order]: receiver(&#39;s computer) <strong>generates a matching key pair</strong> (public + private); receiver <strong>sends/publishes the public key</strong> (sender acquires it); sender <strong>encrypts the plain text with the receiver&#39;s PUBLIC key</strong> → cipher text; cipher text sent; <strong>only the receiver&#39;s PRIVATE key can decrypt</strong> it. <em>Name the parties from the scenario at every step.</em>
+<strong>Receive secure transmissions (organisation with two keys)</strong> [4]: same story from the receiver&#39;s side — distribute public key; senders encrypt with it; decrypt privately; private key never leaves.</p>
+<p><strong>Symmetric vs asymmetric differences</strong> [3, paired]: <strong>one shared key</strong> encrypts and decrypts <em>whereas</em> <strong>two keys</strong> (public/private); the symmetric <strong>key itself must be shared</strong> (interception risk) <em>whereas</em> only the public key is shared / private never transmitted → asymmetric <strong>more secure</strong>; symmetric <strong>fast/simple</strong> <em>whereas</em> asymmetric <strong>slower/complex</strong>; key lengths ~128/256-bit <em>vs</em> ~2048-bit.</p>
+<p><strong>Purpose of asymmetric</strong> [2]: provide <strong>better security</strong> using <strong>two different keys</strong> — one to encrypt, the <strong>matching</strong> one to decrypt.</p>
+<p><strong>Verified message to the public (signature principle)</strong> [2–3]: sender encrypts (digest) with <strong>their PRIVATE key</strong>; anyone decrypts with the sender&#39;s <strong>PUBLIC key</strong>; successful decryption <strong>proves origin/integrity</strong>.</p>
+<p><strong>Quantum cryptography — purpose</strong> [2]: produce a virtually <strong>unbreakable/un-hackable</strong> encryption (key distribution) system using the <strong>laws of quantum mechanics / properties of photons</strong>; <strong>detects eavesdropping</strong> (photon states change when measured); protects data on <strong>fibre-optic</strong> links; enables <strong>longer keys</strong>.
+<strong>Benefits</strong> (any 2): security based on <strong>physics not maths</strong> → virtually unhackable; <strong>eavesdropping detectable</strong>; <strong>longer keys</strong>; improving technology suited to high-value secrets.
+<strong>Drawbacks</strong> (any 2): needs <strong>expensive special equipment</strong>; works only over <strong>short distances</strong>; <strong>high error rates</strong> / polarisation can change in transit; <strong>lacks</strong> signature/certified-mail features; can hide <strong>criminal</strong> communications.</p>
+<p><strong>Private key — state</strong> [2] (Nov 2022): the <strong>unpublished/secret</strong> key — <strong>never transmitted anywhere</strong>; has a <strong>matching public key</strong>; <strong>decrypts data encrypted with its matching public key</strong>.</p>
+<p><strong>Digital signature — verify a received message</strong> [4] (Nov 2022): decrypt the signature <strong>with the sender&#39;s public key</strong> → recovers the <strong>digest that was sent</strong>; <strong>hash the received message</strong> with the <strong>same agreed hashing algorithm</strong> → the digest of what arrived; <strong>compare the two digests</strong>; <strong>same = message unaltered</strong> (different = tampered / not from the claimed sender).</p>
+<p><strong>Digital certificate — describe</strong> [3]: an <strong>electronic/online document</strong>; used to <strong>authenticate/prove the identity</strong> of a website/organisation/individual; <strong>issued by a Certificate Authority (CA)</strong>; contains <strong>identifying information and the public key</strong>.
+<strong>Contents</strong> [2, any two]: subject identity (domain/organisation), <strong>public key</strong>, serial number, validity dates, CA name, <strong>CA&#39;s digital signature</strong>.
+<strong>How acquired</strong> [4]: organisation <strong>generates a key pair</strong>; sends a <strong>certificate signing request</strong> (identity + public key) to a <strong>CA</strong>; CA <strong>verifies the identity</strong>; CA <strong>signs/issues</strong> the certificate (installed on the server).
+<strong>Role in digital signatures</strong> [2]: the certificate <strong>provides the public key</strong>; which is used to <strong>validate</strong> the signature / prove it was made by the <strong>matching private key</strong> of the certified organisation. <em>(Most candidates get the first mark and miss the second — say both.)</em>
+<strong>Why needed to validate a signature</strong> [3]: signature decrypts with a public key — but only a <strong>CA-vouched</strong> public key proves <em>whose</em> private key signed; the certificate <strong>binds the key to the verified identity</strong>; otherwise an impostor could substitute their own key pair.</p>
+<p><strong>SSL/TLS — functions</strong> [2, any two]: <strong>encrypts</strong> data in transit between client and server; <strong>authenticates</strong> the server (via its certificate); ensures <strong>data integrity</strong>.
+<strong>Appropriate situations</strong> [1 each]: online <strong>banking/payments</strong>, online <strong>shopping/checkout</strong>, <strong>logins</strong>, web <strong>email</strong>, any transfer of personal/confidential data.
+<strong>Client-server initiation (handshake)</strong> [4]: client sends <strong>hello</strong> (protocols/ciphers supported); server replies with its <strong>digital certificate</strong> (containing its public key); client <strong>verifies the certificate</strong> (trusted CA, validity); a <strong>session key</strong> is agreed/exchanged (protected by the server&#39;s public key); communication switches to <strong>(symmetric) encryption with the session key</strong>.
+<strong>TLS&#39;s two protocols</strong> [2+2]: <strong>handshake protocol</strong> — authenticates server/client and <strong>negotiates/exchanges keys</strong>; <strong>record protocol</strong> — carries the application <strong>data encrypted</strong> with the agreed session key.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>Key confusion: encrypting with the <strong>sender&#39;s</strong> key in privacy scenarios (it&#39;s the <strong>receiver&#39;s public</strong> key). Signatures are the reverse.</li>
+<li>Generic answers when a scenario names people — use the names (&quot;Fred encrypts with Sheila&#39;s public key&quot;).</li>
+<li>Certificate-signature answers stopping at &quot;provides the public key&quot; — add what the key <strong>validates</strong>.</li>
+<li>&quot;Quantum is very secure&quot; without physics/photons/eavesdropping-detection specifics.</li>
+<li>Muddling TLS handshake vs record protocols.</li>
+</ul>
+</article>
+  <div class="sechead"><h2>Visuals for this topic</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/asymmetric.svg" alt="Asymmetric Keys: Privacy vs Signature"></div><div class="cap">Asymmetric Keys: Privacy vs Signature</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/tls-handshake.svg" alt="TLS Handshake &amp; Record Protocols"></div><div class="cap">TLS Handshake &amp; Record Protocols</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/certificate.svg" alt="Acquiring a Digital Certificate"></div><div class="cap">Acquiring a Digital Certificate</div></div></div>
+  <p style="margin-top:26px"><a class="btn solid" href="../search.html#17.1">See every past question on 17.1 →</a>
+     <a class="btn" style="border:1px solid var(--line)" href="../flashcards/exam-17-1.html">Drill the flashcards</a></p>
+  <div class="pager">
+    <a class="card" href="16-2-translation.html"><div class="dir">← Previous</div>16.2 Translation, BNF &amp; RPN</a>
+    <a class="card next" href="18-1-ai.html"><div class="dir">Next →</div>18.1 Artificial Intelligence</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

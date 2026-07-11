@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19.1 Algorithms &amp; ADTs · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html" class="active">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Exam Notes</a> › 19.1 Algorithms &amp; ADTs</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">EXAM-READY · TOPIC 19.1</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">19.1 Algorithms &amp; ADTs</h1>
+  <div class="tested-banner"><span class="chip green">high frequency</span> <span><b>Tested:</b> every session 2021–2025, EVERY paper (P3 ~10 marks; P4 20–30 marks). The highest-mark topic in the qualification — 927 primary marks.</span></div>
+  <div class="pill-row">
+    <a class="chip" href="../search.html#19.1" style="text-decoration:none">🔎 every past question on 19.1</a>
+    <a class="chip" href="../flashcards/exam-19-1.html" style="text-decoration:none">🃏 exam flashcards</a>
+  </div>
+  <article class="article"><p><strong>Frequency/weight:</strong> 695 primary marks in the sample — a third of everything. P3: one pseudocode-completion/declaration question (~10 marks) + compare/justify parts. P4: at least one full implementation question every paper.</p>
+<h2>How it&#39;s asked — P3</h2>
+<ol>
+<li><strong>Complete pseudocode</strong> for stack/queue/tree operations [4–5 per routine].</li>
+<li><strong>Write declarations</strong> — constant, pointers, array [3].</li>
+<li><strong>Identifier tables</strong> — read pseudocode, name the identifiers [2].</li>
+<li><strong>Compare/justify</strong> — stack vs queue [2–3]; linked list vs array [2]; why queue for print jobs [3].</li>
+<li><strong>Trace/complete diagrams</strong> — binary tree after insertions [4]; linked list as array-of-records with free list [4]; search function completion [4].</li>
+<li><strong>Big O / performance</strong> [2–4].</li>
+</ol>
+<h2>The pseudocode routines (learn EXACTLY — gap-fills come from these)</h2>
+<p><strong>Stack</strong> (array <code>Stack[1:MaxSize]</code>, <code>TopPointer</code> ← 0 when empty; or 0-indexed with −1):</p>
+<pre><code>PROCEDURE Push(NewItem)                    FUNCTION Pop() RETURNS &lt;type&gt;
+  IF TopPointer &lt; MaxSize THEN               DECLARE Item : &lt;type&gt;
+     TopPointer ← TopPointer + 1             IF TopPointer &gt;= BasePointer THEN   // not empty
+     Stack[TopPointer] ← NewItem                Item ← Stack[TopPointer]
+  ELSE                                          TopPointer ← TopPointer - 1
+     OUTPUT &quot;Stack full&quot;                     ELSE
+  ENDIF                                         OUTPUT &quot;Stack empty&quot;
+ENDPROCEDURE                                 ENDIF
+                                             RETURN Item
+                                           ENDFUNCTION
+</code></pre>
+<p>Declarations [3]: <code>CONSTANT MaxSize = 100</code>, two INTEGER pointers, <code>DECLARE Stack : ARRAY[1:100] OF &lt;type&gt;</code>. Initialise: Base ← 1 (or 0), Top ← Base − 1.</p>
+<p><strong>Linear queue</strong> (<code>FrontPointer</code>, <code>RearPointer</code>, <code>Length</code>):</p>
+<pre><code>PROCEDURE Enqueue(NewItem)                 FUNCTION Dequeue() RETURNS &lt;type&gt;
+  IF Length &lt; MaxSize THEN                   IF Length &gt; 0 THEN
+     RearPointer ← RearPointer + 1              Item ← Queue[FrontPointer]
+     Queue[RearPointer] ← NewItem               FrontPointer ← FrontPointer + 1
+     Length ← Length + 1                        Length ← Length - 1
+  ENDIF                                      ELSE ...error... ENDIF
+ENDPROCEDURE                                 RETURN Item
+</code></pre>
+<p><strong>Circular queue</strong> adds the wrap: after incrementing a pointer, <code>IF Pointer &gt; MaxSize THEN Pointer ← 1</code> (or <code>Pointer ← (Pointer + 1) MOD MaxSize</code> when 0-indexed). Full test uses <strong>Length/NumberItems</strong>, never pointer equality.</p>
+<p><strong>Binary tree search (array of records with LeftPtr/Data/RightPtr, RootPtr, −1 null)</strong>:</p>
+<pre><code>FUNCTION SearchTree(Item) RETURNS INTEGER
+  NowPtr ← RootPtr
+  WHILE NowPtr &lt;&gt; -1
+     IF BinTree[NowPtr].Data &gt; Item THEN
+        NowPtr ← BinTree[NowPtr].LeftPtr
+     ELSE
+        IF BinTree[NowPtr].Data &lt; Item THEN
+           NowPtr ← BinTree[NowPtr].RightPtr
+        ELSE
+           RETURN NowPtr
+        ENDIF
+     ENDIF
+  ENDWHILE
+  RETURN NowPtr        // -1 = not found
+ENDFUNCTION
+</code></pre>
+<p><strong>Insertion sort (write from scratch — asked June 2025)</strong>:</p>
+<pre><code>FOR Index ← 2 TO 1000
+   Value ← DataArray[Index]
+   Position ← Index - 1
+   WHILE Position &gt; 0 AND DataArray[Position] &gt; Value
+      DataArray[Position + 1] ← DataArray[Position]
+      Position ← Position - 1
+   ENDWHILE
+   DataArray[Position + 1] ← Value
+NEXT Index
+</code></pre>
+<p><strong>Bubble sort</strong>: nested FOR (outer passes, inner to <code>Length − Pass − 1</code>), compare adjacent, swap via Temp; efficient version uses a Swapped flag in a WHILE.</p>
+<h2>Diagram questions — the drills</h2>
+<ul>
+<li><strong>Binary tree diagrams</strong>: insert values in the given order — first value = root; each subsequent: left if smaller, right if greater/equal; every unused pointer shown as <strong>−1</strong> (or 0 if specified). Then transfer to the <strong>array-of-records table in insertion order</strong> (index = arrival order), set <strong>RootPtr</strong> and <strong>FreePtr</strong> (next unused row).</li>
+<li><strong>Linked list (array + free list)</strong>: follow FirstNode chain for the data list; FreePtr chains the unused rows; after insert/delete, redraw pointers — a deleted node&#39;s row joins the free list.</li>
+<li><strong>Queue via two stacks</strong> [4]: stack 2 exists to <strong>reverse</strong> stack 1; to enqueue: <strong>pop all</strong> of stack 1 onto stack 2 → <strong>push new item</strong> → <strong>pop all back</strong>. (Or the mirror scheme for dequeue.)</li>
+</ul>
+<h2>Compare / justify bank</h2>
+<ul>
+<li><strong>Stack vs queue</strong> [2]: LIFO <em>whereas</em> FIFO; one accessible end (one moving pointer) <em>whereas</em> two ends (two pointers); both variable-length sequences.</li>
+<li><strong>Queue not stack for print jobs</strong> [3]: jobs must print <strong>in order received</strong>; queue is FIFO so first sent = first printed; a stack would print the <strong>newest</strong> first and the first job could wait indefinitely.</li>
+<li><strong>Linked list vs array (justify list)</strong> [2]: list is <strong>dynamic</strong> — grows/shrinks, no fixed capacity, insert/delete by <strong>re-aiming pointers</strong>; array is <strong>static/fixed size</strong> — full = stuck, inserts need shuffling. (Array&#39;s counter-point: direct index access.)</li>
+<li><strong>Graph — features + justify</strong> ⚠ <em>untested in sample</em>: nodes + edges (+weights); models <strong>many-to-many relationships</strong>; justify by scenario (&quot;locations = nodes, roads with distances = weighted edges; Dijkstra/A* then finds shortest route&quot;). No code required.</li>
+<li><strong>Dictionary</strong> ⚠ <em>untested</em>: key→value pairs accessed <strong>by key</strong>; implement via parallel arrays / array of records / <strong>hash table</strong>.</li>
+</ul>
+<h2>Big O [2–4]</h2>
+<p>State + interpret: <strong>linear O(n)</strong> — time grows in step with items; <strong>binary O(log n)</strong> — halves each step, time grows logarithmically (needs <strong>sorted</strong> data); <strong>bubble/insertion O(n²)</strong>; hashing/stack ops <strong>O(1)</strong>. &quot;Compare using Big O&quot; = give both values <strong>and</strong> the sorted-data condition <strong>and</strong> the growth meaning.</p>
+<h2>Added by the 2021/2022 papers</h2>
+<ul>
+<li><strong>Binary search, REPEAT/flag variant</strong> (Nov 2022 [6]): <code>Exit</code> flag; test <strong>Upper &lt; Lower</strong> first → &quot;does not exist&quot;; <code>Mid ← Lower + (Upper − Lower + 1) DIV 2</code>; move <code>Lower ← Mid + 1</code> / <code>Upper ← Mid − 1</code>; <code>UNTIL Exit</code>. Complete it in <em>its</em> style.</li>
+<li><strong>Big O extras</strong> (Nov 2022): O(log n) is the <strong>worst case</strong> for binary search; &quot;time rises linearly as items rise exponentially&quot; is a creditable phrasing; linear search = <strong>O(n)</strong> [1].</li>
+<li><strong>Insertion sort on PARALLEL arrays</strong> (June 2021 [6], written from scratch): temp-copy the score <strong>and</strong> both name elements; the WHILE shifts all three together; final insertion places all three. One companion array forgotten = marks gone.</li>
+<li><strong>Linked list as TWO parallel 1D arrays</strong> (Nov 2022 [10]): data array + NextPointer array + HeadPointer, terminator may be <strong>0</strong>; after deletions, complete the pointer table (each survivor points to the next survivor in order); search pseudocode advances with <code>Pointer ← NextPointer[Pointer]</code>; <strong>improvement question</strong> → &quot;add a FREE-LIST pointer so unused/deleted cells can be reused&quot;.</li>
+<li><strong>Stack code via a given helper</strong> (Nov 2021 [5]): <code>AddInteger</code> must CALL the provided <code>StackFull()</code> in the IF, return a suitable message for full, else increment <code>TopOfStack</code>, assign <code>ArrayStack[TopOfStack] ← NewInteger</code>, return an added message — a RETURNS STRING function.</li>
+<li><strong>Priority-pair sort</strong> (Nov 2022 P4): 2D array of (job, priority) — insertion sort must move both columns together, sorted on the priority column.</li>
+<li><strong>ADT quick-fire</strong>: &quot;identify two ADTs other than a stack&quot; [2] — linked list, queue, binary tree.</li>
+</ul>
+<h2>Common mistakes (examiner-reported)</h2>
+<ul>
+<li>Pop/dequeue updating the pointer <strong>before</strong> reading the item (reads the wrong slot).</li>
+<li>Circular queue full-test with pointers instead of the count; forgetting the wrap line.</li>
+<li>Binary search/tree: comparing the <strong>index</strong> not the <strong>element</strong>; no not-found exit when pointers cross / null reached.</li>
+<li>Gap-fills that ignore the given identifiers (invent nothing — use the table&#39;s names exactly).</li>
+<li>Tree diagrams: equal values sent left (convention here: <strong>right</strong> on ≥, unless the paper defines otherwise — follow the paper).</li>
+<li>&quot;Compare&quot; answers listing properties of one structure only.</li>
+</ul>
+</article>
+  <div class="sechead"><h2>Visuals for this topic</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/stack-queue.svg" alt="Stack vs Queue on Arrays"></div><div class="cap">Stack vs Queue on Arrays</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/circular-queue.svg" alt="Circular Queue Wrap-Around"></div><div class="cap">Circular Queue Wrap-Around</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/linked-list.svg" alt="Linked List: Objects &amp; Free-List Array"></div><div class="cap">Linked List: Objects &amp; Free-List Array</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/binary-tree.svg" alt="Ordered Binary Tree + Array of Records"></div><div class="cap">Ordered Binary Tree + Array of Records</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/binary-search.svg" alt="Binary Search Algorithm"></div><div class="cap">Binary Search Algorithm</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/bubble-sort.svg" alt="Bubble Sort (flagged)"></div><div class="cap">Bubble Sort (flagged)</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/insertion-sort.svg" alt="Insertion Sort"></div><div class="cap">Insertion Sort</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/choose-adt.svg" alt="Decision: Which ADT?"></div><div class="cap">Decision: Which ADT?</div></div></div>
+  <p style="margin-top:26px"><a class="btn solid" href="../search.html#19.1">See every past question on 19.1 →</a>
+     <a class="btn" style="border:1px solid var(--line)" href="../flashcards/exam-19-1.html">Drill the flashcards</a></p>
+  <div class="pager">
+    <a class="card" href="18-1-ai.html"><div class="dir">← Previous</div>18.1 Artificial Intelligence</a>
+    <a class="card next" href="19-2-recursion.html"><div class="dir">Next →</div>19.2 Recursion</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

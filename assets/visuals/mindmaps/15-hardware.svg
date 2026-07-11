@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 758" font-family="Segoe UI, system-ui, sans-serif">
+  <text x="450" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Mind Map · 15 Hardware &amp; Virtual Machines</text>
+<path d="M450,128 C 450,139 232.5,129 232.5,150" stroke="#2563eb" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,139 687.5,129 687.5,150" stroke="#16a34a" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,274 687.5,264 687.5,420" stroke="#d97706" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,294 232.5,284 232.5,460" stroke="#7c3aed" stroke-width="2" fill="none" opacity="0.55"/>
+  <rect x="300" y="50" width="300" height="92" rx="30" fill="#78350f"/>
+  <text x="450" y="86" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">15 · HARDWARE</text>
+  <text x="450" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fef3c7">&amp; VMs</text>
+
+  <rect x="20" y="150" width="425" height="288" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <foreignObject x="20" y="150" width="425" height="288">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#1e3a8a;margin:0 0 7px;letter-spacing:.01em">15.1 RISC vs CISC · PIPELINING · INTERRUPTS</div>
+      <div style="margin:0 0 4px;color:#334155">RISC: few simple FIXED-length 1-cycle instructions, few modes, many registers, hard-wired CU, split data/instruction cache, pipelines well.</div><div style="margin:0 0 4px;color:#334155">CISC: many complex variable-length multi-cycle instructions, microprogrammed (or mixed) CU, fewer registers.</div><div style="margin:0 0 4px;color:#334155">PIPELINE IF-ID-OF-IE-WB: n instructions in n+4 cycles — throughput up.</div><div style="margin:0 0 4px;color:#334155">Interrupt: checked each F-E cycle → state saved on stack → ISR → restore. Pipelined: discard all but the WB-stage instruction, service, refill.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="150" width="425" height="248" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <foreignObject x="475" y="150" width="425" height="248">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#14532d;margin:0 0 7px;letter-spacing:.01em">FLYNN’S FOUR + MASSIVELY PARALLEL</div>
+      <div style="margin:0 0 4px;color:#334155">SISD — one CPU, sequential (classic PC).</div><div style="margin:0 0 4px;color:#334155">SIMD — same operation on many data items (GPU pixels).</div><div style="margin:0 0 4px;color:#334155">MISD — different operations, same data (fault-tolerant voting).</div><div style="margin:0 0 4px;color:#334155">MIMD — many CPUs, independent instructions and data (multi-core).</div><div style="margin:0 0 4px;color:#334155">Massively parallel: thousands of processors on one problem, network infrastructure, MESSAGE passing.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="420" width="425" height="308" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <foreignObject x="475" y="420" width="425" height="308">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#78350f;margin:0 0 7px;letter-spacing:.01em">15.2 BOOLEAN ALGEBRA &amp; LOGIC</div>
+      <div style="margin:0 0 4px;color:#334155">SOP = one AND-term per 1-row; truth tables need the working columns (P, Q, R…).</div><div style="margin:0 0 4px;color:#334155">K-MAP: Gray order 00 01 11 10 · loops 1/2/4/8, as big &amp; few as possible, wrap allowed, never a 0.</div><div style="margin:0 0 4px;color:#334155">LAWS: De Morgan (break the bar, flip the operator), distributive, complement, identity, redundancy.</div><div style="margin:0 0 4px;color:#334155">ADDERS: half = XOR + AND (2 inputs); full = 2 half + OR (3 inputs) — name the circuit, know both outputs.</div><div style="margin:0 0 4px;color:#334155">FLIP-FLOPS (drawn Nov 22): SR = 2 cross-coupled NOR/NAND, 11 invalid; JK adds clock, 11 toggles; stores 1 bit.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="20" y="460" width="425" height="248" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+  <foreignObject x="20" y="460" width="425" height="248">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#4c1d95;margin:0 0 7px;letter-spacing:.01em">VIRTUAL MACHINES</div>
+      <div style="margin:0 0 4px;color:#334155">Software emulation of a computer — the guest OS believes its hardware is real.</div><div style="margin:0 0 4px;color:#334155">HOST OS: on the physical hardware, allocates real resources. GUEST OS: inside the VM, requests translated.</div><div style="margin:0 0 4px;color:#334155">+ several OSes on one machine · sandbox/testing · legacy software.</div><div style="margin:0 0 4px;color:#334155">− slower (translation overhead) · powerful host needed · licence cost. (≠ virtual memory!)</div>
+    </div>
+  </foreignObject>
+</svg>

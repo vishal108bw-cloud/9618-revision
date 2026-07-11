@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocols &amp; the TCP/IP Stack · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › Protocols &amp; the TCP/IP Stack</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 4 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">Protocols &amp; the TCP/IP Stack</h1>
+  <div class="pill-row"><span class="chip">syllabus 14.1</span>
+    <a class="chip" href="../flashcards/learn-protocols.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><h2>Why protocols are essential</h2>
+<p>A <strong>protocol</strong> is an agreed set of rules governing how data is transmitted between devices: format, order, speed, error handling, addressing. Without one, two computers literally cannot interpret each other&#39;s signals.</p>
+<p>Protocols matter because they:</p>
+<ul>
+<li>give <strong>both ends the same rules</strong>, so data sent by one machine is meaningful to the other;</li>
+<li>let devices from <strong>different manufacturers, platforms and operating systems</strong> interoperate;</li>
+<li>make communication <strong>independent of hardware/software</strong> choices at each end.</li>
+</ul>
+<h2>Layering — why a stack?</h2>
+<p>Network communication is too complex to solve as one lump, so it is split into <strong>layers</strong>, each with its <strong>own limited functionality</strong> and its own protocols. The set of protocols working together is a <strong>protocol suite</strong>; its layered arrangement is a <strong>protocol stack</strong>.</p>
+<p>Rules of the stack:</p>
+<ul>
+<li>each layer <strong>only talks to the layers directly above and below</strong> it, through defined <strong>interfaces</strong>;</li>
+<li>as data goes <em>down</em> the sender&#39;s stack, each layer <strong>adds its own header</strong> (encapsulation); the receiver&#39;s stack strips them in reverse;</li>
+<li>a layer can be changed internally without breaking the others (that&#39;s the point of the interfaces).</li>
+</ul>
+<h2>The TCP/IP suite — four layers</h2>
+<pre><code>  SENDER                                          RECEIVER
+┌─────────────────┐                          ┌─────────────────┐
+│ 4 APPLICATION   │  HTTP, SMTP, FTP…        │ 4 APPLICATION   │
+├─────────────────┤                          ├─────────────────┤
+│ 3 TRANSPORT     │  TCP — segments, ports   │ 3 TRANSPORT     │
+├─────────────────┤                          ├─────────────────┤
+│ 2 INTERNET      │  IP — packets, routing   │ 2 INTERNET      │
+├─────────────────┤                          ├─────────────────┤
+│ 1 LINK          │  frames, MAC, hardware   │ 1 LINK          │
+└────────┬────────┘                          └────────▲────────┘
+         └────────────  physical network  ───────────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Job (what to say in an answer)</th>
+<th>Typical protocols</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Application</strong></td>
+<td>Where the <strong>user&#39;s software interacts</strong> with the network; provides the protocols that applications use to exchange data (web, mail, files)</td>
+<td>HTTP(S), FTP, SMTP, POP3, IMAP, BitTorrent, DNS</td>
+</tr>
+<tr>
+<td><strong>Transport</strong></td>
+<td><strong>Host-to-host delivery</strong>: breaks data into <strong>segments/packets</strong>, adds <strong>sequence numbers</strong>, establishes end-to-end connection, <strong>controls the flow</strong> of packets, ensures data arrives <strong>error-free and complete</strong> (acknowledges receipt; retransmits lost packets)</td>
+<td>TCP (also UDP)</td>
+</tr>
+<tr>
+<td><strong>Internet</strong></td>
+<td><strong>Addressing and routing</strong>: puts segments into <strong>packets/datagrams</strong> with <strong>source &amp; destination IP addresses</strong>; <strong>identifies the intended network and host</strong>; routes each packet independently along the optimum route (IP address + port number together form a <strong>socket</strong>)</td>
+<td>IP</td>
+</tr>
+<tr>
+<td><strong>Link</strong></td>
+<td>Physical transmission on the <strong>local network segment</strong>: formats data into <strong>frames</strong>, uses <strong>MAC addresses</strong>, gives access to the physical medium</td>
+<td>Ethernet, Wi-Fi drivers</td>
+</tr>
+</tbody></table>
+<p>A message travelling host→host: Application data → Transport chops + sequence-numbers it → Internet wraps each piece with IP addresses and routes it → Link frames it onto the wire; at the destination the layers unwrap in reverse and Transport reassembles the segments in order.</p>
+<h2>The application-layer protocols you must know</h2>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Stands for</th>
+<th>Purpose (one-liner you can expand)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>HTTP</strong></td>
+<td>HyperText Transfer Protocol</td>
+<td>transfers hypertext documents/web-page files between web server and browser (HTTPS = encrypted with TLS)</td>
+</tr>
+<tr>
+<td><strong>FTP</strong></td>
+<td>File Transfer Protocol</td>
+<td>transfers files between a server and a client on a network (upload/download)</td>
+</tr>
+<tr>
+<td><strong>SMTP</strong></td>
+<td>Simple Mail Transfer Protocol</td>
+<td><strong>sends</strong> email from client towards the destination mail server (and between mail servers)</td>
+</tr>
+<tr>
+<td><strong>POP3</strong></td>
+<td>Post Office Protocol v3</td>
+<td><strong>receives</strong> email: downloads messages from the mail server to the client (typically then deleted from server)</td>
+</tr>
+<tr>
+<td><strong>IMAP</strong></td>
+<td>Internet Message Access Protocol</td>
+<td><strong>receives</strong> email: messages stay <strong>on the server</strong>, read/managed from multiple devices which stay in sync</td>
+</tr>
+<tr>
+<td><strong>BitTorrent</strong></td>
+<td>—</td>
+<td><strong>peer-to-peer file sharing</strong> (see below)</td>
+</tr>
+</tbody></table>
+<p>POP3 vs IMAP in one line: POP3 <em>takes the post home</em>; IMAP <em>reads it at the post office</em> so every device sees the same mailbox.</p>
+<h2>BitTorrent — peer-to-peer file sharing</h2>
+<p>The claim to unpack: <em>&quot;BitTorrent provides peer-to-peer file sharing.&quot;</em></p>
+<ul>
+<li>There is <strong>no central file server</strong>; every user&#39;s computer is a <strong>peer</strong> of equal status.</li>
+<li>A file is split into many <strong>pieces</strong>; the group of peers sharing a file is a <strong>swarm</strong>.</li>
+<li>Peers <strong>download pieces from many peers simultaneously and upload pieces they already have</strong> to others — sharing is two-way while downloading.</li>
+<li>A <strong>seed</strong> holds a complete copy; a <strong>leech</strong> is still downloading. A <strong>tracker</strong> (or DHT) tells peers who else is in the swarm; a small <strong>.torrent/metadata</strong> file describes the pieces.</li>
+<li>Because load is spread across thousands of peers, sharing huge files scales far better than one server serving everyone.</li>
+</ul>
+<h2>VB angle</h2>
+<p>Networking implementation is beyond the syllabus, but recognise the mapping: when a VB program calls, say, an HTTP request, the Application layer is your code + HTTP; TCP/IP layers below are handled by the OS. One line for intuition:</p>
+<pre><code class="language-vb">Dim html As String = New Net.WebClient().DownloadString(&quot;https://example.com&quot;)
+&#39; Your code lives at the Application layer; TCP segments, IP packets and
+&#39; Ethernet frames are created underneath without you seeing them.
+</code></pre>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/tcpip-stack.svg" alt="The TCP/IP Protocol Stack"></div><div class="cap">The TCP/IP Protocol Stack</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/14-communication.svg" alt="14 Communication"></div><div class="cap">14 Communication</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-protocols.html">Practise the Protocols & the TCP/IP Stack flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="file-organisation.html"><div class="dir">← Previous</div>File Organisation, Access &amp; Hashing</a>
+    <a class="card next" href="switching.html"><div class="dir">Next →</div>Circuit Switching &amp; Packet Switching</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

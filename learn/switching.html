@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Switching &amp; Packet Switching · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › Circuit Switching &amp; Packet Switching</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 5 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">Circuit Switching &amp; Packet Switching</h1>
+  <div class="pill-row"><span class="chip">syllabus 14.2</span>
+    <a class="chip" href="../flashcards/learn-switching.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><h2>Two philosophies for moving a message</h2>
+<p>To get a message from A to B across a network you either <strong>reserve a road</strong> (circuit switching) or <strong>post it in parcels</strong> (packet switching).</p>
+<h2>Circuit switching</h2>
+<p>A <strong>dedicated physical path (circuit)</strong> is set up between sender and receiver <strong>before</strong> transmission begins, lasts for the <strong>whole</strong> communication, and is torn down afterwards. All data flows along that same route as a continuous stream, usually bidirectionally. The old telephone network is the canonical example.</p>
+<p><strong>Benefits</strong></p>
+<ul>
+<li>The <strong>whole bandwidth</strong> of the channel is available — fixed, guaranteed data rate.</li>
+<li>Data arrives <strong>in the order sent</strong> (single route) → no reassembly needed.</li>
+<li>Fast, reliable, low-latency once connected → suits <strong>real-time</strong> uses (voice/video calls).</li>
+<li>No per-packet routing decisions — a simple transfer method.</li>
+</ul>
+<p><strong>Drawbacks</strong></p>
+<ul>
+<li>The circuit is <strong>reserved even during silences</strong> — bandwidth is wasted; nobody else can use it.</li>
+<li><strong>Setup time</strong> before any data can flow.</li>
+<li><strong>No alternative route</strong>: if a link on the circuit fails, the communication fails.</li>
+<li>Dedicated end-to-end paths are expensive to scale.</li>
+<li>Data travelling one fixed route can be easier to intercept.</li>
+</ul>
+<p><strong>Where appropriate</strong>: a continuous, real-time connection is needed — traditional voice calls, live video links, private lines between two sites.</p>
+<h2>Packet switching</h2>
+<p>The message is <strong>split into packets</strong> (typically ~KBs). Each packet carries a <strong>header</strong> with the destination (IP) address, a <strong>sequence number</strong>, and error-checking data. Packets are sent <strong>independently</strong>: each may take a <strong>different route</strong>, decided hop-by-hop by routers. At the destination they are <strong>reassembled in sequence-number order</strong>. This is how the internet works.</p>
+<p><strong>Benefits</strong></p>
+<ul>
+<li><strong>No dedicated line</strong>: bandwidth is shared — many communications interleave over the same links → efficient and cheap.</li>
+<li><strong>Robust</strong>: packets are <strong>re-routed around failed or congested links</strong>.</li>
+<li>Lost/corrupted packets can be <strong>individually re-sent</strong> rather than restarting everything.</li>
+<li>No setup delay; scales to huge networks.</li>
+<li>Harder to intercept a whole message (pieces travel different paths).</li>
+</ul>
+<p><strong>Drawbacks</strong></p>
+<ul>
+<li>Packets can arrive <strong>out of order</strong> and must be reassembled — needs processing and buffering.</li>
+<li><strong>Delays vary</strong> (congestion) → less ideal for real-time media without extra help.</li>
+<li>Each packet carries <strong>header overhead</strong>.</li>
+<li>Packets can be lost/dropped and must be detected and retransmitted.</li>
+</ul>
+<p><strong>Where appropriate</strong>: virtually all data traffic — web, email, file transfer, messaging — anything that values efficiency and robustness over a guaranteed continuous channel.</p>
+<h2>How a message crosses the internet (packet-switched)</h2>
+<ol>
+<li>The sending host <strong>splits</strong> the message into packets; each gets a header: destination &amp; source IP address, <strong>sequence number</strong>, checksum.</li>
+<li>Each packet is passed to the network and travels <strong>hop to hop between routers</strong>.</li>
+<li><strong>Each router</strong> examines the destination address and forwards the packet on the best next link (see below). Different packets <strong>may take different routes</strong>.</li>
+<li>Packets arriving <strong>out of order</strong> are held and <strong>reassembled using the sequence numbers</strong>.</li>
+<li>Missing/corrupt packets are detected (checksums, acknowledgements/timeouts) and <strong>retransmitted</strong> — this is how packet switching guarantees a <em>complete</em> message.</li>
+</ol>
+<pre><code>   message ──▶ [P1][P2][P3][P4]                 ┌─R2─────R4─┐
+                                    P1,P4 ─────▶│           │─────▶  reassemble
+   sender ──────────────────────── R1           │           R6 ────▶ [P1][P2][P3][P4]
+                                    P2,P3 ─────▶└─R3─────R5─┘        by sequence no.
+</code></pre>
+<h2>The router&#39;s job</h2>
+<p>A <strong>router</strong> connects networks and forwards packets towards their destination:</p>
+<ul>
+<li><strong>reads the destination IP address</strong> in each packet&#39;s header;</li>
+<li>consults its <strong>routing table</strong> to choose the <strong>best next hop</strong> (shortest/least congested/cheapest route at that moment);</li>
+<li><strong>forwards</strong> the packet out of the corresponding link;</li>
+<li>if a link is down or congested, chooses an <strong>alternative route</strong>;</li>
+<li>(updates its routing table by exchanging information with neighbouring routers.)</li>
+</ul>
+<h2>Side-by-side summary</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Circuit switching</th>
+<th>Packet switching</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Path</td>
+<td>one dedicated route, fixed before transfer</td>
+<td>none reserved; chosen per packet, per hop</td>
+</tr>
+<tr>
+<td>Setup</td>
+<td>required before data flows</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Message</td>
+<td>continuous stream, stays intact</td>
+<td>split into packets</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>arrives in order sent</td>
+<td>may arrive out of order; reassembled by sequence number</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td>whole channel reserved (wasted when idle)</td>
+<td>shared with other traffic</td>
+</tr>
+<tr>
+<td>Failure of a link</td>
+<td>communication fails</td>
+<td>packets re-routed</td>
+</tr>
+<tr>
+<td>Errors</td>
+<td>resend whole transmission</td>
+<td>resend individual packets</td>
+</tr>
+<tr>
+<td>Best at</td>
+<td>real-time continuous (voice/video)</td>
+<td>data (web, email, files)</td>
+</tr>
+</tbody></table>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/packet-switching.svg" alt="Packet Switching Journey"></div><div class="cap">Packet Switching Journey</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/14-communication.svg" alt="14 Communication"></div><div class="cap">14 Communication</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-switching.html">Practise the Circuit Switching & Packet Switching flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="protocols.html"><div class="dir">← Previous</div>Protocols &amp; the TCP/IP Stack</a>
+    <a class="card next" href="processors.html"><div class="dir">Next →</div>Processors: RISC/CISC, Pipelining, Parallel &amp; Virtual Machines</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

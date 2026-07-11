@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 698" font-family="Segoe UI, system-ui, sans-serif">
+  <text x="450" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Mind Map · 14 Communication &amp; Internet Technologies</text>
+<path d="M450,128 C 450,139 232.5,129 232.5,150" stroke="#2563eb" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,139 687.5,129 687.5,150" stroke="#16a34a" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,234 687.5,224 687.5,340" stroke="#d97706" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,264 232.5,254 232.5,400" stroke="#dc2626" stroke-width="2" fill="none" opacity="0.55"/>
+  <rect x="300" y="50" width="300" height="92" rx="30" fill="#14532d"/>
+  <text x="450" y="86" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">14 · COMMS</text>
+  <text x="450" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#dcfce7">&amp; INTERNET</text>
+
+  <rect x="20" y="150" width="425" height="228" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <foreignObject x="20" y="150" width="425" height="228">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#1e3a8a;margin:0 0 7px;letter-spacing:.01em">14.1 PROTOCOLS &amp; THE TCP/IP STACK</div>
+      <div style="margin:0 0 4px;color:#334155">WHY: shared rules → different platforms interoperate, independent of hardware/software.</div><div style="margin:0 0 4px;color:#334155">STACK top→bottom: APPLICATION (user protocols) → TRANSPORT (TCP: segments, sequence numbers, flow control, error-free) → INTERNET (IP addressing + routing; socket = IP + port) → LINK (frames, MAC).</div><div style="margin:0 0 4px;color:#334155">Layers talk only to neighbours via interfaces; headers added going down, stripped going up.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="150" width="425" height="168" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <foreignObject x="475" y="150" width="425" height="168">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#14532d;margin:0 0 7px;letter-spacing:.01em">THE SIX NAMED PROTOCOLS</div>
+      <div style="margin:0 0 4px;color:#334155">HTTP — web pages/hypertext · FTP — file transfer.</div><div style="margin:0 0 4px;color:#334155">SMTP — SEND email · POP3 — receive (download &amp; delete) · IMAP — receive (stays on server, synced).</div><div style="margin:0 0 4px;color:#334155">BitTorrent — peer-to-peer: equal peers, no central server, file in pieces, swarm/seed/tracker.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="340" width="425" height="228" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <foreignObject x="475" y="340" width="425" height="228">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#78350f;margin:0 0 7px;letter-spacing:.01em">14.2 CIRCUIT SWITCHING</div>
+      <div style="margin:0 0 4px;color:#334155">Dedicated path, set up BEFORE transfer, lasts the whole call, same route, in order.</div><div style="margin:0 0 4px;color:#334155">+ whole bandwidth, fixed rate, real-time, no reassembly.</div><div style="margin:0 0 4px;color:#334155">− wasted when idle, setup delay, no alternative route on failure, cost.</div><div style="margin:0 0 4px;color:#334155">USE: voice calls, live video. Compare = PAIRED statements (“…whereas…”).</div>
+    </div>
+  </foreignObject>
+
+  <rect x="20" y="400" width="425" height="268" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+  <foreignObject x="20" y="400" width="425" height="268">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#7f1d1d;margin:0 0 7px;letter-spacing:.01em">14.2 PACKET SWITCHING</div>
+      <div style="margin:0 0 4px;color:#334155">Message split into packets: header = destination IP + SEQUENCE NUMBER + checksum.</div><div style="margin:0 0 4px;color:#334155">Independent routes via ROUTERS (read IP → routing table → best next hop).</div><div style="margin:0 0 4px;color:#334155">+ shared bandwidth, re-routes round failure, only lost packets resent.</div><div style="margin:0 0 4px;color:#334155">− out-of-order arrival (reassemble by sequence number), variable delay, header overhead.</div><div style="margin:0 0 4px;color:#334155">Complete message guaranteed by sequence numbers + acknowledgements/resends.</div>
+    </div>
+  </foreignObject>
+</svg>

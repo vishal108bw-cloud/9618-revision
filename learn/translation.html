@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translation Software: Interpreters, Compilation, BNF &amp; RPN · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › Translation Software: Interpreters, Compilation, BNF &amp; RPN</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 9 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">Translation Software: Interpreters, Compilation, BNF &amp; RPN</h1>
+  <div class="pill-row"><span class="chip">syllabus 16.2</span>
+    <a class="chip" href="../flashcards/learn-translation.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><h2>Interpreter vs compiler — the core distinction</h2>
+<p>A <strong>compiler</strong> translates the whole source program into object code <em>before</em> anything runs. An <strong>interpreter</strong> never produces a translated version at all:</p>
+<ul>
+<li>it reads the source program <strong>one statement at a time</strong>;</li>
+<li><strong>analyses</strong> the statement (checks its syntax) and, if valid, <strong>executes it immediately</strong>;</li>
+<li>then moves to the next statement — translation and execution are interleaved;</li>
+<li>if an error is found, it <strong>stops at that statement</strong> and reports it — everything before has already run;</li>
+<li>statements inside a loop are re-analysed <strong>every time round</strong> (that&#39;s the speed cost);</li>
+<li>nothing is saved: run it again and the whole analyse-execute cycle repeats.</li>
+</ul>
+<p>Why use one? Instant startup (no compile step), errors reported in source terms at the exact line, great for development and scripting.</p>
+<h2>The four stages of compilation</h2>
+<pre><code>source code ─▶ LEXICAL ANALYSIS ─▶ SYNTAX ANALYSIS ─▶ CODE GENERATION ─▶ OPTIMISATION ─▶ object code
+                 (tokens)             (parse tree)        (object code)      (better code)
+</code></pre>
+<h3>1. Lexical analysis</h3>
+<ul>
+<li>The source is read character by character and converted into <strong>tokens</strong> — the smallest meaningful units (keywords, identifiers, operators, constants).</li>
+<li><strong>Whitespace and comments are stripped</strong> — they mean nothing to the machine.</li>
+<li>Identifiers are entered into the <strong>symbol table</strong> (name, type, address...), which all later stages use.</li>
+<li>Invalid characters/symbols are reported here.</li>
+</ul>
+<p><code>IF Count &gt; 10 THEN</code> → tokens: <code>[IF] [identifier:Count] [&gt;] [const:10] [THEN]</code></p>
+<h3>2. Syntax analysis (parsing)</h3>
+<ul>
+<li>The token stream is checked against the <strong>grammar rules</strong> of the language (as defined by BNF/syntax diagrams).</li>
+<li>A <strong>parse tree / syntax tree</strong> is built showing the statement&#39;s grammatical structure.</li>
+<li>Statements that break the rules produce <strong>syntax errors</strong> (e.g. missing <code>THEN</code>, unbalanced brackets).</li>
+<li>Some <strong>semantic checks</strong> also happen around here (using the symbol table): undeclared variables, type mismatches.</li>
+</ul>
+<h3>3. Code generation</h3>
+<ul>
+<li>The parse tree is converted into <strong>machine/object code</strong> (possibly via an intermediate form).</li>
+<li>Memory <strong>addresses are assigned</strong> to variables (symbol table again).</li>
+</ul>
+<h3>4. Optimisation</h3>
+<ul>
+<li>The code is improved so it <strong>runs faster and/or uses less memory</strong> — <em>without changing what it does</em>:<ul>
+<li>remove redundant instructions / unreachable code,</li>
+<li>compute constant expressions at compile time (<code>X ← 2 * 3</code> → <code>X ← 6</code>),</li>
+<li>move calculations out of loops if their value never changes inside,</li>
+<li>reuse registers efficiently.</li>
+</ul>
+</li>
+</ul>
+<h2>Describing a language&#39;s grammar</h2>
+<p>Grammar = the precise rules saying which strings are valid. Two equivalent notations:</p>
+<h3>Backus–Naur Form (BNF)</h3>
+<ul>
+<li><code>&lt;name&gt;</code> is a <strong>non-terminal</strong> (a rule); bare symbols are <strong>terminals</strong> (actual characters);</li>
+<li><code>::=</code> means &quot;is defined as&quot;; <code>|</code> separates alternatives;</li>
+<li><strong>repetition is expressed by recursion</strong> — a rule referring to itself.</li>
+</ul>
+<pre><code>&lt;digit&gt;    ::= 0|1|2|3|4|5|6|7|8|9
+&lt;integer&gt;  ::= &lt;digit&gt;|&lt;digit&gt;&lt;integer&gt;          ← &quot;one digit, or a digit followed by more&quot;
+&lt;variable&gt; ::= &lt;letter&gt;|&lt;variable&gt;&lt;digit&gt;
+</code></pre>
+<p>Why recursion? Because BNF has <strong>no loop notation</strong> — there is no way to write &quot;repeat this&quot;. The only tool for expressing &quot;one or more&quot; is a rule that refers to itself, and it works exactly like recursion in code: <code>&lt;integer&gt; ::= &lt;digit&gt; | &lt;digit&gt;&lt;integer&gt;</code> says an integer is <em>either</em> a single digit (the base case — this is what stops the expansion) <em>or</em> a digit followed by another, smaller integer (the general case). Watch it accept 123: is <code>123</code> a <code>&lt;digit&gt;&lt;integer&gt;</code>? Yes if <code>1</code> is a digit (✓) and <code>23</code> is an integer. Is <code>23</code> an integer? Yes if <code>2</code> is a digit (✓) and <code>3</code> is an integer. Is <code>3</code> an integer? Yes — it&#39;s a single digit, base case, stop. Every &quot;one or more&quot; rule you&#39;ll ever write in an exam has this two-option shape: <em>one of the thing</em> | <em>one of the thing followed by the rule itself</em>. If your rule has no self-free alternative, it can never terminate — the BNF equivalent of infinite recursion.</p>
+<p>Reading recursive rules: <code>&lt;integer&gt; ::= &lt;digit&gt;|&lt;digit&gt;&lt;integer&gt;</code> accepts 7 (one digit), 42 (digit then integer &quot;2&quot;), 123… Complex targets often want a <strong>helper rule</strong> — Nov 2021&#39;s password (&quot;a character then one or more digits-or-capitals&quot;) scored via <code>&lt;password&gt; ::= &lt;character&gt;&lt;code&gt;</code> plus a recursive <code>&lt;code&gt; ::= &lt;digit&gt;|&lt;capital&gt;|&lt;digit&gt;&lt;code&gt;|&lt;capital&gt;&lt;code&gt;</code>. Inventing a well-named helper is not just allowed, it&#39;s usually the cleanest path to the marks.</p>
+<h3>Syntax diagrams</h3>
+<p>Railway-track pictures: follow the arrows; boxes are other rules (non-terminals), circles/rounded shapes are literal symbols; loops back = repetition, branch = alternatives, a path that bypasses = optional.</p>
+<pre><code>identifier:
+    ──▶[letter]─┬─────────────▶──┬──▶
+        ▲───────┘  ┌──[digit]──┐ │
+                   └────◀──────┘─┘        (letters repeat; then optional digits)
+</code></pre>
+<p>The two notations are interchangeable; exams ask you to read them (valid/invalid + why), write BNF from diagrams, and draw diagrams from descriptions.</p>
+<h2>Reverse Polish Notation (RPN)</h2>
+<p><strong>Infix</strong> is what humans write: <code>(5 − 2) * (5 + 4) / 9</code>. It needs brackets and precedence rules.
+<strong>RPN (postfix)</strong> puts each operator <strong>after</strong> its two operands: <code>5 2 − 5 4 + * 9 /</code>.</p>
+<p>Why compilers/interpreters like RPN:</p>
+<ul>
+<li><strong>no brackets, no precedence rules needed</strong> — the order of evaluation is unambiguous, encoded in the position;</li>
+<li>it can be <strong>evaluated in a single left-to-right pass with a stack</strong> — trivially mechanical.</li>
+</ul>
+<h3>Evaluating RPN with a stack</h3>
+<p>Algorithm: scan <strong>left to right</strong>; <strong>push</strong> every operand; on reaching an <strong>operator</strong>, <strong>pop the top two values</strong>, apply the operator (<strong>second-popped op first-popped</strong>), <strong>push the result</strong>; at the end the single value on the stack is the answer.</p>
+<p>Evaluate <code>5 2 − 5 4 + * 9 /</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Action</th>
+<th>Stack</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5</td>
+<td>push</td>
+<td>5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>push</td>
+<td>5 2</td>
+</tr>
+<tr>
+<td>−</td>
+<td>pop 2,5 → 5−2=3, push</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>push</td>
+<td>3 5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>push</td>
+<td>3 5 4</td>
+</tr>
+<tr>
+<td>+</td>
+<td>pop 4,5 → 9, push</td>
+<td>3 9</td>
+</tr>
+<tr>
+<td>*</td>
+<td>pop 9,3 → 27, push</td>
+<td>27</td>
+</tr>
+<tr>
+<td>9</td>
+<td>push</td>
+<td>27 9</td>
+</tr>
+<tr>
+<td>/</td>
+<td>pop 9,27 → 3, push</td>
+<td><strong>3</strong></td>
+</tr>
+</tbody></table>
+<h3>Converting infix ↔ RPN by hand</h3>
+<ul>
+<li><strong>Infix → RPN</strong>: fully bracket the expression, then move each operator to just after its bracketed pair; drop brackets. <code>((7+3)−(2*8))/6</code> → <code>7 3 + 2 8 * − 6 /</code></li>
+<li><strong>RPN → infix</strong>: scan left to right; each time you hit an operator, combine the previous two operands into a bracketed expression and treat it as one operand. <code>5 2 − 5 4 + * 9 /</code> → <code>((5−2)*(5+4))/9</code></li>
+</ul>
+<p>Order matters for <code>−</code> and <code>/</code>: the <em>earlier</em> pushed operand is the left-hand side.</p>
+<h3>RPN evaluation in VB</h3>
+<pre><code class="language-vb">Function EvaluateRPN(tokens() As String) As Double
+    Dim stack As New Stack(Of Double)
+    For Each t As String In tokens
+        Select Case t
+            Case &quot;+&quot;, &quot;-&quot;, &quot;*&quot;, &quot;/&quot;
+                Dim right As Double = stack.Pop()   &#39; popped first = right operand!
+                Dim left As Double = stack.Pop()
+                Select Case t
+                    Case &quot;+&quot; : stack.Push(left + right)
+                    Case &quot;-&quot; : stack.Push(left - right)
+                    Case &quot;*&quot; : stack.Push(left * right)
+                    Case &quot;/&quot; : stack.Push(left / right)
+                End Select
+            Case Else
+                stack.Push(CDbl(t))                  &#39; operand: push
+        End Select
+    Next
+    Return stack.Pop()
+End Function
+
+&#39; EvaluateRPN({&quot;5&quot;,&quot;2&quot;,&quot;-&quot;,&quot;5&quot;,&quot;4&quot;,&quot;+&quot;,&quot;*&quot;,&quot;9&quot;,&quot;/&quot;}) → 3
+</code></pre>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/16-system-software.svg" alt="16 System Software"></div><div class="cap">16 System Software</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/rpn-evaluation.svg" alt="RPN Evaluation with a Stack"></div><div class="cap">RPN Evaluation with a Stack</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/compilation-stages.svg" alt="The Four Compilation Stages"></div><div class="cap">The Four Compilation Stages</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-translation.html">Practise the Translation Software: Interpreters, Compilation, BNF & RPN flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="operating-systems.html"><div class="dir">← Previous</div>Operating Systems: Resources, Processes, Scheduling &amp; Memory</a>
+    <a class="card next" href="security.html"><div class="dir">Next →</div>Security: Encryption, SSL/TLS, Certificates &amp; Quantum Cryptography</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

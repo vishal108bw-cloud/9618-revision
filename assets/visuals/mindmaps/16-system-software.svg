@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 778" font-family="Segoe UI, system-ui, sans-serif">
+  <text x="450" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Mind Map · 16 System Software</text>
+<path d="M450,128 C 450,139 232.5,129 232.5,150" stroke="#2563eb" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,139 687.5,129 687.5,150" stroke="#16a34a" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,274 232.5,264 232.5,420" stroke="#d97706" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,274 687.5,264 687.5,420" stroke="#94a3b8" stroke-width="2" fill="none" opacity="0.55"/>
+  <rect x="300" y="50" width="300" height="92" rx="30" fill="#7f1d1d"/>
+  <text x="450" y="86" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">16 · SYSTEM</text>
+  <text x="450" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fee2e2">SOFTWARE</text>
+
+  <rect x="20" y="150" width="425" height="248" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <foreignObject x="20" y="150" width="425" height="248">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#1e3a8a;margin:0 0 7px;letter-spacing:.01em">16.1 PROCESSES &amp; SCHEDULING</div>
+      <div style="margin:0 0 4px;color:#334155">States RUNNING / READY / BLOCKED: time-slice → ready · I/O request → blocked · event done → ready.</div><div style="margin:0 0 4px;color:#334155">Routines: FCFS (arrival order, simple) · SJF (shortest total — min average wait) · SRT (pre-emptive remaining time) · ROUND ROBIN (time slices — fair, responsive).</div><div style="margin:0 0 4px;color:#334155">Kernel = interrupt handler: signal → priority check → save state on stack → ISR → restore/schedule. The clock interrupt IS low-level scheduling.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="150" width="425" height="248" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <foreignObject x="475" y="150" width="425" height="248">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#14532d;margin:0 0 7px;letter-spacing:.01em">16.1 MEMORY MANAGEMENT</div>
+      <div style="margin:0 0 4px;color:#334155">PAGING: fixed-size pages/frames, page table, divided by the OS.</div><div style="margin:0 0 4px;color:#334155">SEGMENTATION: variable size, logical program structure, segment map, number + offset — sizes set by the compiler.</div><div style="margin:0 0 4px;color:#334155">VIRTUAL MEMORY: disk extends RAM — swap pages on demand (LRU/FIFO replacement).</div><div style="margin:0 0 4px;color:#334155">THRASHING: swap rate exceeds processing → constant head movement → system freezes.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="20" y="420" width="425" height="328" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <foreignObject x="20" y="420" width="425" height="328">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#78350f;margin:0 0 7px;letter-spacing:.01em">16.2 TRANSLATION SOFTWARE</div>
+      <div style="margin:0 0 4px;color:#334155">INTERPRETER: one statement — check, execute, repeat; nothing saved; halts &amp; reports at an error; loops re-analysed every pass.</div><div style="margin:0 0 4px;color:#334155">COMPILER: LEXICAL (tokens, symbol table) → SYNTAX (grammar, parse tree) → CODE GEN (object code, addresses) → OPTIMISATION (faster/smaller, same meaning).</div><div style="margin:0 0 4px;color:#334155">BNF: &lt;x&gt; ::= a|b — repetition by RECURSION (helper rules welcome); syntax diagrams = the same grammar drawn.</div><div style="margin:0 0 4px;color:#334155">RPN: operators after operands, no brackets/precedence; evaluate with a STACK — push operands, operator → pop 2 (second popped = LEFT), apply, push.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="420" width="425" height="228" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+  <foreignObject x="475" y="420" width="425" height="228">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#475569;margin:0 0 7px;letter-spacing:.01em">EXAM RADAR</div>
+      <div style="margin:0 0 4px;color:#475569">16.2 is the biggest P3 topic: a BNF question AND an RPN question most papers.</div><div style="margin:0 0 4px;color:#475569">Compiler stages: asked singly (2025) and as matching with a scripting-language distractor (Nov 22).</div><div style="margin:0 0 4px;color:#475569">Scheduling: three routines in ONE question (Nov 22) or singly (2025) — know each function + benefit.</div><div style="margin:0 0 4px;color:#475569">Paging vs segmentation one-difference asked Nov 22.</div>
+    </div>
+  </foreignObject>
+</svg>

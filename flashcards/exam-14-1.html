@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam: 14.1 Protocols · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Exam: 14.1 Protocols</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Exam: 14.1 Protocols</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">16 cards · exam answers</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../exam/14-1-protocols.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"[Outline, 2] Why protocols are essential between computers.","back":"They provide a standard set of rules both ends follow so data can be interpreted; enable communication between devices of different platforms/manufacturers, independent of hardware/software."},{"front":"[Complete, 2] The four TCP/IP layers in order.","back":"Application → Transport → Internet → Link."},{"front":"[Describe, 2] Function of the Transport layer.","back":"Responsible for delivery of data from source host to destination host; breaks data into packets/segments and adds sequence numbers; establishes end-to-end contact; ensures error-free arrival (retransmits lost packets)."},{"front":"[Describe, 2] Purpose of the Internet layer.","back":"Forms packets/datagrams, adds source and destination IP addresses, and routes each packet across networks to the destination."},{"front":"[Outline, 2] Purpose of the Link layer.","back":"Lets upper layers access the physical medium; transports data within the local network segment; formats data into frames; maps IP addresses to MAC/physical addresses."},{"front":"[Describe, 3] Purpose of the Application layer.","back":"The layer where user software interacts with the network; provides the protocols that applications use to exchange their data (HTTP, FTP, SMTP, POP3, IMAP…)."},{"front":"[Describe, 4] How the stack's layers interact.","back":"Each layer accepts input only from the layer directly above/below via defined interfaces; headers are added as data passes down (stripped on the way up); user interaction at Application; hardware access at Link."},{"front":"[Describe, 4] TCP/IP applied host-to-host (no layer functions).","back":"Message split into packets; headers (addresses, sequence numbers) added as data descends the sender's stack; packets routed independently across the internet; receiver strips headers in reverse and reassembles by sequence numbers; missing packets re-requested."},{"front":"[Outline, 2] HTTP — name + expansion.","back":"HyperText Transfer Protocol: transfers the hypertext documents/files that make up web pages between web server and client browser (HTTPS = TLS-encrypted)."},{"front":"[Outline, 2] FTP — name + expansion.","back":"File Transfer Protocol: transfers files between a server and a client on a network (upload/download)."},{"front":"[State, 2] The email protocols for sending and receiving.","back":"Sending: SMTP. Receiving: POP3 (downloads to client) or IMAP (mail stays on server, synced across devices)."},{"front":"[Describe, 2] POP3 vs IMAP.","back":"POP3 downloads messages from the mail server to the client (usually deleting them from the server); IMAP keeps messages on the server so multiple devices access one synchronised mailbox."},{"front":"[Explain, 3] 'BitTorrent provides peer-to-peer file sharing.'","back":"Files are shared directly between users' computers acting as peers of equal status; no central web server/file server; files split into pieces that peers download and upload simultaneously — thousands of users can share efficiently."},{"front":"[Describe, 4] How files are shared with BitTorrent.","back":"A file is split into pieces; the peers sharing it form a swarm; a seed holds a complete copy, leeches are still downloading; peers download missing pieces from several peers at once while uploading pieces they hold; a tracker/metadata identifies swarm members."},{"front":"Trap: 'Identify and describe two protocols' — what earns each mark?","back":"One mark for the correct NAME, one for the expansion/description. A name alone is half the marks."},{"front":"Trap: matching-lines questions?","back":"Exactly one line per term — a term with two lines scores zero for that term."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

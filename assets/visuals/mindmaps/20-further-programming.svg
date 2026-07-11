@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 758" font-family="Segoe UI, system-ui, sans-serif">
+  <text x="450" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Mind Map · 20 Further Programming</text>
+<path d="M450,128 C 450,139 232.5,129 232.5,150" stroke="#2563eb" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,139 687.5,129 687.5,150" stroke="#16a34a" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,274 687.5,264 687.5,420" stroke="#d97706" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,304 232.5,294 232.5,480" stroke="#dc2626" stroke-width="2" fill="none" opacity="0.55"/>
+  <rect x="300" y="50" width="300" height="92" rx="30" fill="#713f12"/>
+  <text x="450" y="86" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">20 · FURTHER</text>
+  <text x="450" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fef9c3">PROGRAMMING</text>
+
+  <rect x="20" y="150" width="425" height="308" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <foreignObject x="20" y="150" width="425" height="308">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#1e3a8a;margin:0 0 7px;letter-spacing:.01em">20.1 OOP — the Paper 4 anchor (26–34 marks)</div>
+      <div style="margin:0 0 4px;color:#334155">Class = blueprint / object = instance (gets memory). ENCAPSULATION: private attributes + public methods.</div><div style="margin:0 0 4px;color:#334155">Constructor from PARAMETERS (pseudocode: PUBLIC PROCEDURE NEW inside CLASS…ENDCLASS) · getter (no param) · setter (one param).</div><div style="margin:0 0 4px;color:#334155">INHERITANCE is-a: Inherits + MyBase.New. POLYMORPHISM: Overridable/Overrides.</div><div style="margin:0 0 4px;color:#334155">CONTAINMENT has-a: an array of objects — INSTANTIATE the elements; never inherit instead!</div><div style="margin:0 0 4px;color:#334155">Build order: class → getters/setters → behaviour → child → override → main (store the returns!).</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="150" width="425" height="248" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <foreignObject x="475" y="150" width="425" height="248">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#14532d;margin:0 0 7px;letter-spacing:.01em">LOW-LEVEL (hot — new Nov 2025)</div>
+      <div style="margin:0 0 4px;color:#334155">One register: the ACC. label: data declares named memory.</div><div style="margin:0 0 4px;color:#334155">LDM #n immediate · LDD addr direct · LDI addr indirect (two hops) · LDX indexed (+IX) · ADD/SUB · STO addr.</div><div style="margin:0 0 4px;color:#334155">5 addressing modes: immediate, direct, indirect, indexed, relative (last two not yet asked).</div><div style="margin:0 0 4px;color:#334155">Use ONLY the given instruction set; initialise labels in the table.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="420" width="425" height="208" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <foreignObject x="475" y="420" width="425" height="208">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#78350f;margin:0 0 7px;letter-spacing:.01em">DECLARATIVE (dormant since Jun 24 — due)</div>
+      <div style="margin:0 0 4px;color:#334155">facts: student(tomaz).  ← lower case + FULL STOP.</div><div style="margin:0 0 4px;color:#334155">goal: choice(X, maths) → X = tomaz, nico  ← listed order, no stop.</div><div style="margin:0 0 4px;color:#334155">rule: may_choose(N,S) IF student(N) AND subject(S) AND NOT choice(N,S) — no extra code.</div><div style="margin:0 0 4px;color:#334155">Say WHAT is true, not HOW; can be logical OR functional. Event-driven = matching distractor.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="20" y="480" width="425" height="248" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+  <foreignObject x="20" y="480" width="425" height="248">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#7f1d1d;margin:0 0 7px;letter-spacing:.01em">20.2 FILES &amp; EXCEPTIONS</div>
+      <div style="margin:0 0 4px;color:#334155">OPENFILE FOR READ/WRITE/APPEND/RANDOM · WHILE NOT EOF · READFILE/WRITEFILE · SEEK + GETRECORD/PUTRECORD · CLOSEFILE every file.</div><div style="margin:0 0 4px;color:#334155">VB: StreamReader/Writer (True = append) · FileOpen Random + FileGet/FilePut.</div><div style="margin:0 0 4px;color:#334155">Exception = unexpected runtime event → Try (open INSIDE) / Catch (message) / Finally.</div><div style="margin:0 0 4px;color:#334155">Variant: ReadData that COUNTS and RETURNS how many records were read.</div>
+    </div>
+  </foreignObject>
+</svg>

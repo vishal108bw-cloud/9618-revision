@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" font-family="system-ui, Segoe UI, sans-serif">
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Karnaugh Map — loops make simplification visual</text>
+
+  <!-- axes -->
+  <text x="300" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">AB →</text>
+  <text x="105" y="215" text-anchor="middle" font-size="14" font-weight="700" fill="#475569" transform="rotate(-90 105 215)">CD →</text>
+  <g font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">
+    <text x="215" y="96">00</text><text x="295" y="96">01</text><text x="375" y="96">11</text><text x="455" y="96">10</text>
+  </g>
+  <g font-size="13" font-weight="600" fill="#1f2937" text-anchor="end">
+    <text x="165" y="140">00</text><text x="165" y="220">01</text><text x="165" y="300">11</text><text x="165" y="380">10</text>
+  </g>
+  <text x="335" y="440" text-anchor="middle" font-size="12" fill="#475569">Gray-code order 00 01 11 10 — adjacent cells differ by ONE variable</text>
+
+  <!-- grid -->
+  <g stroke="#94a3b8" stroke-width="1.5" fill="#ffffff">
+    <rect x="175" y="105" width="80" height="80"/><rect x="255" y="105" width="80" height="80"/><rect x="335" y="105" width="80" height="80"/><rect x="415" y="105" width="80" height="80"/>
+    <rect x="175" y="185" width="80" height="80"/><rect x="255" y="185" width="80" height="80"/><rect x="335" y="185" width="80" height="80"/><rect x="415" y="185" width="80" height="80"/>
+    <rect x="175" y="265" width="80" height="80"/><rect x="255" y="265" width="80" height="80"/><rect x="335" y="265" width="80" height="80"/><rect x="415" y="265" width="80" height="80"/>
+    <rect x="175" y="345" width="80" height="80"/><rect x="255" y="345" width="80" height="80"/><rect x="335" y="345" width="80" height="80"/><rect x="415" y="345" width="80" height="80"/>
+  </g>
+  <!-- values: loops = B.D (middle 4) and A.C (right-bottom 4): cells AB=11/10 at CD=11/10 -->
+  <g font-size="17" font-weight="700" text-anchor="middle" fill="#1f2937">
+    <text x="215" y="152">0</text><text x="295" y="152">0</text><text x="375" y="152">0</text><text x="455" y="152">0</text>
+    <text x="215" y="232">0</text><text x="295" y="232">1</text><text x="375" y="232">1</text><text x="455" y="232">0</text>
+    <text x="215" y="312">0</text><text x="295" y="312">1</text><text x="375" y="312">1</text><text x="455" y="312">1</text>
+    <text x="215" y="392">0</text><text x="295" y="392">0</text><text x="375" y="392">1</text><text x="455" y="392">1</text>
+  </g>
+  <!-- loops -->
+  <rect x="262" y="192" width="146" height="146" rx="18" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+  <rect x="342" y="272" width="146" height="146" rx="18" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="8 5"/>
+
+  <!-- derivation -->
+  <g font-size="13.5" fill="#334155">
+    <text x="560" y="120" font-weight="700" fill="#1f2937">Reading a loop:</text>
+    <text x="560" y="145" fill="#2563eb" font-weight="700">Blue loop (4 cells)</text>
+    <text x="560" y="165">B = 1 throughout, D = 1 throughout;</text>
+    <text x="560" y="183">A changes, C changes → dropped</text>
+    <text x="560" y="203" font-weight="700">term = B·D</text>
+    <text x="560" y="235" fill="#dc2626" font-weight="700">Red loop (4 cells)</text>
+    <text x="560" y="255">A = 1 throughout, C = 1 throughout</text>
+    <text x="560" y="275" font-weight="700">term = A·C</text>
+    <text x="560" y="308" font-weight="700" fill="#1f2937">Z = B·D + A·C</text>
+    <text x="560" y="345" font-weight="700" fill="#1f2937">Loop rules:</text>
+    <text x="560" y="366">• sizes 1, 2, 4, 8 (powers of 2)</text>
+    <text x="560" y="384">• as LARGE and as FEW as possible</text>
+    <text x="560" y="402">• may overlap; wrap edges &amp; corners</text>
+    <text x="560" y="420">• never contain a 0</text>
+  </g>
+</svg>

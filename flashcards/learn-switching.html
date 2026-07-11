@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Switching &amp; Packet Switching · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Circuit Switching &amp; Packet Switching</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Circuit Switching &amp; Packet Switching</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">17 cards · concept recall</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../learn/switching.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"Describe circuit switching.","back":"A dedicated circuit/path is established between the two endpoints BEFORE transmission, lasts for the WHOLE communication, and all data travels as a continuous stream along that same route (usually bidirectional); the circuit is closed afterwards."},{"front":"Give three benefits of circuit switching.","back":"Whole bandwidth available / fixed guaranteed data rate; data arrives in the order sent (no reassembly); fast and reliable once connected — good for real-time communication; simple transfer method."},{"front":"Give three drawbacks of circuit switching.","back":"Bandwidth is wasted when idle and can't be shared; setup time before transfer; no alternative route if a link fails; dedicated paths are costly; single fixed route is easier to intercept."},{"front":"When is circuit switching appropriate?","back":"When a sustained real-time connection using the whole bandwidth is needed — traditional voice calls, live video links, private data lines."},{"front":"Describe packet switching.","back":"The message is split into packets, each with a header (destination/source IP, sequence number, error check). Packets are sent independently, possibly via different routes chosen by routers, and are reassembled in order at the destination."},{"front":"What does a packet header contain?","back":"Destination (and source) IP address, a sequence number, and error-checking data (checksum) — plus other control information."},{"front":"Give three benefits of packet switching.","back":"Bandwidth shared efficiently (no reserved line); robust — packets re-route around failed/congested links; individual lost packets can be re-sent; no setup delay; scales to huge networks."},{"front":"Give three drawbacks of packet switching.","back":"Packets may arrive out of order and need reassembly; variable delays make raw real-time streaming harder; header overhead per packet; packets can be lost and must be retransmitted."},{"front":"How are out-of-order packets put back together?","back":"Each packet carries a sequence number; the destination host buffers arrivals and reassembles them in sequence-number order."},{"front":"Name two ways packet switching ensures a COMPLETE message is received.","back":"1) Sequence numbers reveal any missing packet (and allow correct reassembly). 2) Error checking + acknowledgements/timeouts trigger retransmission of lost or corrupted packets."},{"front":"Describe the function of a router in packet switching.","back":"Reads each packet's destination IP address, consults its routing table to select the best next hop, and forwards the packet; chooses alternative routes around failed/congested links; exchanges routing info with neighbouring routers."},{"front":"What is a routing table?","back":"The table inside a router mapping destinations to the best outgoing link/next hop, used to decide where to forward each packet; kept up to date via communication with other routers."},{"front":"Circuit vs packet: what happens when a link on the route fails?","back":"Circuit switching: the communication fails (no alternative route without a new setup). Packet switching: routers redirect subsequent packets along other routes."},{"front":"Circuit vs packet: bandwidth usage?","back":"Circuit reserves the whole channel even when idle; packet switching shares links between many communications."},{"front":"Circuit vs packet: does the message stay intact?","back":"Circuit: yes, sent as a continuous stream. Packet: no, split into packets and reassembled at the destination."},{"front":"Give four differences between circuit and packet switching.","back":"Dedicated path vs per-packet routing; setup required vs none; in-order stream vs possible out-of-order arrival; whole bandwidth reserved vs shared; whole-transmission failure vs per-packet retransmission."},{"front":"Why is packet switching the basis of the internet?","back":"It uses shared links efficiently, tolerates failures by re-routing, allows retransmission of individual packets, and needs no pre-arranged path — ideal for bursty data traffic at global scale."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

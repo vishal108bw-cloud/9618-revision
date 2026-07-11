@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code idioms from the papers · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="learn/index.html">Learn</a>
+      <a href="exam/index.html">Exam Notes</a>
+      <a href="flashcards/index.html">Flashcards</a>
+      <a href="visuals/index.html">Visuals</a>
+      <a href="search.html">Search</a>
+      <a href="code-idioms.html" class="active">Code Idioms</a>
+      <a href="techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">PAPER 4 · BEYOND THE PSEUDOCODE REFERENCE</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">Code idioms from the papers</h1>
+  <p class="lead">The Visual Basic techniques and algorithm tricks that appear in real mark schemes but never in the syllabus's pseudocode guide — each one explained, not just listed, and traced to the paper it came from.</p>
+  <article class="article"><p>Cambridge gives you a <strong>pseudocode reference</strong> in the syllabus, but Paper 4 answers have to be written in a <em>real</em> language — and the mark schemes are full of small Visual Basic techniques and algorithm tricks that the reference guide never mentions. This page collects the ones that actually show up in the papers, with an explanation of <strong>what each one does and why it works</strong>, so they stop looking like magic.</p>
+<p>Think of it as the gap between &quot;I understand the algorithm&quot; and &quot;I can type working code under exam conditions&quot;. Every idiom below is taken from a real mark scheme; the <em>(seen in …)</em> line tells you where.</p>
+<hr>
+<h2>1. Everything from a file or the keyboard is text</h2>
+<p>This is the single most important thing to internalise, because half the other idioms exist to deal with it. When you read a line from a file, or read what the user typed, it arrives as a <strong>String</strong> — even if it looks like <code>42</code>. You cannot do arithmetic or a numeric comparison on a String; <code>&quot;42&quot; + &quot;8&quot;</code> does <em>not</em> give <code>50</code>. So the first job after reading data is almost always to <strong>convert</strong> it.</p>
+<h3><code>Integer.Parse</code> — text → number</h3>
+<pre><code>Dim Age As Integer
+Age = Integer.Parse(Data(0))
+</code></pre>
+<p><code>Integer.Parse(s)</code> takes a string that <em>contains</em> a number and hands you the actual number, so you can now add, compare, or store it in an <code>Integer</code>. There&#39;s <code>Single.TryParse</code>/<code>Double.Parse</code> for decimals, and the same idea applies. The catch: if the string isn&#39;t a valid number (<code>&quot;hello&quot;</code>, or an empty field), <code>Integer.Parse</code> <strong>crashes</strong>. That&#39;s fine when you trust the data, and dangerous when you don&#39;t — which leads to its safer twin.</p>
+<p><em>(seen in s25 P42, w25 P41 — reading CSV records; s24 P41 — rebuilding a tree from a file)</em></p>
+<h3><code>Integer.TryParse</code> / <code>Single.TryParse</code> — the version that doesn&#39;t crash</h3>
+<pre><code>Dim Value As Single
+If Single.TryParse(Temp, Value) Then
+    &#39; Temp was a valid number — Value now holds it
+Else
+    Console.WriteLine(&quot;Not a number&quot;)
+End If
+</code></pre>
+<p><code>TryParse</code> does two things at once: it <strong>returns True or False</strong> to tell you whether the text was a valid number, and if it was, it drops the converted number into the variable you pass as the second argument. Because it reports failure instead of throwing an error, it&#39;s the idiom for <strong>validating input</strong> — &quot;keep asking until the user types a real number&quot; loops are built on it.</p>
+<p><em>(seen in s23 P42 — validating a temperature read from file)</em></p>
+<h3><code>CStr</code>, <code>CInt</code>, <code>CDbl</code> — VB&#39;s built-in casts</h3>
+<pre><code>Dim Message As String
+Message = &quot;Size is &quot; &amp; CStr(Size) &amp; &quot; and level is &quot; &amp; CStr(Intelligence)
+</code></pre>
+<p>Going the other way — number → text — you use <code>CStr</code> (convert to String). <code>CInt</code>, <code>CDbl</code>, <code>CBool</code> convert to Integer, Double, Boolean respectively. Here <code>CStr(Size)</code> turns the number <code>Size</code> into text so it can be glued into a sentence. <code>.ToString()</code> (e.g. <code>Count.ToString()</code>) is the method form of exactly the same conversion — either is accepted.</p>
+<p><em>(seen in s25 P42 — a <code>Describe()</code> method building an animal&#39;s description; w24 P42 — building a queue printout)</em></p>
+<hr>
+<h2>2. <code>&amp;</code> vs <code>+</code> — always join strings with <code>&amp;</code></h2>
+<pre><code>Temp = Temp &amp; AQueue.QueueArray(X).ToString() &amp; &quot; &quot;
+</code></pre>
+<p>In VB, <code>&amp;</code> means <strong>&quot;join these as text&quot;</strong> — unconditionally. <code>+</code> means &quot;add if both sides are numbers, otherwise try to join&quot; — and if one side is a number and the other a string, <code>+</code> throws a type error at runtime. Because output-building code constantly mixes text and numbers, <strong>use <code>&amp;</code> for concatenation every time</strong> and you sidestep a whole class of crashes. This is also <em>why</em> the mark schemes wrap numbers in <code>CStr(...)</code> before joining: it makes the intent (&quot;treat this as text&quot;) explicit.</p>
+<p><em>(seen in w24 P42, s25 P42 — every output-message question)</em></p>
+<hr>
+<h2>3. Splitting a comma-separated line</h2>
+<p>Records are usually stored one per line, fields separated by commas: <code>1042,Rose,Red</code>. To pull the fields apart:</p>
+<pre><code>Dim Data() As String
+Data = Split(Line, &quot;,&quot;)
+TheRecord.Key   = Integer.Parse(Data(0))
+TheRecord.Name  = Data(1)
+</code></pre>
+<p><code>Split(Line, &quot;,&quot;)</code> (or <code>Line.Split(&quot;,&quot;c)</code>) chops the line at every comma and returns an <strong>array of the pieces</strong>. The trap that costs marks: that array is <strong>zero-indexed</strong>, so the <em>first</em> field is <code>Data(0)</code>, not <code>Data(1)</code>. Notice the pattern — split, then <code>Integer.Parse</code> the fields that are meant to be numbers, leave the genuinely-text fields alone.</p>
+<p><em>(seen in s25 P42, w25 P41 — loading records into a hash table / linked list)</em></p>
+<hr>
+<h2>4. Reading a whole file, without crashing on a missing one</h2>
+<pre><code>Try
+    Dim FileReader As New System.IO.StreamReader(FileName)
+    While Not FileReader.EndOfStream
+        DataList(x) = FileReader.ReadLine()
+        x = x + 1
+    End While
+    FileReader.Close()
+Catch ex As Exception
+    Console.WriteLine(&quot;Cannot open or read from file&quot;)
+End Try
+</code></pre>
+<p>Four things worth naming here:</p>
+<ul>
+<li><strong><code>New System.IO.StreamReader(FileName)</code></strong> opens the file for reading. This is VB&#39;s concrete version of the pseudocode <code>OPENFILE FileName FOR READ</code>.</li>
+<li><strong><code>While Not FileReader.EndOfStream</code></strong> loops until there are no more lines. <code>EndOfStream</code> is a <em>property</em> — no brackets — that becomes True once you&#39;ve read the last line. It&#39;s the real-language form of <code>WHILE NOT EOF(file)</code>.</li>
+<li><strong><code>FileReader.ReadLine()</code></strong> pulls the next line as a string and advances the position by one line.</li>
+<li><strong><code>FileReader.Close()</code></strong> releases the file so the OS isn&#39;t left holding it open.</li>
+</ul>
+<p>The whole block sits inside <strong><code>Try … Catch ex As Exception … End Try</code></strong>. An <em>exception</em> is an unexpected runtime event — here, the file not existing. Without the <code>Try</code>, a missing file halts the whole program; with it, control jumps to the <code>Catch</code>, you print a message, and the program keeps running. This &quot;wrap the file work in Try/Catch&quot; shape earns marks on almost every file-handling question.</p>
+<p><em>(seen in s25 P41, w22 P41, s23 P41 — file-read questions)</em></p>
+<h3>Writing: the append-or-overwrite Boolean</h3>
+<pre><code>Dim FileWriter As New IO.StreamWriter(FileName, False)
+</code></pre>
+<p><code>StreamWriter</code>&#39;s <strong>second argument decides everything</strong>: <code>False</code> means &quot;overwrite the file from scratch&quot;, <code>True</code> means &quot;append to what&#39;s already there&quot;. One Boolean is the entire difference between wiping a file and adding to it — read the question carefully to pick the right one.</p>
+<p><em>(seen in s25 P41 — writing a modified list back to disk)</em></p>
+<hr>
+<h2>5. Checking for an empty reference: <code>Is Nothing</code> / <code>IsNot Nothing</code></h2>
+<pre><code>If CurrentNode.GetLeft() Is Nothing Then
+    CurrentNode.SetLeft(NewNode)          &#39; found an empty slot — insert here
+End If
+
+While DataList(x, 0) IsNot Nothing         &#39; only walk over filled slots
+    ...
+End While
+</code></pre>
+<p>VB does <strong>not</strong> use <code>== null</code>. To ask &quot;does this reference point at nothing yet?&quot; you write <code>X Is Nothing</code>; the opposite is <code>X IsNot Nothing</code>. You need this constantly with dynamic structures: the empty child of a tree node, the end of a linked list, an array slot that&#39;s never been filled. In the first snippet, a binary-tree insert walks down until it finds a branch that <code>Is Nothing</code> and hangs the new node there — that &quot;empty pointer <em>is</em> the insertion point&quot; is the whole idea behind tree insertion.</p>
+<p><em>(seen in s25 P41 — binary-tree insert and in-order traversal)</em></p>
+<hr>
+<h2>6. Objects and inheritance keywords</h2>
+<pre><code>TheRecord = New Record(Integer.Parse(Data(0)), Data(1))
+</code></pre>
+<p><strong><code>New ClassName(args)</code></strong> creates an object and runs its constructor with those arguments — often nested with a <code>Parse</code> so you build the object straight from file data in one line.</p>
+<p>For inheritance, four keywords carry the marks:</p>
+<pre><code>Class Helicopter
+    Inherits Aircraft                      &#39; Helicopter is-a Aircraft
+
+    Public Sub New(IDP, HeightP)
+        MyBase.New(IDP)                    &#39; let the parent set up its own attributes
+        MaxHeight = HeightP
+    End Sub
+
+    Public Overrides Sub Move()            &#39; replace the parent&#39;s version
+        ...
+    End Sub
+End Class
+</code></pre>
+<ul>
+<li><strong><code>Inherits Aircraft</code></strong> — this class is a specialised kind of <code>Aircraft</code> and automatically gets its attributes and methods.</li>
+<li><strong><code>MyBase.New(...)</code></strong> — from the child constructor, call the <em>parent&#39;s</em> constructor to initialise the inherited attributes. You don&#39;t re-declare those attributes; you delegate to the code that already knows how to set them.</li>
+<li><strong><code>Overridable</code></strong> (on the parent method) and <strong><code>Overrides</code></strong> (on the child method) — together these let a child <strong>replace</strong> an inherited method with its own version. That&#39;s polymorphism in VB: same method name, different behaviour per class.</li>
+</ul>
+<p><em>(seen in s23 P41 — an <code>Aircraft</code> hierarchy; s23 P42 — an <code>Employee</code>/manager hierarchy)</em></p>
+<h3>Telling objects apart at runtime: <code>TypeOf … Is</code></h3>
+<pre><code>If TypeOf CurrentAircraft Is Helicopter Then
+    ...
+End If
+</code></pre>
+<p>When you&#39;ve got a mixed array of parent- and child-type objects and need to do something type-specific, <strong><code>TypeOf X Is Helicopter</code></strong> asks &quot;what is this object <em>really</em>?&quot; at runtime and returns True/False. (The tidier alternative is to override a method so each class just does the right thing when called — the mark scheme accepts either.)</p>
+<p><em>(seen in s23 P41 — outputting a mixed collection of aircraft)</em></p>
+<hr>
+<h2>7. Two conventions that quietly lose marks</h2>
+<h3>VB array sizes are the <em>last index</em>, not the count</h3>
+<pre><code>Dim Queue(20) As Integer      &#39; indices 0,1,2,…,20  →  TWENTY-ONE slots
+For x = 0 To 19               &#39; a 20-element loop
+</code></pre>
+<p><code>Dim Queue(20)</code> gives you indices <strong>0 to 20 inclusive — 21 elements</strong>, because the number in the brackets is the highest index, not how many you want. Cambridge pseudocode <code>DECLARE Queue : ARRAY[1:20]</code> means 20 elements numbered 1–20. Mixing the two conventions up (looping <code>0 To 20</code> and running one past your data, or declaring one slot too few) is one of the most common Paper 4 slips. When in doubt, loop <code>For x = 0 To UBound(Queue)</code> and let VB tell you the top index.</p>
+<h3>Strings are zero-indexed, and <code>Substring</code> counts a <em>length</em></h3>
+<pre><code>Integer.Parse(Data.Substring(1, 2))    &#39; characters at positions 1–2 (the 2nd &amp; 3rd chars)
+</code></pre>
+<p><code>Data.Substring(start, length)</code> starts counting characters from <strong>0</strong> and takes <code>length</code> of them. So <code>Substring(1, 2)</code> skips the first character and grabs the next two. Cambridge pseudocode <code>MID(s, 1, 2)</code> starts from <strong>1</strong> — the <em>first</em> character. Same concept, different starting point; translating between them without adjusting the index is an easy mark to drop.</p>
+<p><em>(seen in s24 P41 — parsing a fixed-format record string)</em></p>
+<hr>
+<h2>8. Leaving a loop the moment you&#39;ve found the answer</h2>
+<p>This is the family the question that prompted this page was about. When you&#39;re searching, there&#39;s no point continuing once you&#39;ve found your target — and in some algorithms, carrying on will actually <em>overwrite</em> the answer you just found. There are three ways the papers stop a loop early, from cleanest to hackiest.</p>
+<h3>(a) A Boolean flag <em>in the loop condition</em> — the preferred way</h3>
+<pre><code>FoundFlag ← FALSE
+WHILE NOT FoundFlag AND Location &lt;= MaxSize
+    SEEK File, Location
+    GETRECORD File, ThisRecord
+    IF ThisRecord.Key = Target THEN
+        FoundFlag ← TRUE          // next time the WHILE is tested, it fails → loop ends
+    ENDIF
+    Location ← Location + 1
+ENDWHILE
+IF NOT FoundFlag THEN OUTPUT &quot;Not found&quot;
+</code></pre>
+<p>You add a Boolean, start it <code>FALSE</code>, and make it part of the <code>WHILE</code> test: <code>WHILE NOT FoundFlag AND Location &lt;= MaxSize</code>. The instant you set <code>FoundFlag ← TRUE</code>, the next evaluation of the condition is False and the loop stops <strong>on its own terms</strong>. The second half of the condition (<code>Location &lt;= MaxSize</code>) is what stops it when the item <em>isn&#39;t</em> there — so the loop ends either way, and afterwards <code>FoundFlag</code> tells you which happened. Examiners like this because it has one clean exit point and works identically in every language.</p>
+<p><em>(seen in w23 P32 — linear search of a random-access file)</em></p>
+<h3>(b) An <code>Exit</code> flag with <code>REPEAT … UNTIL</code> — used in binary search</h3>
+<pre><code>Lower ← 0
+Upper ← 99
+Exit  ← FALSE
+REPEAT
+    IF Upper &lt; Lower THEN
+        OUTPUT Target, &quot; does not exist&quot;
+        Exit ← TRUE
+    ENDIF
+    Mid ← Lower + (Upper − Lower + 1) DIV 2
+    IF Names[Mid] &lt; Target THEN Lower ← Mid + 1 ENDIF
+    IF Names[Mid] &gt; Target THEN Upper ← Mid − 1 ENDIF
+    IF Names[Mid] = Target THEN
+        OUTPUT Target, &quot; was found at location &quot;, Mid
+        Exit ← TRUE
+    ENDIF
+UNTIL Exit                       // i.e. UNTIL Exit = TRUE
+</code></pre>
+<p>Same principle, different loop shape. A binary search has <strong>two</strong> reasons to stop — it found the value, <em>or</em> the search window collapsed (<code>Upper &lt; Lower</code>, meaning the value isn&#39;t there) — so a single <code>Exit</code> flag that both branches can set is the natural fit, tested once at the bottom by <code>UNTIL Exit</code>.</p>
+<p>Two details in that midpoint line are worth stealing:</p>
+<ul>
+<li><strong><code>Mid ← Lower + (Upper − Lower + 1) DIV 2</code></strong> computes the middle without ever adding <code>Lower + Upper</code>. Written the naive way, <code>(Lower + Upper)</code> could overflow for very large indices; this rearrangement gives the same midpoint while keeping the numbers small. It&#39;s a real-world safety habit that the 2022 mark scheme rewards.</li>
+<li><strong><code>DIV</code></strong> is integer division — it throws away the remainder so <code>Mid</code> lands on a whole index. (In VB this operator is <code>\</code>; see §9.)</li>
+</ul>
+<p><em>(seen in w22 P31 — binary search)</em></p>
+<h3>(c) Forcing the loop counter past its limit — the trick you described</h3>
+<pre><code>FOR Index ← 1 TO Length
+    IF NameList[Index] = Target THEN
+        Found ← Index            // remember WHERE, using 0 later to mean &quot;not found&quot;
+        Index ← Length           // shove the counter to the end so the loop stops
+    ENDIF
+NEXT Index
+
+IF Found &lt;&gt; 0 THEN
+    OUTPUT NameList[Found], &quot; is found&quot;
+ENDIF
+</code></pre>
+<p>Inside a counted <code>FOR</code> loop, you can end it early by <strong>assigning the loop counter its final value</strong> (or beyond it): the next <code>NEXT</code> increments past <code>Length</code>, the range is exhausted, and the loop exits. It works — but it&#39;s the least portable option, because it relies on the language actually re-reading the counter each pass (VB and Cambridge pseudocode do; Python&#39;s <code>for</code> ignores reassignment entirely, so the same trick silently does nothing there). That fragility is exactly <em>why</em> the flag methods in (a) and (b) are considered better style.</p>
+<p>Two things travel with this idiom:</p>
+<ul>
+<li><strong>Storing the position, not just a yes/no.</strong> Here <code>Found</code> holds the <em>index</em> where the match was, and <code>0</code> is used as the &quot;not found&quot; marker (a valid index is never 0 in a 1-based array). <code>IF Found &lt;&gt; 0 THEN …</code> then both tests for success <em>and</em> gives you the location. This is more useful than a plain Boolean when you need to act on the item you found.</li>
+<li><strong><code>Exit For</code> / <code>Exit While</code>.</strong> VB has direct statements — <code>Exit For</code>, <code>Exit While</code>, <code>Exit Do</code>, <code>Exit Sub</code>, <code>Exit Function</code> — that jump straight out of the enclosing loop or procedure. <code>Exit For</code> does the same job as the counter trick but says plainly what it means, so prefer it when you&#39;re writing VB rather than pseudocode.</li>
+</ul>
+<p><em>(seen in w22 P32 — searching a parallel-array linked list)</em></p>
+<hr>
+<h2>9. Integer division <code>\</code> and remainder <code>Mod</code></h2>
+<pre><code>Slot = Key Mod TableSize          &#39; hashing: fold any key into 0…TableSize-1
+Half = Total \ 2                  &#39; 7 \ 2 = 3, not 3.5
+</code></pre>
+<p>VB has <strong>two</strong> division operators and they&#39;re not interchangeable. <code>\</code> (backslash) is **integer division** — it divides and throws away the fractional part, so <code>7 \ 2</code> is <code>3</code>. Ordinary <code>/</code> would give <code>3.5</code>. Cambridge pseudocode calls these <code>DIV</code> and <code>/</code>.</p>
+<p><code>Mod</code> gives the <strong>remainder</strong> of that division, and it&#39;s a genuine workhorse:</p>
+<ul>
+<li><strong>Hashing</strong> — <code>Key Mod TableSize</code> always lands in the range <code>0</code> to <code>TableSize − 1</code>, i.e. a valid slot number, no matter how large the key. That&#39;s the core of a hash function.</li>
+<li><strong>Circular structures</strong> — <code>(Pointer + 1) Mod Size</code> steps a pointer forward but wraps <code>Size − 1</code> back round to <code>0</code>, which is how a circular queue reuses the space at the front of its array.</li>
+</ul>
+<p>You&#39;ll also see the wrap written out as an explicit <code>If</code>, which does exactly what <code>Mod</code> would:</p>
+<pre><code>TailPointer = TailPointer + 1
+If TailPointer = 20 Then TailPointer = 0    &#39; same as (TailPointer + 1) Mod 20
+</code></pre>
+<p><em>(seen in s25 P42 / w25 P41 — hash tables; s25 P41, w24 P42 — circular queues)</em></p>
+<hr>
+<h2>10. Sentinel values: using a number to mean &quot;nothing here&quot;</h2>
+<p>In a <strong>fixed-size array</strong> you can&#39;t point at <code>Nothing</code> the way you can with objects, so the papers reserve a specific value to mean &quot;empty&quot; or &quot;none&quot;:</p>
+<ul>
+<li><strong><code>−1</code> as a null pointer.</strong> Array-based linked lists and trees fill unused <code>NextPointer</code> / <code>LeftPointer</code> fields with <code>−1</code>, and mark an empty structure with <code>RootPointer = −1</code>. Because a real array index is never negative, <code>−1</code> unambiguously means &quot;this points nowhere&quot;. A queue array is likewise pre-filled with <code>−1</code> so an unused slot is obvious.</li>
+<li><strong><code>0</code> as &quot;not found&quot;.</strong> As in §8(c), a search over a 1-based array can return <code>0</code> to mean &quot;no match&quot;, since <code>0</code> is never a real position.</li>
+</ul>
+<p>The habit to copy: whenever you need &quot;no value&quot; inside a plain array, <strong>pick a value the real data can never take</strong>, initialise everything to it, and test against it later. Half of linked-list and tree code is really just &quot;walk until you hit the sentinel&quot;.</p>
+<p><em>(seen in s25 P41 — queue array initialised to −1; w24 P31 — tree as array-of-records with −1 null pointers)</em></p>
+<hr>
+<h2>11. Building one output string across a loop</h2>
+<pre><code>Dim Temp As String = &quot;&quot;
+For X = AQueue.HeadPointer To AQueue.TailPointer - 1
+    Temp = Temp &amp; AQueue.QueueArray(X).ToString() &amp; &quot; &quot;
+Next X
+Temp = Temp.Trim()             &#39; drop the trailing space the loop left behind
+</code></pre>
+<p>To turn a collection into a single printable line, start with an <strong>empty string</strong> and keep <strong>appending</strong> each element plus a separator. The one thing to remember: a separator-after-every-item loop leaves a <strong>dangling separator</strong> on the end (a trailing space or comma). <code>Temp.Trim()</code> removes stray spaces from both ends; if your separator is a comma you&#39;d strip the last character instead. It&#39;s a tiny detail, but &quot;no trailing comma&quot; is sometimes an explicit mark point.</p>
+<p><em>(seen in w24 P42 — printing the contents of a queue)</em></p>
+</article>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="assets/site.js"></script>
+
+</body>
+</html>

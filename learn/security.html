@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security: Encryption, SSL/TLS, Certificates &amp; Quantum Cryptography · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › Security: Encryption, SSL/TLS, Certificates &amp; Quantum Cryptography</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 10 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">Security: Encryption, SSL/TLS, Certificates &amp; Quantum Cryptography</h1>
+  <div class="pill-row"><span class="chip">syllabus 17.1</span>
+    <a class="chip" href="../flashcards/learn-security.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><h2>Vocabulary first</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Plain text</strong></td>
+<td>the original readable data</td>
+</tr>
+<tr>
+<td><strong>Cipher text</strong></td>
+<td>the scrambled result of encryption — meaningless if intercepted</td>
+</tr>
+<tr>
+<td><strong>Encryption</strong></td>
+<td>transforming plain text → cipher text using an algorithm + key</td>
+</tr>
+<tr>
+<td><strong>Decryption</strong></td>
+<td>cipher text → plain text using the matching key</td>
+</tr>
+<tr>
+<td><strong>Key</strong></td>
+<td>the secret value that parameterises the algorithm</td>
+</tr>
+</tbody></table>
+<h2>Symmetric key cryptography</h2>
+<p><strong>One single key</strong> both encrypts and decrypts.</p>
+<ul>
+<li>The key must be <strong>shared</strong> between sender and receiver before use — and <em>that</em> is the weakness: intercept the key in transit and every message is readable (the <strong>key distribution problem</strong>).</li>
+<li>Fast and computationally cheap → used for <strong>bulk data</strong> encryption.</li>
+<li>Typical key sizes ~128/256 bits.</li>
+</ul>
+<pre><code>   plain text ──[encrypt with K]──▶ cipher text ──[decrypt with K]──▶ plain text
+                     ▲                                    ▲
+                     └────────── the SAME key K ──────────┘
+</code></pre>
+<h2>Asymmetric key cryptography</h2>
+<p>Each participant owns a <strong>matching pair of keys</strong> generated together:</p>
+<ul>
+<li>a <strong>public key</strong> — distributed to anyone;</li>
+<li>a <strong>private key</strong> — never leaves its owner.</li>
+</ul>
+<p>Whatever one key encrypts, <strong>only the other key of the pair</strong> can decrypt.</p>
+<p><strong>Sending a confidential message (privacy)</strong> — e.g. Fred sends Sheila a document:</p>
+<ol>
+<li>Sheila&#39;s computer generates the key pair and sends Fred her <strong>public key</strong> (or he fetches it).</li>
+<li>Fred encrypts the document <strong>with Sheila&#39;s public key</strong> → cipher text.</li>
+<li>Only Sheila&#39;s <strong>private key</strong> can decrypt it — an interceptor with the public key learns nothing.</li>
+</ol>
+<p><strong>Signing a message (authenticity)</strong> — reversed roles of the keys:</p>
+<ol>
+<li>The sender encrypts (a digest of) the message with their <strong>private key</strong>.</li>
+<li>Anyone can decrypt it with the sender&#39;s <strong>public key</strong> — and the fact that it decrypts proves it came from the private key&#39;s owner and wasn&#39;t altered. This is the basis of <strong>digital signatures</strong>: verified <em>to</em> the public, private <em>from</em> one person.</li>
+</ol>
+<p>While we&#39;re here, pin down the term the questions lean on: a <strong>private key</strong> is the key of the pair that is <em>never published and never transmitted</em> — it stays with its owner — and it decrypts whatever its matching public key encrypted (and vice versa for signing). That &quot;never transmitted anywhere&quot; phrase is the mark-earning part: the entire security of the scheme rests on the private key never travelling.</p>
+<h3>How signature verification actually works (the mechanics)</h3>
+<p>&quot;It decrypts, therefore it&#39;s genuine&quot; is the headline; the Nov 2022 paper wanted the four-step machinery underneath, which uses <strong>hashing</strong>. A <em>hash</em> boils a message of any length down to a short fixed-size fingerprint called a <strong>digest</strong> — change even one character of the message and the digest comes out completely different. Signing and verifying both revolve around comparing digests:</p>
+<p><strong>When sending:</strong> the sender hashes the message → gets a digest → encrypts <em>the digest</em> with their private key. That encrypted digest <strong>is</strong> the digital signature, and it travels along with the message. (Signing the digest rather than the whole message is quicker — asymmetric encryption is slow, and the digest is tiny.)</p>
+<p><strong>When receiving:</strong></p>
+<ol>
+<li>Decrypt the signature with the <strong>sender&#39;s public key</strong> → this recovers the digest <em>the sender computed</em>.</li>
+<li>Hash the received message yourself, using the <strong>same agreed hashing algorithm</strong> → this gives the digest of <em>what actually arrived</em>.</li>
+<li><strong>Compare the two digests.</strong></li>
+<li>If they match, the message was not altered in transit <em>and</em> it genuinely came from the private key&#39;s owner (nobody else could have produced a signature that the public key unlocks). If they differ, the message was tampered with — or didn&#39;t come from who it claims.</li>
+</ol>
+<p>Notice the elegance: the public key proves <em>who</em>, the digest comparison proves <em>unchanged</em>, and the two proofs come from one comparison.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Symmetric</th>
+<th>Asymmetric</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Keys</td>
+<td>one shared secret key</td>
+<td>pair: public + private</td>
+</tr>
+<tr>
+<td>Key sharing</td>
+<td>key itself must be secretly shared</td>
+<td>only the public key is shared; private never travels</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>weaker (key interception risk)</td>
+<td>stronger</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>fast, simple</td>
+<td>slow, complex (much longer keys, e.g. 2048-bit)</td>
+</tr>
+<tr>
+<td>Use</td>
+<td>bulk data</td>
+<td>key exchange, signatures, small payloads</td>
+</tr>
+</tbody></table>
+<p>Real systems use <strong>both</strong>: asymmetric crypto to exchange a symmetric <strong>session key</strong>, then fast symmetric encryption for the actual data. That is exactly what SSL/TLS does.</p>
+<h2>Digital certificates</h2>
+<p>Problem: when Fred fetches &quot;Sheila&#39;s public key&quot; — how does he know it isn&#39;t an impostor&#39;s? Answer: a trusted third party vouches for it.</p>
+<p>A <strong>digital certificate</strong> is an <strong>electronic document that authenticates the identity</strong> of a website/organisation/individual, issued by a <strong>Certificate Authority (CA)</strong>. It contains:</p>
+<ul>
+<li>the subject&#39;s <strong>identity information</strong> (organisation/domain name),</li>
+<li>the subject&#39;s <strong>public key</strong>,</li>
+<li>serial number, validity dates,</li>
+<li>the <strong>CA&#39;s own digital signature</strong> over the certificate (so tampering is detectable).</li>
+</ul>
+<p><strong>How one is acquired:</strong></p>
+<ol>
+<li>The organisation generates a key pair and keeps the private key safe.</li>
+<li>It sends a <strong>certificate signing request</strong> (identity details + public key) to a CA.</li>
+<li>The CA <strong>verifies the identity</strong>.</li>
+<li>The CA creates the certificate and <strong>signs it with the CA&#39;s private key</strong>.</li>
+<li>The organisation installs the certificate on its server.</li>
+</ol>
+<p><strong>Role in digital signatures:</strong> the certificate <strong>supplies the trusted public key</strong> used to validate a signature — proving the signature really was made by the private key belonging to that organisation (not merely <em>some</em> private key).</p>
+<h2>SSL / TLS</h2>
+<p><strong>SSL (Secure Sockets Layer)</strong> and its successor <strong>TLS (Transport Layer Security)</strong> are the protocols that secure client–server communication on the internet (the <em>S</em> in HTTPS, the padlock in the browser).</p>
+<p><strong>Purpose:</strong> provide <strong>encryption</strong> (privacy), <strong>authentication</strong> of the server (via its certificate), and <strong>data integrity</strong> for data in transit.</p>
+<p><strong>TLS consists of two protocols:</strong></p>
+<ul>
+<li>the <strong>handshake protocol</strong> — authenticates the parties and negotiates/exchanges the keys;</li>
+<li>the <strong>record protocol</strong> — carries the actual application data, encrypted with the agreed session key.</li>
+</ul>
+<p><strong>What happens when a client connects (the handshake, simplified):</strong></p>
+<ol>
+<li>Client sends &quot;hello&quot;: protocols/cipher suites it supports + random data.</li>
+<li>Server responds with its choice + its <strong>digital certificate</strong> (containing its public key).</li>
+<li>Client <strong>checks the certificate</strong> against trusted CAs (validity, domain).</li>
+<li>Client and server establish a shared <strong>session key</strong> (client encrypts key material with the server&#39;s public key, or they use a key-agreement method).</li>
+<li>Both switch to <strong>symmetric encryption</strong> with the session key; secure data transfer begins.</li>
+</ol>
+<p><strong>When you&#39;d insist on TLS:</strong> online banking and payments, online shopping/checkout, logins of any kind, webmail, any transfer of personal/confidential data, VPNs, secure APIs.</p>
+<h2>Quantum cryptography</h2>
+<p>Uses <strong>quantum mechanics</strong> (typically the polarisation states of <strong>photons</strong> over fibre) to distribute encryption keys — <em>quantum key distribution</em>.</p>
+<p><strong>Purpose:</strong> produce a key-exchange channel whose security rests on the <strong>laws of physics rather than mathematical difficulty</strong>.</p>
+<p><strong>Benefits</strong></p>
+<ul>
+<li><strong>Eavesdropping is detectable</strong>: measuring a photon disturbs its state, so interception leaves evidence — the tainted key is discarded.</li>
+<li>Effectively <strong>unbreakable/un-hackable</strong> key exchange (not merely &quot;hard to crack&quot;).</li>
+<li>Allows <strong>longer, frequently refreshed keys</strong>; future-proof against quantum computers breaking today&#39;s maths-based crypto.</li>
+</ul>
+<p><strong>Drawbacks</strong></p>
+<ul>
+<li>Needs <strong>special hardware</strong> (photon sources/detectors, dedicated fibre) — <strong>expensive</strong>.</li>
+<li>Works only over <strong>limited distances</strong> (signal degradation; repeaters are hard).</li>
+<li><strong>High error rates</strong>; polarisation can be disturbed in transit; technology still maturing.</li>
+<li>Only solves <strong>key distribution</strong> — doesn&#39;t itself provide signatures, certified delivery etc.</li>
+<li>Could also let criminals communicate beyond lawful interception.</li>
+</ul>
+<h2>VB angle</h2>
+<p>You never implement TLS yourself — you use it. In VB, an <code>https://</code> URL invokes the platform&#39;s TLS stack:</p>
+<pre><code class="language-vb">&#39; TLS handshake, certificate validation and encryption all happen inside this call:
+Dim page As String = New Net.WebClient().DownloadString(&quot;https://secure.example.com&quot;)
+</code></pre>
+<p>For local secrecy VB exposes AES (symmetric) via System.Security.Cryptography — the concepts above, as a library.</p>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/asymmetric.svg" alt="Asymmetric Keys: Privacy vs Signature"></div><div class="cap">Asymmetric Keys: Privacy vs Signature</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/tls-handshake.svg" alt="TLS Handshake &amp; Record Protocols"></div><div class="cap">TLS Handshake &amp; Record Protocols</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/certificate.svg" alt="Acquiring a Digital Certificate"></div><div class="cap">Acquiring a Digital Certificate</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/17-security.svg" alt="17 Security"></div><div class="cap">17 Security</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-security.html">Practise the Security: Encryption, SSL/TLS, Certificates & Quantum Cryptography flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="translation.html"><div class="dir">← Previous</div>Translation Software: Interpreters, Compilation, BNF &amp; RPN</a>
+    <a class="card next" href="artificial-intelligence.html"><div class="dir">Next →</div>Artificial Intelligence: Graphs, Search, ML &amp; Neural Networks</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

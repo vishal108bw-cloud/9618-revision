@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-Page Cheat Sheet · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html" class="active">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Exam Notes</a> › One-Page Cheat Sheet</div>
+  <h1 style="letter-spacing:-.02em">One-Page Cheat Sheet</h1>
+  <article class="article"><p><strong>FP</strong>: value = mantissa × 2^exp, both two&#39;s complement. Normalised: 01… (+) / 10… (−). Mantissa→precision, exponent→range. Denary→FP: binary → move point → count = exponent → complement if negative. Overflow = too big (exp maxed); underflow = too small; 0.2 never exact (powers of ½ only) → rounding error.</p>
+<p><strong>UDT syntax</strong>: <code>TYPE TDay = (Mon,…)</code> · <code>TYPE P = ^INTEGER</code> · <code>TYPE S = SET OF CHAR</code> + <code>DEFINE Ops (&#39;+&#39;,&#39;-&#39;) : S</code> · <code>TYPE R … DECLARE F : STRING … ENDTYPE</code>; access <code>Var.Field ← x</code>. Non-composite (enum, pointer) = no other type referenced; composite (record, set, class) = built from other types. Phone/ID→STRING, count→INTEGER, y/n→BOOLEAN.</p>
+<p><strong>Files</strong>: serial = arrival order (logs) · sequential = key order, new version to update (masters) · random = hash(key)→address, in-place update. Sequential access = from start until found/key passed. Direct: index (sequential) / hash key field (random). Collision = same hash, slot taken → next free / overflow area / chain; read mirrors write. <code>OPENFILE FOR READ|WRITE|APPEND|RANDOM · WHILE NOT EOF · READFILE/WRITEFILE · SEEK · GETRECORD/PUTRECORD · CLOSEFILE</code>.</p>
+<p><strong>TCP/IP</strong> (All Teachers Ignore Lunch): Application = user protocols · Transport = host-to-host, segments+sequence numbers, error-free (TCP) · Internet = IP addresses+routing · Link = frames, MAC, medium. Headers added going down. HTTP web · FTP files · SMTP send mail · POP3 download mail · IMAP mail on server · BitTorrent P2P (peers equal, no central server, pieces, swarm/seed).</p>
+<p><strong>Switching</strong>: circuit = dedicated path, setup first, whole bandwidth, in order, fails on break (voice) · packet = split+headers (dest IP, seq no), independent routes via routers (routing table→best hop), reassemble by seq, resend lost (internet).</p>
+<p><strong>RISC vs CISC</strong>: few simple fixed-length 1-cycle instructions, few modes, many registers, hard-wired, pipelines well ↔ many complex variable multi-cycle, microprogrammed. Pipeline IF-ID-OF-IE-WB: n instr in n+4 cycles; interrupt → flush all but WB stage, service, refill. Flynn: S/M instruction × S/M data (SISD serial · SIMD GPU · MISD fault-tolerance · MIMD multicore). Massively parallel: many processors, one problem, message passing. VM: guest OS on emulated hardware; host allocates real resources; +multiple OS/sandbox/legacy, −slow/overhead/licences.</p>
+<p><strong>Logic</strong>: SOP = one AND-term per 1-row. K-map Gray order 00 01 11 10; loops 1/2/4/8, big+few, wrap, no 0s; term = constants only. Laws: De Morgan (break bar, flip op), distributive, complement (A+Ā=1), identity, absorption, redundancy. Half adder S=A⊕B, C=A·B; full = 2 half + OR. SR flip-flop = 2 cross-coupled NOR (or NAND) — drawn in Nov 22; S set, R reset, 00 hold, 11 invalid; JK: clock + 11 toggles; stores 1 bit. Adder ID: 2 inputs = half, 3 = full; outputs = Sum + Carry.</p>
+<p><strong>OS</strong>: states running/ready/blocked (time-slice→ready; I/O→blocked; event→ready). Scheduling: FCFS arrival · SJF shortest total (min avg wait) · SRT pre-emptive remaining · RR time slices (fair). Kernel interrupt: signal→priority→save state on stack→ISR→restore/schedule. Paging fixed/physical/page table ↔ segmentation variable/logical/segment map. Virtual memory = disk as RAM extension; thrashing = swap rate &gt; processing → freeze.</p>
+<p><strong>Translation</strong>: interpreter = analyse+execute line by line, no saved translation, stops at error. Compile: lexical (tokens, symbol table, strip comments) → syntax (parse vs grammar, parse tree, errors) → code gen (object code, addresses) → optimisation (faster/smaller, same behaviour). BNF <code>&lt;x&gt; ::= a|b</code>, repetition = recursion. RPN: no brackets/precedence, stack: push operands, op→pop 2 (2nd popped = left), apply, push; convert via full bracketing.</p>
+<p><strong>Security</strong>: symmetric 1 shared key fast risky ↔ asymmetric public+private, encrypt with receiver&#39;s PUBLIC, decrypt private; sign with own PRIVATE, verify public; verify = decrypt signature w/ sender public → digest, re-hash message, compare digests (same = unaltered). Private key = never transmitted. Certificate = electronic doc, CA-issued, identity+public key; acquire: key pair→CSR→CA verifies→signs. TLS = handshake (hello, certificate, session key) + record (encrypted data); use: banking/shopping/login. Quantum: photon physics, eavesdropping detectable, unbreakable; short range, dear, error-prone.</p>
+<p><strong>AI</strong>: graph nodes+weighted edges. Dijkstra 0/∞ init, visit smallest, update neighbours — all shortest paths. A* f=g+h (h = heuristic to goal) — goal-directed. ML: supervised labelled pairs · unsupervised patterns alone · reinforcement rewards/trial+error · deep = many hidden layers of ANN, hidden patterns, big data; more layers+data = better. ANN layers input/hidden/output, weighted links, training adjusts weights. Backprop: error at output → sent backwards → weights adjusted → repeat. Regression predicts continuous values.</p>
+<p><strong>Algorithms</strong>: linear O(n) any data · binary O(log n) SORTED, mid=(F+L) div 2, compare element, halve, F&gt;L = absent · bubble O(n²) adjacent swaps, flag to stop early · insertion O(n²) shift right, drop into gap; performance ← initial order + count.</p>
+<p><strong>ADTs</strong>: traversals: pre = node,L,R · in = L,node,R (ascending!) · post = L,R,node (root last) · stack LIFO push/pop, top pointer, full/empty guards · queue FIFO, head+tail; circular: pointer=(p+1) MOD size, count for full/empty · linked list nodes+next, head; insert = aim new node first; array form: FirstNode + FreePtr free list, −1 null · BST: left&lt;node≤right, insert at leaf following comparisons, in-order traversal = ascending · dictionary key→value (arrays or hash) · hash table = key MOD size, probe/overflow/chain, lookup mirrors insert · graph = many-to-many, no code needed. Queue from 2 stacks: pop all→push new→pop back.</p>
+<p><strong>Recursion</strong>: base case (no call) + general case (smaller argument) + convergence. Stack frames: return address+locals pushed per call (winding), popped in reverse (unwinding); no base case → stack overflow. Trace: number calls, pend results down, fill returns up.</p>
+<p><strong>Paradigms</strong>: paradigm = style/approach; declarative = logical OR functional; event-driven = distractor, not a syllabus paradigm. Imperative = statements changing state via procedures. OOP: class blueprint ↔ object instance (memory); encapsulation private attrs + public methods; constructor from params (<code>MyBase.New</code> in child); getter no param/setter one param; inheritance is-a; containment has-a; polymorphism = override (<code>Overridable</code>/<code>Overrides</code>). Declarative: facts <code>fact(x).</code> lowercase+full stop; goal answers in listed order; rule <code>IF a(N) AND b(S) AND NOT c(N,S)</code>. Assembly: LDM #n imm · LDD direct · LDI indirect (2 hops) · LDX indexed · ADD/SUB · STO · <code>label: data</code>.</p>
+<p><strong>Exceptions</strong>: unexpected runtime event disrupting flow (÷0, missing file, bad input, out of bounds) → unhandled = crash. Handle = Try (open file INSIDE) / Catch specific→general (message) / Finally cleanup; validate what&#39;s checkable, handle what isn&#39;t; input loop: Do…Try convert…range-check…Catch…Loop Until ok.</p>
+</article>
+  
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

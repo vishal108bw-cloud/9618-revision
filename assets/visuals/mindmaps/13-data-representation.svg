@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 738" font-family="Segoe UI, system-ui, sans-serif">
+  <text x="450" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Mind Map · 13 Data Representation</text>
+<path d="M450,128 C 450,139 232.5,129 232.5,150" stroke="#2563eb" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,139 687.5,129 687.5,150" stroke="#16a34a" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,274 687.5,264 687.5,420" stroke="#d97706" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,304 232.5,294 232.5,480" stroke="#94a3b8" stroke-width="2" fill="none" opacity="0.55"/>
+  <rect x="300" y="50" width="300" height="92" rx="30" fill="#1e3a8a"/>
+  <text x="450" y="86" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">13 · DATA</text>
+  <text x="450" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#dbeafe">REPRESENTATION</text>
+
+  <rect x="20" y="150" width="425" height="308" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <foreignObject x="20" y="150" width="425" height="308">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#1e3a8a;margin:0 0 7px;letter-spacing:.01em">13.1 USER-DEFINED DATA TYPES</div>
+      <div style="margin:0 0 4px;color:#334155">NON-COMPOSITE (references no other type): enumerated — ordered list of ALL values; pointer — ^TYPE stores an address (@ = address-of, p^ = dereference).</div><div style="margin:0 0 4px;color:#334155">COMPOSITE (built from other types): record — TYPE…ENDTYPE, mixed fields, dot access; set — SET OF + DEFINE, unordered, unique; class — attributes + methods.</div><div style="margin:0 0 4px;color:#334155">Purpose: create new types from existing ones; build types the language lacks.</div><div style="margin:0 0 4px;color:#334155">Choose by data shape: fixed list → enum · entity → record · membership → set.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="150" width="425" height="248" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <foreignObject x="475" y="150" width="425" height="248">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#14532d;margin:0 0 7px;letter-spacing:.01em">13.2 FILES &amp; HASHING</div>
+      <div style="margin:0 0 4px;color:#334155">ORGANISATION: serial (arrival order — logs) · sequential (key order — masters) · random (hashed locations).</div><div style="margin:0 0 4px;color:#334155">ACCESS: sequential (from the start) · direct — index for sequential files, hash of the key field for random files.</div><div style="margin:0 0 4px;color:#334155">HASH: key MOD n → address. Collision → linear probe next free / overflow area / chaining. Reading mirrors writing.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="420" width="425" height="288" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <foreignObject x="475" y="420" width="425" height="288">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#78350f;margin:0 0 7px;letter-spacing:.01em">13.3 FLOATING-POINT</div>
+      <div style="margin:0 0 4px;color:#334155">value = MANTISSA × 2^EXPONENT, both two’s complement. Mantissa → precision; exponent → range.</div><div style="margin:0 0 4px;color:#334155">NORMALISED: starts 01 (+) or 10 (−) → max precision, unique form. Shift left ⇔ exponent −1.</div><div style="margin:0 0 4px;color:#334155">Convert: fixed-point binary → move the point (count = exponent) → complement if negative → pad M right, E left.</div><div style="margin:0 0 4px;color:#334155">ERRORS: 0.2 has no exact binary form → rounding; too few bits → truncation (513 needs 11 bits!).</div><div style="margin:0 0 4px;color:#334155">OVERFLOW: &gt; max (exponent full). UNDERFLOW: result too small after an operation → often 0.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="20" y="480" width="425" height="188" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
+  <foreignObject x="20" y="480" width="425" height="188">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#475569;margin:0 0 7px;letter-spacing:.01em">EXAM RADAR</div>
+      <div style="margin:0 0 4px;color:#475569">An FP question opens EVERY Paper 3 (5–14 marks).</div><div style="margin:0 0 4px;color:#475569">A UDT declaration in every paper — exact syntax! CHAR values take single quotes.</div><div style="margin:0 0 4px;color:#475569">Hashing became a 22–25-mark P4 build twice in 2025.</div><div style="margin:0 0 4px;color:#475569">Phone number = STRING (classic trap).</div>
+    </div>
+  </foreignObject>
+</svg>

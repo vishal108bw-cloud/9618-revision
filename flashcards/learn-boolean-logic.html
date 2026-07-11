@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boolean Algebra, Logic Circuits, K-Maps &amp; Flip-Flops · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Boolean Algebra, Logic Circuits, K-Maps &amp; Flip-Flops</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Boolean Algebra, Logic Circuits, K-Maps &amp; Flip-Flops</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">28 cards · concept recall</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../learn/boolean-logic.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"What is a sum-of-products (SOP)?","back":"An OR of AND-terms — one product term for each truth-table row where the output is 1 (variable if input=1, negated if 0)."},{"front":"How do you derive the SOP from a truth table?","back":"For every row with output 1, write a product term (input=1 → variable, input=0 → NOT variable); OR all the terms together."},{"front":"How should you complete a truth table for a multi-gate circuit?","back":"Label every intermediate gate output (P, Q, R...), compute those columns row by row, then combine them for the final output — the intermediate columns are the required working."},{"front":"What does a half adder do?","back":"Adds two bits, producing Sum = A XOR B and Carry = A AND B. It cannot accept a carry-in."},{"front":"What does a full adder do, and how is it built?","back":"Adds three bits (A, B, Carry-in) giving Sum and Carry-out; built from two half adders plus an OR gate. Chained full adders add multi-bit numbers."},{"front":"Full adder equations for Sum and Cout?","back":"Sum = A ⊕ B ⊕ Cin; Cout = A.B + Cin.(A ⊕ B)."},{"front":"State De Morgan's laws.","back":"NOT(A + B) = NOT A . NOT B and NOT(A . B) = NOT A + NOT B — break the bar, change the operator."},{"front":"State the distributive law.","back":"A.(B + C) = A.B + A.C (and A + B.C = (A+B).(A+C))."},{"front":"State the complement laws.","back":"A . NOT A = 0 and A + NOT A = 1."},{"front":"State the identity and null laws.","back":"Identity: A.1 = A, A+0 = A. Null/annulment: A.0 = 0, A+1 = 1."},{"front":"State the absorption laws.","back":"A.(A + B) = A and A + A.B = A."},{"front":"State the redundancy law.","back":"A + (NOT A).B = A + B (and A.((NOT A) + B) = A.B)."},{"front":"Simplify X.Y.Z + X.(NOT Y).Z + NOT X, naming laws.","back":"= X.Z.(Y + NOT Y) + NOT X [distributive] = X.Z.1 + NOT X [complement] = X.Z + NOT X [identity] = NOT X + Z [redundancy]."},{"front":"What is a Karnaugh map?","back":"A truth table rearranged so adjacent cells differ in exactly one variable (Gray-code order 00,01,11,10), letting you simplify expressions by looping groups of 1s."},{"front":"Why is the K-map column/row order 00, 01, 11, 10?","back":"Gray code — consecutive headings differ by one bit, so neighbouring cells differ in exactly one variable, which is what makes looping valid."},{"front":"K-map looping rules (size and shape)?","back":"Rectangular groups of 1s of size 1, 2, 4, 8 (powers of 2); loops can overlap and wrap around edges/corners; no 0s allowed inside a loop."},{"front":"K-map strategy for an OPTIMAL sum-of-products?","back":"Loops as LARGE as possible, as FEW as possible, covering every 1; then write one product per loop using only the variables constant within it."},{"front":"How do you get the product term from a loop?","back":"Keep only variables that are constant throughout the loop (value 1 → variable, value 0 → negated); variables that change inside the loop are dropped."},{"front":"Give two benefits of using K-maps.","back":"Quicker and less error-prone than Boolean-algebra simplification; produces the minimal SOP visually — fewer gates, cheaper/faster circuit."},{"front":"What is the key difference between combinational logic and a flip-flop?","back":"Combinational outputs depend only on current inputs; a flip-flop is sequential — its output depends on its history, so it STORES one bit."},{"front":"How is an SR flip-flop constructed?","back":"Two cross-coupled NOR gates (or NAND gates) — each gate's output feeds the other's input; inputs S and R, outputs Q and NOT Q."},{"front":"SR flip-flop: what do inputs S=1,R=0 / S=0,R=1 / S=0,R=0 / S=1,R=1 do?","back":"S=1,R=0 sets Q=1; S=0,R=1 resets Q=0; S=0,R=0 holds (remembers) the current value; S=1,R=1 is INVALID/indeterminate."},{"front":"What is the flaw of the SR flip-flop?","back":"The input combination S=1, R=1 is invalid — both outputs are forced the same and the state on release is unpredictable."},{"front":"How does the JK flip-flop improve on SR?","back":"It adds a clock (state changes only on pulses) and makes the previously invalid input useful: J=1,K=1 TOGGLES the output. J=1,K=0 sets, J=0,K=1 resets, J=0,K=0 holds."},{"front":"What is the role of flip-flops in a computer?","back":"Each stores one bit — they are the building blocks of registers (8 flip-flops = 1 byte register) and static RAM."},{"front":"When asked for SOP 'from your loops', may you simplify further?","back":"No — the expression must come directly from the K-map loops; extra algebraic simplification loses the mark unless separately asked."},{"front":"An unlabelled circuit has 3 inputs and 2 outputs. What is it, and what are the outputs?","back":"A FULL adder (2 inputs would be a half adder). Outputs: the Sum bit (XOR chain) and the Carry output (AND/OR side) — name both and their purposes."},{"front":"Drawing an SR flip-flop: what earns the 4 marks?","back":"One correct NAND or NOR gate with two inputs; a second gate of the SAME type; the cross-coupling (each output feeds the other gate's input); labelled S and R inputs."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

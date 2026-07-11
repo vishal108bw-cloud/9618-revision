@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.2 File Organisation &amp; Hashing · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html" class="active">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Exam Notes</a> › 13.2 File Organisation &amp; Hashing</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">EXAM-READY · TOPIC 13.2</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">13.2 File Organisation &amp; Hashing</h1>
+  <div class="tested-banner"><span class="chip green">high frequency</span> <span><b>Tested:</b> 7 of 9 sessions 2021–2025 (9 P3 papers directly + full-question hash-table implementations in 2025 P4s)</span></div>
+  <div class="pill-row">
+    <a class="chip" href="../search.html#13.2" style="text-decoration:none">🔎 every past question on 13.2</a>
+    <a class="chip" href="../flashcards/exam-13-2.html" style="text-decoration:none">🃏 exam flashcards</a>
+  </div>
+  <article class="article"><p><strong>Frequency/weight:</strong> 3–6 marks in most P3 papers; became a <strong>22–25-mark P4 implementation question twice in 2025</strong> (hash table with collision overflow). Treat both theory answers and hash-table code as core.</p>
+<h2>How it&#39;s asked</h2>
+<ol>
+<li><strong>Describe an organisation</strong> (serial/sequential/random) [2–4] + <strong>example use</strong> [1].</li>
+<li><strong>Describe/Explain access methods</strong> — sequential access; direct access on sequential vs random files [2–3 each].</li>
+<li><strong>Hashing</strong>: compute hash values from a given formula [2]; define hashing algorithm [3]; collisions — define [2] + resolution methods [2–3].</li>
+<li><strong>P4</strong>: implement a full hash table (record type, hash function, insert with collision handling, lookup) [see playbook].</li>
+</ol>
+<h2>Mark-point bank</h2>
+<p><strong>Serial organisation</strong> [2]: records stored <strong>one after another</strong> / <strong>in the order they arrive</strong> (chronological); <strong>no ordering</strong> by key. <em>Use</em>: transaction/log files.
+<strong>Sequential organisation</strong> [2–3]: records <strong>ordered</strong> / <strong>based on a key field</strong>; a <strong>new version of the file</strong> must be created to update. <em>Use</em>: master files in batch processing.
+<strong>Random organisation</strong> [2–3]: records stored in <strong>no particular order</strong>; <strong>relationship between key and location</strong> — a <strong>hashing algorithm</strong> computes the location from the key; records can be <strong>updated directly/in place</strong>. <em>Use</em>: instant single-record lookup (accounts, stock).</p>
+<p><strong>Sequential access</strong> [2]: start at the <strong>(physical) beginning</strong>; check <strong>records</strong> one after another / linearly; until the record is <strong>found</strong> (or key exceeded / EOF).</p>
+<ul>
+<li>applied to <strong>serial</strong> files [+1–2]: stored chronologically so <strong>every record must be checked</strong>;</li>
+<li>applied to <strong>sequential</strong> files [+1–2]: stored in key order, compare the <strong>key field</strong>; can <strong>stop once the current key exceeds the target</strong>.</li>
+</ul>
+<p><strong>Direct access</strong> [2]: a record is found/retrieved <strong>without reading other records</strong>.</p>
+<ul>
+<li>on <strong>sequential</strong> files [2]: an <strong>index of key fields</strong> is kept; look up key in the index → gives the <strong>location/address</strong>.</li>
+<li>on <strong>random</strong> files [2]: the <strong>hashing algorithm</strong> is applied to the <strong>key field</strong> → gives the address; if not there, <strong>probe onward / search overflow</strong> (know the follow-up).</li>
+</ul>
+<p><strong>Hashing algorithm (definition)</strong> [3]: a <strong>mathematical formula/calculation</strong>; applied to the <strong>key field of the record</strong>; result gives the <strong>address/location</strong> where the record is stored or found; used in direct access on <strong>random and sequential</strong> files.</p>
+<p><strong>Compute hash values</strong> [1 each]: apply the given formula exactly — <code>1030 MOD 3 = 1</code> (remainder after integer division). Show no working shortcuts errors.</p>
+<p><strong>Collision</strong> [2]: two different key values produce the <strong>same hash value</strong>; the computed location is <strong>already in use</strong> by a different record / two records cannot occupy one address.</p>
+<p><strong>Collision resolution</strong> (any asked number from):</p>
+<ol>
+<li><strong>linear probing / next free space</strong> — search forward linearly from the hashed location, store in the <strong>first available slot</strong> (wrap at end);</li>
+<li><strong>overflow area</strong> — store in the next free space of a separate overflow region;</li>
+<li><strong>chaining</strong> — each location references a <strong>list/collection</strong> of colliding records.
+<strong>Retrieval after collisions</strong> [2–4]: hash the key → check that location → if key ≠ target, continue with the <em>same</em> strategy (linear search onward / search overflow / walk chain) until <strong>key matches</strong> or absence concluded (&quot;record not in file&quot;).</li>
+</ol>
+<h2>P4 pattern: hash table implementation (2025 favourite)</h2>
+<pre><code class="language-vb">Structure NewRecord
+    Dim Key As Integer
+    Dim Data As String
+End Structure
+
+Dim HashTable(199) As NewRecord              &#39; initialise every Key to -1 = empty
+
+Function Hash(Key As Integer) As Integer
+    Return Key Mod 200
+End Function
+
+Sub InsertRecord(R As NewRecord)
+    Dim Index As Integer = Hash(R.Key)
+    If HashTable(Index).Key = -1 Then        &#39; free: store here
+        HashTable(Index) = R
+    Else                                      &#39; collision: next free / overflow / same-row
+        Do
+            Index = (Index + 1) Mod 200
+        Loop Until HashTable(Index).Key = -1
+        HashTable(Index) = R
+    End If
+End Sub
+
+Function GetRecord(Key As Integer) As String
+    Dim Index As Integer = Hash(Key)
+    While HashTable(Index).Key &lt;&gt; -1
+        If HashTable(Index).Key = Key Then Return HashTable(Index).Data
+        Index = (Index + 1) Mod 200          &#39; mirror the insert strategy
+    End While
+    Return &quot;Not found&quot;
+End Function
+</code></pre>
+<p>Variants seen: overflow into a separate <code>Spare</code> array (store at next free element of Spare); 2D table where collisions occupy the next column of the same row. <strong>Initialise empty records first</strong> (all fields −1/&quot;&quot;) — marks depend on it.</p>
+<h2>Common mistakes (examiner-reported)</h2>
+<ul>
+<li>Answering <em>sequential access</em> when the question says <strong>direct</strong> access on a sequential file (the index answer).</li>
+<li>Saying hashing is applied &quot;to the file&quot; — it&#39;s applied <strong>to the key field of a record</strong>.</li>
+<li>Vague &quot;search for a free space&quot; without <em>linear/next free/overflow</em> specifics.</li>
+<li>P4: forgetting to initialise the table to empty records; lookup not mirroring the insert&#39;s collision strategy; no not-found exit.</li>
+</ul>
+<h2>Untested in sample (still know)</h2>
+<p>Nothing in 13.2 is untested — all points have appeared. The thinnest: justify choice of organisation for a scenario (once) — answer with <em>how data arrives + how it&#39;s retrieved</em>.</p>
+</article>
+  <div class="sechead"><h2>Visuals for this topic</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/hash-table.svg" alt="Hashing &amp; Collision Resolution"></div><div class="cap">Hashing &amp; Collision Resolution</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/hash-insert-lookup.svg" alt="Hash Insert &amp; Lookup with Probing"></div><div class="cap">Hash Insert &amp; Lookup with Probing</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/choose-file-org.svg" alt="Decision: Which File Organisation?"></div><div class="cap">Decision: Which File Organisation?</div></div></div>
+  <p style="margin-top:26px"><a class="btn solid" href="../search.html#13.2">See every past question on 13.2 →</a>
+     <a class="btn" style="border:1px solid var(--line)" href="../flashcards/exam-13-2.html">Drill the flashcards</a></p>
+  <div class="pager">
+    <a class="card" href="13-1-user-defined-types.html"><div class="dir">← Previous</div>13.1 User-Defined Data Types</a>
+    <a class="card next" href="13-3-floating-point.html"><div class="dir">Next →</div>13.3 Floating-Point</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

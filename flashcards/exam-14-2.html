@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam: 14.2 Switching · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Exam: 14.2 Switching</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Exam: 14.2 Switching</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">12 cards · exam answers</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../exam/14-2-switching.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"[Describe, 3] Circuit switching.","back":"A dedicated circuit/channel is established between the endpoints BEFORE transmission; it lasts for the WHOLE communication (closed at the end); data flows as a continuous stream along the same route (usually bidirectional)."},{"front":"[State, 2+2] Two benefits and two drawbacks of circuit switching.","back":"Benefits (any 2): whole bandwidth available/fixed data rate; data arrives in sent order (no reassembly); fast/real-time suitable; no switching delays. Drawbacks (any 2): channel wasted when idle/can't be shared; setup time; no alternative route on failure; costly dedicated path."},{"front":"[State, 2] Where circuit switching is appropriate + why.","back":"Real-time continuous communication needing the whole bandwidth — e.g. traditional voice calls / live video links — because a dedicated path guarantees rate and order."},{"front":"[Describe, 4] Packet switching.","back":"Message split into packets; each has a header with destination (IP) address + sequence number (+ error check); packets sent independently and may take DIFFERENT routes chosen by routers; reassembled in sequence-number order at the destination."},{"front":"[State, 2+2] Two benefits and two drawbacks of packet switching.","back":"Benefits: bandwidth shared/no dedicated line; re-routes around failed/congested links; only lost packets resent; no setup time. Drawbacks: out-of-order arrival needs reassembly; variable delays (weak for live streams); per-packet header overhead; packets can be lost."},{"front":"[Give, 4] Four differences circuit vs packet (paired!).","back":"Dedicated path WHEREAS route per packet; setup required WHEREAS none; message intact WHEREAS split into packets; same path/in-order WHEREAS different paths/possible disorder; whole bandwidth WHEREAS shared; failure kills call WHEREAS packets re-sent/re-routed."},{"front":"[Describe, 4] Function of a router in packet switching.","back":"Reads each packet's destination IP address from the header; consults its routing table; selects the best next hop (shortest/least congested); forwards the packet; chooses alternative routes around failures; exchanges routing info with neighbouring routers."},{"front":"[Describe, 2×2] How packet switching ensures the COMPLETE message arrives.","back":"1) Sequence numbers: reveal missing packets and let the receiver reassemble in order. 2) Error checking + acknowledgements/timeouts: corrupt/missing packets are detected and retransmitted."},{"front":"[State, 2] Where packet switching is appropriate.","back":"General data transfer over shared networks — web pages, email, file downloads, messaging — where efficiency and robustness beat a guaranteed continuous channel."},{"front":"What's in a packet header?","back":"Destination (and source) IP address, sequence number, error-checking data (checksum)."},{"front":"Trap: 'Do not include checking for completeness' — what do you leave out?","back":"Everything about acknowledgements/resending/error checks — describe only splitting, headers, independent routing, reassembly by sequence number."},{"front":"Trap: a one-sided 'difference' answer?","back":"Scores poorly — every difference mark needs both methods in one paired sentence (…whereas…)."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

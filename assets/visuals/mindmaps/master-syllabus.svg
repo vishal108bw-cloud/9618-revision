@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 958" font-family="Segoe UI, system-ui, sans-serif">
+  <text x="450" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">9618 A Level — the whole map</text>
+<path d="M450,128 C 450,139 232.5,129 232.5,150" stroke="#2563eb" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,139 687.5,129 687.5,150" stroke="#16a34a" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,244 232.5,234 232.5,360" stroke="#d97706" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,244 687.5,234 687.5,360" stroke="#dc2626" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,339 687.5,329 687.5,550" stroke="#7c3aed" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,349 232.5,339 232.5,570" stroke="#0d9488" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,424 687.5,414 687.5,720" stroke="#be185d" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,434 232.5,424 232.5,740" stroke="#d97706" stroke-width="2" fill="none" opacity="0.55"/>
+  <rect x="300" y="50" width="300" height="92" rx="30" fill="#1f2937"/>
+  <text x="450" y="86" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">9618</text>
+  <text x="450" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e2e8f0">A LEVEL CS</text>
+
+  <rect x="20" y="150" width="425" height="188" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <foreignObject x="20" y="150" width="425" height="188">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#1e3a8a;margin:0 0 7px;letter-spacing:.01em">13 · DATA REPRESENTATION</div>
+      <div style="margin:0 0 4px;color:#334155">UDTs: enumerated, pointer, record, set, class — declare in exact pseudocode syntax.</div><div style="margin:0 0 4px;color:#334155">Files: serial / sequential / random organisation; direct access; hashing + collisions.</div><div style="margin:0 0 4px;color:#334155">Floating-point: mantissa × 2^exponent, normalisation, rounding, overflow &amp; underflow.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="150" width="425" height="188" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <foreignObject x="475" y="150" width="425" height="188">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#14532d;margin:0 0 7px;letter-spacing:.01em">14 · COMMUNICATION</div>
+      <div style="margin:0 0 4px;color:#334155">Why protocols; the TCP/IP stack (Application, Transport, Internet, Link) and its headers.</div><div style="margin:0 0 4px;color:#334155">HTTP, FTP, SMTP, POP3, IMAP and BitTorrent peer-to-peer file sharing.</div><div style="margin:0 0 4px;color:#334155">Circuit switching vs packet switching; the router and its routing table.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="20" y="360" width="425" height="188" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <foreignObject x="20" y="360" width="425" height="188">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#78350f;margin:0 0 7px;letter-spacing:.01em">15 · HARDWARE &amp; VIRTUAL MACHINES</div>
+      <div style="margin:0 0 4px;color:#334155">RISC vs CISC; pipelining (IF-ID-OF-IE-WB); interrupts; SISD/SIMD/MISD/MIMD; massively parallel.</div><div style="margin:0 0 4px;color:#334155">Boolean algebra &amp; De Morgan’s laws; K-maps; half/full adders; SR &amp; JK flip-flops.</div><div style="margin:0 0 4px;color:#334155">Virtual machines: host vs guest OS, benefits and limitations.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="360" width="425" height="168" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+  <foreignObject x="475" y="360" width="425" height="168">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#7f1d1d;margin:0 0 7px;letter-spacing:.01em">16 · SYSTEM SOFTWARE</div>
+      <div style="margin:0 0 4px;color:#334155">OS: process states, scheduling (FCFS/SJF/SRT/RR), kernel &amp; interrupts, paging, segmentation, virtual memory, thrashing.</div><div style="margin:0 0 4px;color:#334155">Translation: interpreter vs the four compilation stages; BNF &amp; syntax diagrams; RPN with a stack.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="550" width="425" height="148" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+  <foreignObject x="475" y="550" width="425" height="148">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#4c1d95;margin:0 0 7px;letter-spacing:.01em">17 · SECURITY</div>
+      <div style="margin:0 0 4px;color:#334155">Symmetric vs asymmetric encryption; private message vs digital signature (digest comparison).</div><div style="margin:0 0 4px;color:#334155">SSL/TLS handshake + record protocols; digital certificates and CAs; quantum cryptography.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="20" y="570" width="425" height="148" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" />
+  <foreignObject x="20" y="570" width="425" height="148">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#134e4a;margin:0 0 7px;letter-spacing:.01em">18 · ARTIFICIAL INTELLIGENCE</div>
+      <div style="margin:0 0 4px;color:#334155">Graphs for AI; Dijkstra’s and A* (f = g + h) shortest-path searches.</div><div style="margin:0 0 4px;color:#334155">Machine learning: supervised, unsupervised, reinforcement, deep; ANNs, back propagation, regression.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="720" width="425" height="188" rx="12" fill="#fdf2f8" stroke="#be185d" stroke-width="2" />
+  <foreignObject x="475" y="720" width="425" height="188">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#831843;margin:0 0 7px;letter-spacing:.01em">19 · COMPUTATIONAL THINKING — ⅓ of all marks</div>
+      <div style="margin:0 0 4px;color:#334155">Linear &amp; binary search; bubble &amp; insertion sort; Big O.</div><div style="margin:0 0 4px;color:#334155">ADTs: stack, queue, linked list, binary tree (+ traversals), dictionary, graph, hash table.</div><div style="margin:0 0 4px;color:#334155">Recursion: base/general case, winding &amp; unwinding, the call stack.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="20" y="740" width="425" height="188" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <foreignObject x="20" y="740" width="425" height="188">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#78350f;margin:0 0 7px;letter-spacing:.01em">20 · FURTHER PROGRAMMING</div>
+      <div style="margin:0 0 4px;color:#334155">Paradigms: low-level (assembly &amp; addressing modes), imperative, OOP, declarative.</div><div style="margin:0 0 4px;color:#334155">OOP: encapsulation, inheritance, polymorphism, containment — the Paper 4 anchor.</div><div style="margin:0 0 4px;color:#334155">File processing (text + random) and exception handling.</div>
+    </div>
+  </foreignObject>
+</svg>

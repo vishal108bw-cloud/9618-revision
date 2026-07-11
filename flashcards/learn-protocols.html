@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocols &amp; the TCP/IP Stack · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Protocols &amp; the TCP/IP Stack</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Protocols &amp; the TCP/IP Stack</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">23 cards · concept recall</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../learn/protocols.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"What is a protocol?","back":"An agreed set of rules governing data transmission between devices — covering format, order, error handling and addressing."},{"front":"Why are protocols essential for communication between computers?","back":"Both ends follow the same standard rules so data can be interpreted; devices on different platforms/manufacturers can interoperate; communication becomes independent of the hardware and software at each end."},{"front":"What is a protocol suite? A protocol stack?","back":"Suite: a set of protocols designed to work together (e.g. TCP/IP). Stack: the layered arrangement of those protocols, each layer with its own functionality."},{"front":"Name the four layers of the TCP/IP stack in order (top to bottom).","back":"Application → Transport → Internet → Link."},{"front":"How do the layers of a protocol stack interact?","back":"Each layer accepts input only from the layer directly above or below, via defined interfaces; headers are added as data passes down (and stripped going up); user interaction is at the Application layer, hardware access at the Link layer."},{"front":"Purpose of the APPLICATION layer?","back":"Where user software interacts with the network — provides the protocols applications use to exchange data (HTTP, FTP, SMTP, POP3, IMAP, BitTorrent)."},{"front":"Purpose of the TRANSPORT layer?","back":"Delivery of data from source host to destination host: splits data into segments/packets, adds sequence numbers, establishes end-to-end connection, ensures error-free arrival (retransmits lost packets). Main protocol: TCP."},{"front":"Purpose of the INTERNET layer?","back":"Addressing and routing: wraps segments into packets/datagrams with source and destination IP addresses and routes them across networks. Main protocol: IP."},{"front":"Purpose of the LINK layer?","back":"Transmission within the local network segment: formats data into frames, uses MAC/physical addresses (maps IP→MAC), and gives the upper layers access to the physical medium."},{"front":"What happens to data as it passes DOWN the sender's stack?","back":"Each layer adds its own header (encapsulation): data → TCP segment (sequence numbers) → IP packet (addresses) → frame (MAC). The receiver strips headers in reverse order."},{"front":"Purpose of HTTP?","back":"HyperText Transfer Protocol — transfers hypertext documents / files that make up web pages between web server and client browser. HTTPS is the TLS-encrypted version."},{"front":"Purpose of FTP?","back":"File Transfer Protocol — transfers files between a server and a client on a network (upload and download)."},{"front":"Purpose of SMTP?","back":"Simple Mail Transfer Protocol — SENDS email from the client towards the destination mail server, and between mail servers."},{"front":"Purpose of POP3?","back":"Post Office Protocol 3 — RECEIVES email by downloading messages from the mail server to the client (usually removing them from the server)."},{"front":"Purpose of IMAP?","back":"Internet Message Access Protocol — RECEIVES email while keeping messages on the server, so multiple devices see one synchronised mailbox."},{"front":"POP3 vs IMAP in one line?","back":"POP3 downloads (and usually deletes from the server); IMAP manages mail ON the server, keeping all devices in sync."},{"front":"Which protocol SENDS email and which two RECEIVE it?","back":"SMTP sends; POP3 and IMAP receive."},{"front":"What does 'BitTorrent provides peer-to-peer file sharing' mean?","back":"Files are shared directly between users' computers acting as equal peers — no central file server; a file is split into pieces downloaded from and uploaded to many peers simultaneously."},{"front":"BitTorrent: define swarm, seed, leech, tracker.","back":"Swarm: all peers sharing a given file. Seed: peer with a complete copy. Leech: peer still downloading. Tracker: server that tells peers who else is in the swarm."},{"front":"Why does BitTorrent scale better than a single file server?","back":"The upload load is spread across thousands of peers, each sharing pieces — more users means MORE capacity rather than an overloaded central server."},{"front":"Which layer adds sequence numbers, and why?","back":"Transport (TCP) — so segments can be reassembled in the correct order at the destination and lost segments can be identified and retransmitted."},{"front":"Which layer adds IP addresses to packets?","back":"The Internet layer."},{"front":"Which layer works with MAC addresses and frames?","back":"The Link layer."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

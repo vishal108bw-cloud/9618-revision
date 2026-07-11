@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object-Oriented Programming · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › Object-Oriented Programming</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 16 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">Object-Oriented Programming</h1>
+  <div class="pill-row"><span class="chip">syllabus 20.1</span>
+    <a class="chip" href="../flashcards/learn-oop.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><h2>The idea</h2>
+<p>Imperative programming keeps data and the code that manipulates it apart. OOP packages them together: a <strong>class</strong> describes a kind of thing (its data and its behaviour); <strong>objects</strong> are the individual things. A program becomes a set of objects sending each other messages (method calls).</p>
+<h2>The vocabulary (all of it examinable)</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Class</strong></td>
+<td>a template/blueprint defining the attributes and methods of a kind of object; defined once</td>
+</tr>
+<tr>
+<td><strong>Object</strong></td>
+<td>one <strong>instance</strong> of a class — created (instantiated) at runtime, occupying memory</td>
+</tr>
+<tr>
+<td><strong>Instance</strong></td>
+<td>an occurrence of an object of a class (Jack is an instance of Character)</td>
+</tr>
+<tr>
+<td><strong>Attributes</strong> (properties)</td>
+<td>the data items each object carries (fields)</td>
+</tr>
+<tr>
+<td><strong>Methods</strong></td>
+<td>the subroutines defined in the class that operate on its attributes</td>
+</tr>
+<tr>
+<td><strong>Constructor</strong></td>
+<td>the special method that runs when an object is created; initialises the attributes (<code>New</code> in VB)</td>
+</tr>
+<tr>
+<td><strong>Encapsulation</strong></td>
+<td>bundling attributes + methods into one unit <strong>and</strong> restricting direct access to the data — attributes are <code>Private</code>, reachable only through the class&#39;s own (public) methods</td>
+</tr>
+<tr>
+<td><strong>Getter</strong></td>
+<td>a method that <strong>returns</strong> the value of a (private) attribute</td>
+</tr>
+<tr>
+<td><strong>Setter</strong></td>
+<td>a method that <strong>assigns</strong> a new value to a (private) attribute (can validate first)</td>
+</tr>
+<tr>
+<td><strong>Inheritance</strong></td>
+<td>a new (child/derived/sub-) class is defined from an existing (parent/base/super-) class, inheriting its attributes and methods and adding/changing its own</td>
+</tr>
+<tr>
+<td><strong>Polymorphism</strong></td>
+<td>the same method name behaves differently for different classes — a child class <strong>overrides</strong> a parent&#39;s method with its own version</td>
+</tr>
+<tr>
+<td><strong>Containment (aggregation)</strong></td>
+<td>a class <strong>contains</strong> objects of another class as attributes (&quot;has-a&quot;), e.g. a Station holds an array of Train objects</td>
+</tr>
+</tbody></table>
+<p><strong>Class vs object</strong> (a favourite question): the class is defined once and allocated no memory; objects are created many times, each allocated memory; you manipulate objects, not the class; the class is the blueprint, the object the product.</p>
+<h2>A full class in VB</h2>
+<pre><code class="language-vb">Class Vehicle
+    &#39; ── attributes: always Private (encapsulation) ─────────────
+    Private ID As String
+    Private MaxSpeed As Integer
+    Private CurrentSpeed As Integer
+    Private HorizontalPosition As Integer
+
+    &#39; ── constructor: runs at instantiation ─────────────────────
+    Public Sub New(IDP As String, MaxSpeedP As Integer)
+        ID = IDP                    &#39; initialise from parameters…
+        MaxSpeed = MaxSpeedP
+        CurrentSpeed = 0            &#39; …and fixed starting values
+        HorizontalPosition = 0
+    End Sub
+
+    &#39; ── getters: no parameters, return the attribute ───────────
+    Public Function GetCurrentSpeed() As Integer
+        Return CurrentSpeed
+    End Function
+    Public Function GetMaxSpeed() As Integer
+        Return MaxSpeed
+    End Function
+
+    &#39; ── setter: one parameter, assigns to the attribute ────────
+    Public Sub SetCurrentSpeed(Value As Integer)
+        CurrentSpeed = Value
+    End Sub
+
+    &#39; ── behaviour method: uses/updates its own attributes ──────
+    Public Sub IncreaseSpeed(Amount As Integer)
+        CurrentSpeed += Amount
+        If CurrentSpeed &gt; MaxSpeed Then      &#39; business rule enforced INSIDE the class
+            CurrentSpeed = MaxSpeed
+        End If
+        HorizontalPosition += CurrentSpeed
+    End Sub
+End Class
+</code></pre>
+<p>Using it:</p>
+<pre><code class="language-vb">Dim Car As New Vehicle(&quot;Tiger&quot;, 100)      &#39; instantiation — constructor runs
+Car.IncreaseSpeed(20)
+Console.WriteLine(Car.GetCurrentSpeed())  &#39; access ONLY via methods
+</code></pre>
+<h3>The same class in Cambridge pseudocode (P3 asks for this notation directly)</h3>
+<p>Paper 3 doesn&#39;t ask for VB — it asks you to <em>complete class declarations in the exam board&#39;s pseudocode</em>. The notation maps one-to-one onto what you already know, so learn the vocabulary swap rather than a new idea:</p>
+<pre><code>CLASS Car
+    PRIVATE Make : STRING
+    PRIVATE Model : STRING
+    PRIVATE BodyType : STRING
+    PRIVATE Fuel : STRING
+    PRIVATE NumberBuilt : INTEGER
+
+    PUBLIC PROCEDURE NEW(CarMake : STRING, CarModel : STRING, CarBodyType : STRING)
+        Make ← CarMake
+        Model ← CarModel
+        BodyType ← CarBodyType
+        Fuel ← &quot;&quot;
+        NumberBuilt ← 0
+    ENDPROCEDURE
+ENDCLASS
+</code></pre>
+<p>Reading it line by line:</p>
+<ul>
+<li><code>CLASS Car … ENDCLASS</code> is the shell — the equivalent of VB&#39;s <code>Class Car … End Class</code>. Both ends are needed for the mark.</li>
+<li><code>PRIVATE Make : STRING</code> declares an attribute and its type in one line, with the access level <em>first</em>. PRIVATE means exactly what it means in VB: reachable only through the class&#39;s own methods.</li>
+<li><code>PUBLIC PROCEDURE NEW(…)</code> is the constructor — pseudocode literally names it NEW (VB: <code>Public Sub New</code>). Its parameters deliberately have <em>different names</em> from the attributes (<code>CarMake</code> vs <code>Make</code>), which makes the assignments readable: attribute ← parameter.</li>
+<li>Notice two attributes are initialised to fixed values (<code>Fuel ← &quot;&quot;</code>, <code>NumberBuilt ← 0</code>) rather than from parameters — completion questions test whether you follow the design exactly instead of inventing parameters for everything.</li>
+</ul>
+<p>The Nov 2022 paper gave this very skeleton with gaps; the marks were for the shell, the typed PRIVATE declarations, the constructor header with its parameters, and the matching assignments.</p>
+<h3>Why encapsulation? (the &quot;why private?&quot; question)</h3>
+<p>Attributes are private <strong>so they can only be read/changed through the class&#39;s own methods</strong>. This protects data integrity: setters can validate (<code>CurrentSpeed</code> can never exceed <code>MaxSpeed</code> because the class enforces it), the internal representation can change without breaking other code, and no external code can corrupt the state.</p>
+<p>Getter/setter discipline (examiner-fed): a getter takes <strong>no parameter</strong> and must not modify the attribute; a setter takes <strong>exactly one parameter</strong> and assigns it — it does not read input itself, and a constructor initialises from its <strong>parameters</strong> (plus any specified constants), not made-up defaults.</p>
+<h2>Inheritance</h2>
+<p>A child class <strong>is a</strong> specialised parent: it inherits everything and adds or overrides.</p>
+<pre><code class="language-vb">Class Helicopter
+    Inherits Vehicle                        &#39; the &quot;is-a&quot; link
+
+    Private VerticalPosition As Integer
+    Private MaxHeight As Integer
+
+    Public Sub New(IDP As String, MaxSpeedP As Integer, MaxHeightP As Integer)
+        MyBase.New(IDP, MaxSpeedP)          &#39; ALWAYS call the parent constructor
+        MaxHeight = MaxHeightP              &#39; then initialise own attributes
+        VerticalPosition = 0
+    End Sub
+
+    Public Function GetVerticalPosition() As Integer
+        Return VerticalPosition
+    End Function
+End Class
+</code></pre>
+<p>Key mechanics:</p>
+<ul>
+<li><code>Inherits Parent</code> on the line after the class header;</li>
+<li>the child constructor calls <code>MyBase.New(...)</code> to run the parent&#39;s initialisation, passing the inherited attributes&#39; values up;</li>
+<li>the child can use the parent&#39;s <strong>public</strong> methods; the parent&#39;s <code>Private</code> attributes are <em>not</em> directly visible — the child reads/updates them via inherited getters/setters (or the parent marks them <code>Protected</code>).</li>
+</ul>
+<p>Why inherit? <strong>Code reuse</strong> (write common behaviour once), a <strong>logical hierarchy</strong> (Helicopter is a Vehicle), and it enables polymorphism.</p>
+<h2>Polymorphism — overriding</h2>
+<p>The child provides <strong>its own version of a parent method</strong>, same name and signature. Whoever calls <code>Move()</code> gets the version belonging to the object&#39;s <em>actual</em> class.</p>
+<pre><code class="language-vb">Class Character
+    &#39; ...
+    Public Overridable Sub Move(Direction As String)   &#39; Overridable: children MAY replace
+        &#39; moves by 10
+    End Sub
+End Class
+
+Class BikeCharacter
+    Inherits Character
+    Public Overrides Sub Move(Direction As String)     &#39; Overrides: replacement version
+        &#39; moves by 20 — same message, different behaviour = polymorphism
+    End Sub
+End Class
+</code></pre>
+<pre><code class="language-vb">Dim people() As Character = {New Character(...), New BikeCharacter(...)}
+For Each p As Character In people
+    p.Move(&quot;up&quot;)        &#39; each object answers with ITS OWN Move — one call, many forms
+Next
+</code></pre>
+<p>An overriding method can still invoke the parent&#39;s logic with <code>MyBase.Move(...)</code> — the exam pattern &quot;adjust something, then call the parent&#39;s version&quot; (e.g. Manager.SetPay increases hours by the bonus then calls Employee&#39;s SetPay).</p>
+<h2>Containment (aggregation)</h2>
+<p>A class <strong>has</strong> objects of another class as attribute(s) — no inheritance involved:</p>
+<pre><code class="language-vb">Class Station
+    Private StationID As String
+    Private Trains(9) As Train          &#39; containment: a Station HAS Trains
+    Private NumberTrains As Integer
+
+    Public Sub New(id As String)
+        StationID = id
+        NumberTrains = 0
+    End Sub
+
+    Public Function AddTrain(t As Train) As Boolean
+        If NumberTrains = Trains.Length Then Return False
+        Trains(NumberTrains) = t
+        NumberTrains += 1
+        Return True
+    End Function
+End Class
+</code></pre>
+<p><strong>Is-a vs has-a</strong> decides between inheritance and containment: a Helicopter <em>is a</em> Vehicle (inherit); a Station <em>has</em> Trains (contain). Examiner-flagged error: making the container inherit from the contained class. If a design says &quot;an array of 20 Node objects, each initialised with data −1&quot;, the constructor must <strong>instantiate 20 Node objects</strong> in a loop — an empty array or an integer array is wrong.</p>
+<h2>Designing classes for a problem</h2>
+<p>From a scenario, extract:</p>
+<ol>
+<li><strong>Nouns → classes/attributes</strong> (patient, appointment; name, date...). Choose attribute <strong>data types</strong> carefully.</li>
+<li><strong>Verbs → methods</strong> (register, calculate pay, move).</li>
+<li>Shared behaviour among several kinds → a <strong>parent class</strong>; specialised kinds → <strong>children</strong> overriding where behaviour differs.</li>
+<li>&quot;X consists of / holds Ys&quot; → <strong>containment</strong>.</li>
+</ol>
+<p>Class-diagram notation (as used in exams):</p>
+<pre><code>┌──────────────────────────────┐
+│           Vehicle            │   class name
+├──────────────────────────────┤
+│ ID : STRING                  │   attributes : TYPE
+│ MaxSpeed : INTEGER           │
+├──────────────────────────────┤
+│ Constructor()                │   methods (parameters shown
+│ GetMaxSpeed()                │   where they matter, e.g.
+│ SetCurrentSpeed(v : INTEGER) │   setters take a parameter)
+└──────────────────────────────┘
+</code></pre>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/oop-relationships.svg" alt="Inheritance (is-a) vs Containment (has-a)"></div><div class="cap">Inheritance (is-a) vs Containment (has-a)</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/20-further-programming.svg" alt="20 Further Programming"></div><div class="cap">20 Further Programming</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-oop.html">Practise the Object-Oriented Programming flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="paradigms.html"><div class="dir">← Previous</div>Programming Paradigms: Low-Level, Imperative &amp; Declarative</a>
+    <a class="card next" href="file-processing.html"><div class="dir">Next →</div>File Processing &amp; Exception Handling (in VB)</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

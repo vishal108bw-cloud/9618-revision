@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrHr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Hashing — direct access, and what to do about collisions</text>
+
+  <!-- keys -->
+  <g font-size="13" font-weight="600" text-anchor="middle">
+    <rect x="60" y="90"  width="110" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="115" y="114" fill="#1e3a8a">key 1030</text>
+    <rect x="60" y="150" width="110" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="115" y="174" fill="#1e3a8a">key 1052</text>
+    <rect x="60" y="210" width="110" height="38" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><text x="115" y="234" fill="#7f1d1d">key 1035</text>
+  </g>
+
+  <!-- hash box -->
+  <rect x="230" y="130" width="170" height="70" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="315" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#78350f">HASH FUNCTION</text>
+  <text x="315" y="182" text-anchor="middle" font-size="13" font-family="ui-monospace, monospace" fill="#78350f">key MOD 5</text>
+
+  <g stroke="#2563eb" stroke-width="2" fill="none">
+    <path d="M172,109 C 200,112 210,125 226,140" marker-end="url(#arrH)"/>
+    <path d="M172,169 C 195,168 205,166 226,165" marker-end="url(#arrH)"/>
+  </g>
+  <path d="M172,229 C 200,225 210,212 226,196" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#arrHr)"/>
+
+  <!-- table -->
+  <g font-size="12.5" font-family="ui-monospace, monospace">
+    <g font-weight="700" fill="#334155">
+      <text x="480" y="80">Loc</text><text x="540" y="80">Record</text>
+    </g>
+    <rect x="470" y="90"  width="200" height="34" fill="#dcfce7" stroke="#16a34a"/><text x="482" y="112">0</text><text x="540" y="112">key 1030 ✓</text>
+    <rect x="470" y="124" width="200" height="34" fill="#ffffff" stroke="#94a3b8"/><text x="482" y="146">1</text><text x="540" y="146" fill="#94a3b8">empty</text>
+    <rect x="470" y="158" width="200" height="34" fill="#dcfce7" stroke="#16a34a"/><text x="482" y="180">2</text><text x="540" y="180">key 1052 ✓</text>
+    <rect x="470" y="192" width="200" height="34" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="482" y="214">3</text><text x="540" y="214">key 1023 (already!)</text>
+    <rect x="470" y="226" width="200" height="34" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/><text x="482" y="248">4</text><text x="540" y="248">key 1035 → here</text>
+  </g>
+  <g stroke-width="2" fill="none">
+    <path d="M404,150 C 435,130 445,115 464,107" stroke="#2563eb" marker-end="url(#arrH)"/>
+    <path d="M404,168 C 430,172 440,174 462,175" stroke="#2563eb" marker-end="url(#arrH)"/>
+    <path d="M404,185 C 430,195 440,202 462,208" stroke="#dc2626" marker-end="url(#arrHr)"/>
+    <path d="M676,209 C 700,220 700,235 678,243" stroke="#ca8a04" stroke-width="2.4" marker-end="url(#arrHr)"/>
+  </g>
+  <text x="736" y="204" font-size="11.5" fill="#dc2626" font-weight="700">COLLISION!</text>
+  <text x="736" y="220" font-size="11" fill="#475569">1035 MOD 5 = 0?</text>
+  <text x="736" y="234" font-size="11" fill="#475569">no — 3, occupied</text>
+  <text x="700" y="262" font-size="11.5" fill="#ca8a04" font-weight="700">linear probe ↓ next free</text>
+
+  <!-- resolutions -->
+  <g font-size="12.5" fill="#334155">
+    <text x="60" y="320" font-weight="700" fill="#1f2937" font-size="14">Three collision resolutions (writing) — and reading must MIRROR the one used:</text>
+    <text x="60" y="348">1 · LINEAR PROBING — store in the next free location after the hashed one (wrap at the end).</text>
+    <text x="60" y="372">2 · OVERFLOW AREA — store in the next free slot of a separate overflow region of the file/table.</text>
+    <text x="60" y="396">3 · CHAINING — each location points to a list of all records that hashed there.</text>
+    <text x="60" y="428" font-weight="600" fill="#7f1d1d">Reading: hash the key → check that location → key doesn't match? keep probing / search overflow / walk the chain</text>
+    <text x="60" y="448" font-weight="600" fill="#7f1d1d">until the key matches — or conclude "record not in file".</text>
+  </g>
+</svg>

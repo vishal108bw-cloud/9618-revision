@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 540" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="fI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Decision Flowchart: Which ADT fits the problem?</text>
+
+  <g font-size="12.5" text-anchor="middle">
+    <polygon points="430,60 300,102 430,144 560,102" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="430" y="98" fill="#78350f" font-weight="600">is data looked up</text>
+    <text x="430" y="115" fill="#78350f" font-weight="600">BY A KEY?</text>
+
+    <rect x="650" y="80" width="180" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="740" y="99" fill="#14532d" font-weight="700">DICTIONARY / HASH TABLE</text>
+    <text x="740" y="116" font-size="11" fill="#475569">O(1) with hashing</text>
+
+    <polygon points="430,168 290,210 430,252 570,210" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="430" y="200" fill="#78350f" font-weight="600">many-to-many relationships /</text>
+    <text x="430" y="217" fill="#78350f" font-weight="600">routes between locations?</text>
+
+    <rect x="650" y="188" width="180" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="740" y="207" fill="#14532d" font-weight="700">GRAPH</text>
+    <text x="740" y="224" font-size="11" fill="#475569">+ Dijkstra / A* for routes</text>
+
+    <polygon points="430,276 290,318 430,360 570,318" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="430" y="308" fill="#78350f" font-weight="600">sorted data needing fast</text>
+    <text x="430" y="325" fill="#78350f" font-weight="600">search AND frequent inserts?</text>
+
+    <rect x="650" y="296" width="180" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="740" y="315" fill="#14532d" font-weight="700">BINARY TREE</text>
+    <text x="740" y="332" font-size="11" fill="#475569">in-order = ascending</text>
+
+    <polygon points="430,384 290,426 430,468 570,426" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="430" y="412" fill="#78350f" font-weight="600">is processing order</text>
+    <text x="430" y="429" fill="#78350f" font-weight="600">the KEY requirement?</text>
+    <text x="430" y="447" fill="#78350f" font-size="11">(who gets served next?)</text>
+
+    <rect x="620" y="384" width="105" height="40" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="672" y="402" fill="#14532d" font-weight="700">QUEUE</text>
+    <text x="672" y="417" font-size="10.5" fill="#475569">FIFO: fairness</text>
+    <rect x="737" y="384" width="105" height="40" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="789" y="402" fill="#14532d" font-weight="700">STACK</text>
+    <text x="789" y="417" font-size="10.5" fill="#475569">LIFO: undo, calls</text>
+
+    <rect x="290" y="492" width="280" height="42" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="430" y="510" fill="#1e3a8a" font-weight="700">LINKED LIST — unknown size, frequent</text>
+    <text x="430" y="527" fill="#1e3a8a" font-weight="700">middle inserts/deletes (else: plain ARRAY)</text>
+  </g>
+
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <line x1="562" y1="102" x2="648" y2="102" marker-end="url(#fI)"/>
+    <line x1="430" y1="144" x2="430" y2="166" marker-end="url(#fI)"/>
+    <line x1="572" y1="210" x2="648" y2="210" marker-end="url(#fI)"/>
+    <line x1="430" y1="252" x2="430" y2="274" marker-end="url(#fI)"/>
+    <line x1="572" y1="318" x2="648" y2="318" marker-end="url(#fI)"/>
+    <line x1="430" y1="360" x2="430" y2="382" marker-end="url(#fI)"/>
+    <line x1="572" y1="426" x2="614" y2="410" marker-end="url(#fI)"/>
+    <line x1="430" y1="468" x2="430" y2="490" marker-end="url(#fI)"/>
+  </g>
+  <g font-size="12" font-weight="700" fill="#16a34a">
+    <text x="590" y="94">YES</text>
+    <text x="596" y="202">YES</text>
+    <text x="596" y="310">YES</text>
+    <text x="588" y="414">YES</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#dc2626">
+    <text x="440" y="160">NO</text>
+    <text x="440" y="268">NO</text>
+    <text x="440" y="376">NO</text>
+    <text x="440" y="484">NO</text>
+  </g>
+  <text x="672" y="444" text-anchor="middle" font-size="11" fill="#475569">order of arrival → queue · most-recent-first → stack</text>
+</svg>

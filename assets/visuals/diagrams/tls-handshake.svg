@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">TLS — securing client–server communication</text>
+
+  <!-- lifelines -->
+  <rect x="80" y="55" width="150" height="44" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="155" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">CLIENT (browser)</text>
+  <rect x="630" y="55" width="150" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="705" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">SERVER</text>
+  <line x1="155" y1="99" x2="155" y2="430" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="705" y1="99" x2="705" y2="430" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <!-- handshake band -->
+  <rect x="60" y="112" width="740" height="196" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="795" y="130" text-anchor="end" font-size="12" font-weight="700" fill="#78350f">HANDSHAKE PROTOCOL — authenticate + agree keys</text>
+
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <line x1="160" y1="150" x2="698" y2="150" marker-end="url(#arrT)"/>
+    <line x1="700" y1="192" x2="162" y2="192" marker-end="url(#arrT)"/>
+    <line x1="160" y1="272" x2="698" y2="272" marker-end="url(#arrT)"/>
+  </g>
+  <g font-size="12.5" fill="#1f2937" text-anchor="middle">
+    <text x="430" y="143" font-weight="600">① hello — TLS versions + cipher suites supported, random data</text>
+    <text x="430" y="185" font-weight="600">② chosen cipher + DIGITAL CERTIFICATE (contains server's public key)</text>
+    <text x="430" y="222" fill="#7f1d1d" font-weight="600">③ client VALIDATES the certificate — trusted CA? in date? right domain?</text>
+    <text x="430" y="265" font-weight="600">④ session-key material, encrypted with the server's PUBLIC key</text>
+    <text x="430" y="296" fill="#334155">both sides now hold the same symmetric SESSION KEY</text>
+  </g>
+
+  <!-- record band -->
+  <rect x="60" y="322" width="740" height="90" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="795" y="340" text-anchor="end" font-size="12" font-weight="700" fill="#1e3a8a">RECORD PROTOCOL — the actual data</text>
+  <g stroke="#2563eb" stroke-width="2.4" fill="none">
+    <line x1="160" y1="368" x2="698" y2="368" marker-end="url(#arrT)"/>
+    <line x1="700" y1="396" x2="162" y2="396" marker-end="url(#arrT)"/>
+  </g>
+  <text x="430" y="361" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e3a8a">⑤ application data — encrypted with the session key (fast symmetric encryption)</text>
+
+  <text x="430" y="448" text-anchor="middle" font-size="12.5" fill="#334155">Provides: ENCRYPTION of data in transit · AUTHENTICATION of the server · INTEGRITY.  Use for banking, shopping, logins, webmail.</text>
+</svg>

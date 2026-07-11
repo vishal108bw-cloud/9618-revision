@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Circular Queue — the pointers wrap around</text>
+
+  <!-- ring of 8 cells -->
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <!-- occupied: 6,7,0,1 ; free 2..5 -->
+    <g transform="translate(240,225)">
+      <g><rect x="-36" y="-140" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text y="-112" fill="#14532d">14</text><text y="-152" font-size="11" fill="#475569" font-weight="400">[0]</text></g>
+      <g transform="rotate(45)"><rect x="-36" y="-140" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text y="-112" transform="rotate(-45 0 -118)" fill="#14532d">9</text></g>
+      <g transform="rotate(90)"><rect x="-36" y="-140" width="72" height="44" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4 3"/></g>
+      <g transform="rotate(135)"><rect x="-36" y="-140" width="72" height="44" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4 3"/></g>
+      <g transform="rotate(180)"><rect x="-36" y="-140" width="72" height="44" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4 3"/><text y="-112" transform="rotate(-180 0 -118)" font-size="11" fill="#475569" font-weight="400">[4]</text></g>
+      <g transform="rotate(225)"><rect x="-36" y="-140" width="72" height="44" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4 3"/></g>
+      <g transform="rotate(270)"><rect x="-36" y="-140" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text y="-112" transform="rotate(90 0 -118)" fill="#14532d">27</text><text y="-152" transform="rotate(90 0 -158)" font-size="11" fill="#475569" font-weight="400">[6]</text></g>
+      <g transform="rotate(315)"><rect x="-36" y="-140" width="72" height="44" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text y="-112" transform="rotate(45 0 -118)" fill="#14532d">31</text></g>
+    </g>
+  </g>
+  <!-- pointers -->
+  <g stroke-width="2.4" fill="none">
+    <line x1="130" y1="330" x2="168" y2="300" stroke="#dc2626" marker-end="url(#arrC)"/>
+    <line x1="360" y1="330" x2="308" y2="302" stroke="#2563eb" marker-end="url(#arrC)"/>
+  </g>
+  <text x="105" y="352" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">Head = 6</text>
+  <text x="385" y="352" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2563eb">Tail = 1</text>
+  <text x="240" y="230" text-anchor="middle" font-size="12" fill="#475569">items wrapped</text>
+  <text x="240" y="246" text-anchor="middle" font-size="12" fill="#475569">past the end</text>
+
+  <!-- rules -->
+  <g font-size="13" fill="#334155">
+    <text x="520" y="110" font-weight="700" fill="#1f2937" font-size="14.5">The three rules:</text>
+    <text x="520" y="140" font-family="ui-monospace, monospace">Tail ← (Tail + 1) MOD Size</text>
+    <text x="520" y="158">…then store the new item (enqueue)</text>
+    <text x="520" y="190" font-family="ui-monospace, monospace">Head ← (Head + 1) MOD Size</text>
+    <text x="520" y="208">…after reading the item (dequeue)</text>
+    <text x="520" y="240" font-weight="700" fill="#7f1d1d">Full/empty is tested with the COUNT:</text>
+    <text x="520" y="262" font-family="ui-monospace, monospace">full:  NumberItems = Size</text>
+    <text x="520" y="282" font-family="ui-monospace, monospace">empty: NumberItems = 0</text>
+    <text x="520" y="306">(with wrapping, Head = Tail could mean</text>
+    <text x="520" y="324">either — pointers alone can't tell)</text>
+    <text x="520" y="356" font-weight="600" fill="#14532d">1-indexed pseudocode version:</text>
+    <text x="520" y="376" font-family="ui-monospace, monospace" font-size="12">IF Pointer &gt; MaxSize THEN Pointer ← 1</text>
+  </g>
+
+  <text x="430" y="425" text-anchor="middle" font-size="12.5" fill="#334155">Why circular? A linear queue wastes every dequeued cell; wrapping reuses the whole array.</text>
+</svg>

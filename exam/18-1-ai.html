@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18.1 Artificial Intelligence · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html" class="active">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Exam Notes</a> › 18.1 Artificial Intelligence</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">EXAM-READY · TOPIC 18.1</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">18.1 Artificial Intelligence</h1>
+  <div class="tested-banner"><span class="chip amber">rotating slot</span> <span><b>Tested:</b> every session except Nov 2024 (17 of 19 P3 papers, 3–10 marks). Back propagation: Nov 2025 (direct) + 2021 as ANN detail. Regression: still untested directly.</span></div>
+  <div class="pill-row">
+    <a class="chip" href="../search.html#18.1" style="text-decoration:none">🔎 every past question on 18.1</a>
+    <a class="chip" href="../flashcards/exam-18-1.html" style="text-decoration:none">🃏 exam flashcards</a>
+  </div>
+  <article class="article"><p><strong>Frequency/weight:</strong> 17 of 19 P3 papers (96 primary marks), 3–10 marks. Two families: <strong>graph/search questions</strong> (trace Dijkstra or A*, 5 marks) and <strong>ML definition questions</strong> (2–5 marks). Matching-lines format used for ML categories.</p>
+<h2>How it&#39;s asked</h2>
+<ol>
+<li><strong>Match/State/Describe ML categories</strong> [1–4].</li>
+<li><strong>Explain a named category in depth</strong> — Deep Learning [3–5], Reinforcement [3], supervised vs unsupervised [4].</li>
+<li><strong>ANNs</strong> — explain [4]; their use in Deep Learning [4].</li>
+<li><strong>Graphs</strong> — purpose/structure in AI [2].</li>
+<li><strong>A*/Dijkstra</strong> — purpose [1–2]; difference [2]; <strong>trace with working</strong> [5].</li>
+<li><strong>Back propagation</strong> [4]; <strong>regression</strong> ⚠ untested.</li>
+</ol>
+<h2>Mark-point bank — machine learning</h2>
+<p><strong>The four category definitions</strong> (matching questions use these exact ideas):</p>
+<ul>
+<li><strong>Supervised</strong>: learns by <strong>mapping inputs to outputs</strong> based on <strong>example input–output pairs</strong> (labelled data).</li>
+<li><strong>Unsupervised</strong>: <strong>discovers patterns on its own</strong> that were previously undetected (unlabelled data, no known outputs).</li>
+<li><strong>Reinforcement</strong>: learns in an <strong>interactive environment</strong> by <strong>trial and error</strong>, using <strong>rewards and penalties</strong> / its <strong>own experiences</strong>.</li>
+<li><strong>Deep learning</strong>: <strong>simulates the data-processing of the human brain</strong> via layered networks (see below).</li>
+</ul>
+<p><strong>Supervised vs unsupervised — differ</strong> [4, paired]: <strong>labelled</strong> <em>whereas</em> <strong>unlabelled</strong> data; known/expected <strong>outputs provided</strong> <em>whereas</em> no outputs — structure found by the system; learns a <strong>mapping</strong> to predict for new inputs <em>whereas</em> finds <strong>patterns/clusters/groupings</strong>.</p>
+<p><strong>Deep Learning — explain</strong> [3–5]: learns by finding <strong>hidden patterns undetectable to humans</strong>; algorithms structured <strong>in layers</strong> (input, hidden, output); creating an <strong>artificial neural network</strong>; learns and makes <strong>intelligent decisions on its own</strong>; trained on <strong>large quantities of (often unlabelled) data</strong>; <strong>more hidden layers → higher success</strong>. <em>Example uses</em> [1]: image/face recognition, speech recognition, translation, medical imaging. <em>More effective by</em> [1]: more hidden layers / more data.</p>
+<p><strong>Reinforcement — explain</strong> [3]: learns by <strong>trial and error</strong> in an <strong>interactive environment</strong>; feedback as <strong>rewards and punishments</strong>; learns from <strong>its own experiences/actions</strong> to maximise reward.</p>
+<p><strong>ANN — explain</strong> [4]: component of AI that <strong>simulates the functioning of a biological brain</strong>; a <strong>key component of machine learning</strong>; <strong>layered</strong> — input, <strong>hidden</strong>, output layers of interconnected nodes; <strong>weights</strong> assigned between nodes; weights <strong>adjusted through training</strong> to improve accuracy; <strong>self-learning</strong> — results improve as more data arrives; more hidden layers → more complex capability.</p>
+<p><strong>Back propagation of errors</strong> [4]: training inputs produce an output which is <strong>compared with the expected/target output</strong>; the <strong>error</strong> is calculated; <strong>information about the errors is transmitted BACKWARDS</strong> through the network (output → hidden layers); <strong>weights adjusted</strong> in proportion to their contribution; repeated to <strong>minimise the error</strong>.</p>
+<p><strong>How ANNs enable machine learning</strong> [4] (Nov 2021): ANNs <strong>replicate the way human brains work</strong>; <strong>weights assigned to each connection</strong> between nodes; data enters at the <strong>input layer</strong> and is <strong>analysed at each hidden layer</strong> where characteristics are extracted; <strong>training repeated many times</strong> to optimise outputs; <strong>decisions made without being explicitly programmed</strong>; back propagation corrects errors.
+<strong>Reason for MULTIPLE hidden layers</strong> [1] (Nov 2021): enables deep learning / more complex problems need more layers / improves accuracy.
+<strong>Reasons for USING deep learning</strong> [2] (Nov 2022): handles <strong>unstructured data</strong> well; <strong>outperforms other methods on large data</strong>; <strong>nonlinear</strong> processing; finds <strong>patterns humans can&#39;t see</strong>.
+<strong>Use of graphs to aid AI</strong> [3] (June 2021): <strong>ANNs can be represented as graphs</strong>; graphs provide <strong>structures/relationships between nodes</strong>; AI problems can be <strong>defined/solved as finding a path</strong> in a graph; graphs are <strong>ingested by algorithms</strong> (A*, Dijkstra&#39;s) used in machine learning (back propagation, regression).</p>
+<p><strong>Regression methods</strong> ⚠ <em>still untested directly</em> [expect Describe, 2–3]: statistical techniques modelling the <strong>relationship between variables</strong>; used to <strong>predict continuous values</strong> (a number, not a class); e.g. <strong>linear regression</strong> fitting a line/function to data by <strong>minimising the error</strong> between predictions and actual values. (Named in the June 2021 graphs-AI mark scheme as an example method.)</p>
+<h2>Mark-point bank — graphs &amp; search</h2>
+<p><strong>Graph purpose in AI</strong> [2]: represents a problem as <strong>nodes/vertices</strong> connected by <strong>edges</strong> (with <strong>weights</strong> = cost/distance/time); allows <strong>search algorithms</strong> to find optimal routes/solutions.
+<strong>Graph structure</strong> [2]: set of <strong>nodes</strong> + set of <strong>edges</strong> connecting them; edges may be <strong>weighted</strong> and directed/undirected.</p>
+<p><strong>A* and Dijkstra — purpose</strong> [2]: find the <strong>optimal / shortest / most cost-effective route</strong>; <strong>between (two) nodes in a graph</strong>; based on <strong>distance/cost/time</strong>.
+<strong>Difference</strong> [2]: Dijkstra explores by <strong>actual cost from the start (g)</strong> only, computing shortest paths to <strong>all</strong> nodes; A* adds a <strong>heuristic estimate to the goal (h)</strong> and expands by <strong>f = g + h</strong>, steering toward the goal (usually faster / fewer nodes visited).</p>
+<p><strong>Tracing Dijkstra</strong> [5 = 3 working + 2 answers]: show <strong>initialisation</strong> (start = 0, others = ∞); <strong>values updated</strong> at nodes as routes found; <strong>visited nodes</strong> marked; at least one <strong>route calculation</strong> visible; more than one candidate route compared somewhere. Final table of shortest distances — 2 marks all correct, 1 mark for 4–5 of 6.</p>
+<p><strong>Tracing A*</strong> [5]: table rows = candidate expansions with <strong>g, h, f = g+h</strong> columns; expand lowest f; recalculate as nodes open; finish with the <strong>final path listed</strong> (Begin → … → End). Marks: initial frontier calculations [2], subsequent expansions [2], final path [1].</p>
+<h2>Common mistakes (examiner-reported)</h2>
+<ul>
+<li><strong>Generic AI answers</strong> to specific-category questions — &quot;it learns from data&quot; scores 0; the specifics (layers / rewards / labels) score.</li>
+<li>Deep-learning answers without <em>hidden layers</em> or <em>ANN</em>.</li>
+<li>Matching questions: two lines from one category voids it.</li>
+<li>Dijkstra traces with no working shown (updates/visited evidence) — only 2 of 5 available from the answer row.</li>
+<li>A*: adding h twice (h belongs to the node, g accumulates along the path; f = g + h once).</li>
+</ul>
+</article>
+  <div class="sechead"><h2>Visuals for this topic</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/neural-network.svg" alt="ANN Layers, Weights &amp; Back Propagation"></div><div class="cap">ANN Layers, Weights &amp; Back Propagation</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/graph-dijkstra.svg" alt="Weighted Graph + Dijkstra Worked"></div><div class="cap">Weighted Graph + Dijkstra Worked</div></div></div>
+  <p style="margin-top:26px"><a class="btn solid" href="../search.html#18.1">See every past question on 18.1 →</a>
+     <a class="btn" style="border:1px solid var(--line)" href="../flashcards/exam-18-1.html">Drill the flashcards</a></p>
+  <div class="pager">
+    <a class="card" href="17-1-security.html"><div class="dir">← Previous</div>17.1 Security</a>
+    <a class="card next" href="19-1-algorithms-adts.html"><div class="dir">Next →</div>19.1 Algorithms &amp; ADTs</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

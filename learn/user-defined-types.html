@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User-Defined Data Types · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › User-Defined Data Types</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 2 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">User-Defined Data Types</h1>
+  <div class="pill-row"><span class="chip">syllabus 13.1</span>
+    <a class="chip" href="../flashcards/learn-user-defined-types.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><h2>Why they exist</h2>
+<p>A language&#39;s built-in (primitive) types — integer, real, char, string, Boolean, date — describe <em>single values</em>. Real problems are about <em>things</em>: a patient, a booking, a car. There is no built-in &quot;booking&quot; type, and there never could be — every program&#39;s bookings look different. So languages give you the machinery to <strong>create new data types from the existing ones</strong>. That&#39;s what a user-defined type (UDT) is, and it earns its keep four ways:</p>
+<ul>
+<li>data that belongs together travels together under <strong>one identifier</strong> (no parallel-array juggling — pass <code>NewBooking</code> around instead of five loose variables);</li>
+<li>the compiler can <strong>type-check</strong> values (a <code>TDay</code> can&#39;t accidentally hold &quot;Fish&quot;, a mistake a plain STRING would happily accept);</li>
+<li>code reads like the problem domain, making programs easier to design, read and debug;</li>
+<li>it <strong>extends the flexibility of the language</strong> — you can construct types the language simply doesn&#39;t provide.</li>
+</ul>
+<p>That last pair — <em>create a new type from existing types</em> and <em>construct types not available in the language</em> — is exactly the two-mark answer the June 2021 paper wanted for &quot;describe the purpose of a user-defined data type&quot;. Worth having word-perfect.</p>
+<p>The design skill the syllabus wants beyond definitions: <em>given a problem, choose or design the appropriate UDT</em> — enumerated for a fixed category list, record for a bundle of mixed fields, set for membership maths, class when behaviour (methods) belongs with the data, pointer for indirect references.</p>
+<h2>The family tree</h2>
+<pre><code>                      user-defined data types
+                       /                  \
+              NON-COMPOSITE            COMPOSITE
+           (single, self-contained)   (built from other types)
+              /         \             /      |       \
+        enumerated    pointer      record   set    class/object
+</code></pre>
+<ul>
+<li><strong>Non-composite</strong>: defined <strong>without referencing any other data type</strong> — one type of data.</li>
+<li><strong>Composite</strong>: its definition <strong>contains/refers to other data types</strong> (one or more).</li>
+</ul>
+<h2>Enumerated types (non-composite)</h2>
+<p>An ordered, fixed list of all possible values.</p>
+<p><strong>Pseudocode (exam form):</strong></p>
+<pre><code>TYPE TDay = (Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday)
+DECLARE Today : TDay
+Today ← Wednesday
+</code></pre>
+<p>Key characteristics (worth memorising as a pair):</p>
+<ol>
+<li>the list contains <strong>every possible value</strong> of the type, each written once (no duplicates, not strings — no quotes);</li>
+<li>the values are <strong>ordered</strong>, so comparisons like <code>Today &gt; Monday</code> are meaningful, and they map to underlying integers.</li>
+</ol>
+<p><strong>VB equivalent:</strong></p>
+<pre><code class="language-vb">Enum TDay
+    Monday
+    Tuesday
+    Wednesday
+    Thursday
+    Friday
+    Saturday
+    Sunday
+End Enum
+
+Dim Today As TDay = TDay.Wednesday
+If Today &gt; TDay.Monday Then Console.WriteLine(&quot;Past Monday&quot;)   &#39; ordering works
+</code></pre>
+<h2>Pointer types (non-composite)</h2>
+<p>Every variable in a program lives somewhere in memory, and that somewhere has an <strong>address</strong> — a number identifying the exact memory location, just like a house number identifies a house. Normally you never see the address; you use the variable&#39;s name and the compiler worries about where it is. A <strong>pointer</strong> turns the address itself into data: instead of storing a value, a pointer variable stores <em>where a value is</em>.</p>
+<p>Why would you ever want that? Because sometimes the useful thing to know is the <em>location</em>, not the content. A linked list node doesn&#39;t want a <em>copy</em> of the next node — it wants to know <em>where the next node is</em>, so the chain stays connected even as nodes change. That indirection — &quot;go to this address to find the real thing&quot; — is the whole idea.</p>
+<p><strong>Pseudocode (exam form), line by line:</strong></p>
+<pre><code>TYPE TIntPointer = ^INTEGER
+</code></pre>
+<p>This declares a new <em>type</em> (not a variable yet). The <code>^</code> symbol is read as &quot;pointer to&quot; — so <code>^INTEGER</code> means &quot;a pointer that points at an integer&quot;. The type declaration records <strong>what kind of data lives at the far end</strong> of the pointer. That matters because when the program eventually follows the pointer, it must know how to interpret the bytes it finds there — an integer, a string and a record all look different in memory.</p>
+<pre><code>DECLARE p : TIntPointer
+</code></pre>
+<p>Now we create an actual variable <code>p</code> of that pointer type. At this moment <code>p</code> exists but points nowhere useful — it&#39;s an empty signpost.</p>
+<pre><code>p ← @Count
+</code></pre>
+<p><code>@</code> is the <strong>&quot;address of&quot;</strong> operator. <code>@Count</code> doesn&#39;t fetch Count&#39;s <em>value</em>; it asks &quot;at which memory address does <code>Count</code> live?&quot; and that address is what gets stored in <code>p</code>. If <code>Count</code> holds 5 and lives at address 3052, then after this line <code>p</code> holds <strong>3052</strong>, not 5. The signpost now points at Count&#39;s house.</p>
+<pre><code>OUTPUT p^
+</code></pre>
+<p>The <code>^</code> <em>after</em> a pointer variable is the <strong>dereference</strong> operator — &quot;follow the pointer and give me what&#39;s stored there&quot;. The program reads the address inside <code>p</code> (3052), goes to that location, and finds Count&#39;s value. So this outputs <strong>5</strong>. Note the symmetry: <code>@</code> goes from variable → address, <code>^</code> goes from address → value. <code>OUTPUT p</code> (without the <code>^</code>) would output the address 3052 itself — a classic exam trap.</p>
+<p>One more subtlety worth having ready: a pointer can point at <strong>any named type, including a user-defined one</strong>. Nov 2021 asked for exactly this — a pointer to an enumerated type:</p>
+<pre><code>TYPE Parts = (Monitor, CPU, SSD, HDD, LaserPrinter, Keyboard, Mouse)
+TYPE SelectParts = ^Parts        &#39; a pointer that references wherever the current Part is stored
+</code></pre>
+<p>Uses: building dynamic structures (linked lists and trees are chains of pointers), passing large data around cheaply (hand over an address instead of copying the whole structure), and indirect addressing in low-level code (the assembly <code>LDI</code> instruction is this same idea in hardware).</p>
+<p><strong>VB note:</strong> VB.NET does not expose raw pointers in normal code. The same <em>idea</em> appears as <strong>object references</strong> — a variable of a class type holds a reference to the object, not the object itself:</p>
+<pre><code class="language-vb">Dim a As New Node(5)
+Dim b As Node = a      &#39; b points at the SAME object
+b.SetData(99)
+Console.WriteLine(a.GetData())   &#39; 99 — one object, two references
+</code></pre>
+<p>This reference behaviour is exactly how the linked lists and trees in Paper 4 are wired together.</p>
+<h2>Records (composite)</h2>
+<p>A record groups a <strong>fixed collection of fields of (possibly) different types</strong> under one identifier. It is <em>the</em> type for &quot;one row of data about one thing&quot;.</p>
+<p><strong>Pseudocode (exam form):</strong></p>
+<pre><code>TYPE TBooking
+    DECLARE BookingNumber : STRING     &#39; &quot;any mix of letters+digits&quot; → STRING, not INTEGER
+    DECLARE Destination   : STRING
+    DECLARE ClientName    : STRING
+    DECLARE Telephone     : STRING     &#39; phone numbers are STRINGS (leading 0s, +, spaces)
+    DECLARE Departure     : DATE
+    DECLARE Taxi          : TVehicle   &#39; fields can use other UDTs, e.g. an enum
+ENDTYPE
+
+DECLARE NewBooking : TBooking
+NewBooking.ClientName ← &quot;Ana Silva&quot;      &#39; dot notation reaches a field
+</code></pre>
+<p>Two separate statements are doing two separate jobs here, and exams test each on its own. <code>DECLARE NewBooking : TBooking</code> creates a <strong>variable</strong> of the record type — the type declaration was just a blueprint; this actually reserves memory for one booking&#39;s worth of fields. Then <code>NewBooking.ClientName ← &quot;Ana Silva&quot;</code> uses <strong>dot notation</strong> — <em>variable name</em>, dot, <em>field name</em> — to reach inside that variable and set one field. Assignments must match each field&#39;s type: strings in double quotes, a CHAR in <strong>single quotes</strong> (<code>Pet1.PetGender ← &#39;M&#39;</code>), numbers bare (<code>Pet1.PetAge ← 8</code>), dates as dates (<code>12/12/2022</code>). A full &quot;declare the variable, then store this row of data in it&quot; question is worth 4 marks and appeared in both Nov 2022 variants and 2025.</p>
+<p>Choosing field types is itself examined: telephone numbers, IDs containing letters → <code>STRING</code>; counts → <code>INTEGER</code>; money/measures → <code>REAL</code>; yes/no → <code>BOOLEAN</code>; dates → <code>DATE</code>.</p>
+<p><strong>VB equivalent — <code>Structure</code> (or a class):</strong></p>
+<pre><code class="language-vb">Structure TBooking
+    Dim BookingNumber As String
+    Dim Destination As String
+    Dim ClientName As String
+    Dim Telephone As String
+    Dim Departure As Date
+    Dim Taxi As TDay
+End Structure
+
+Dim NewBooking As TBooking
+NewBooking.ClientName = &quot;Ana Silva&quot;
+</code></pre>
+<p>(Paper 4 explicitly allows &quot;a class declaration can be used to declare a record&quot; — in VB a simple class with public fields does the same job.)</p>
+<h2>Sets (composite)</h2>
+<p>A set holds a collection of <strong>unordered, unique</strong> elements, all of the same type, supporting mathematical set operations (union, intersection, difference, membership).</p>
+<p><strong>Pseudocode (exam form — two statements):</strong></p>
+<pre><code>TYPE TPrimeSet = SET OF INTEGER
+DEFINE Primes (2, 3, 5, 7, 11, 13, 17, 19) : TPrimeSet
+</code></pre>
+<p>Characteristics: no meaningful order, no duplicates, membership testing is the core question (&quot;is x in the set?&quot;).</p>
+<p><strong>VB equivalent:</strong></p>
+<pre><code class="language-vb">Dim Primes As New HashSet(Of Integer)({2, 3, 5, 7, 11, 13, 17, 19})
+Console.WriteLine(Primes.Contains(7))          &#39; True — membership
+Dim Evens As New HashSet(Of Integer)({2, 4, 6, 8})
+Primes.IntersectWith(Evens)                    &#39; set intersection → {2}
+</code></pre>
+<h2>Classes/objects (composite)</h2>
+<p>A class bundles <strong>data (attributes) and the methods that operate on that data</strong> into one unit — a record with behaviour. Objects are instances of the class. (Full treatment in the OOP section; here it matters as the third composite UDT.)</p>
+<pre><code class="language-vb">Class Booking
+    Private ClientName As String
+    Private Departure As Date
+    Public Sub New(name As String, dep As Date)
+        ClientName = name
+        Departure = dep
+    End Sub
+    Public Function GetClientName() As String
+        Return ClientName
+    End Function
+End Class
+</code></pre>
+<h2>Choosing the right UDT — decision table</h2>
+<table>
+<thead>
+<tr>
+<th>The data is…</th>
+<th>Use</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>One value from a fixed known list of categories</td>
+<td><strong>Enumerated</strong></td>
+<td>type-safe, ordered, self-documenting</td>
+</tr>
+<tr>
+<td>A memory address / reference to other data</td>
+<td><strong>Pointer</strong> (VB: object reference)</td>
+<td>indirection, dynamic structures</td>
+</tr>
+<tr>
+<td>Several fields of different types about one entity</td>
+<td><strong>Record</strong> (VB: Structure/class)</td>
+<td>one identifier, dot access, natural file record</td>
+</tr>
+<tr>
+<td>A collection where only membership matters, no order/duplicates</td>
+<td><strong>Set</strong></td>
+<td>union/intersection/membership built in</td>
+</tr>
+<tr>
+<td>Data plus the operations that belong to it</td>
+<td><strong>Class</strong></td>
+<td>encapsulation, methods, OOP design</td>
+</tr>
+</tbody></table>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/13-data-representation.svg" alt="13 Data Representation"></div><div class="cap">13 Data Representation</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-user-defined-types.html">Practise the User-Defined Data Types flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="floating-point.html"><div class="dir">← Previous</div>Floating-Point Numbers</a>
+    <a class="card next" href="file-organisation.html"><div class="dir">Next →</div>File Organisation, Access &amp; Hashing</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

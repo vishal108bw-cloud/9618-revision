@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artificial Intelligence · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Artificial Intelligence</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Artificial Intelligence</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">26 cards · concept recall</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../learn/artificial-intelligence.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"Describe the structure of a graph (AI context).","back":"A set of nodes (vertices) connected by edges; edges may be weighted with costs (distance/time/money) and directed or undirected. Models relationships such as road networks."},{"front":"What is the purpose of a graph in an AI system?","back":"It represents the problem as nodes and weighted connections so that search algorithms (A*, Dijkstra) can find optimal routes/solutions — e.g. navigation, game states, planning."},{"front":"What is the purpose of BOTH A* and Dijkstra's algorithms?","back":"To find the optimal (shortest / lowest-cost) route between nodes in a weighted graph, based on distance/cost/time."},{"front":"Outline Dijkstra's algorithm.","back":"Start node = 0, all others = infinity; repeatedly visit the unvisited node with smallest known distance; for each neighbour update its distance if (current distance + edge) is smaller; mark visited; repeat until done."},{"front":"In A*, what are g(n), h(n) and f(n)?","back":"g(n): actual cost from start to n. h(n): heuristic estimate of remaining cost from n to the goal. f(n) = g(n) + h(n): estimated total route cost — expand the node with lowest f."},{"front":"What is the difference between A* and Dijkstra?","back":"Dijkstra explores by actual cost g alone (finding shortest paths to all nodes); A* adds a heuristic h(n) estimating distance to the goal, steering the search toward the goal and usually visiting fewer nodes. With h=0, A* = Dijkstra."},{"front":"What is a heuristic?","back":"An informed estimate — in A*, an estimate of the cost remaining from a node to the goal (e.g. straight-line distance), used to prioritise which node to expand."},{"front":"Do candidates need to CODE graph algorithms?","back":"No — the syllabus requires understanding and performing/tracing A* and Dijkstra searches, not writing code for graphs."},{"front":"Define machine learning.","back":"Systems that learn from data/experience, improving their performance at a task without being explicitly programmed with rules."},{"front":"Describe SUPERVISED learning.","back":"Learning from labelled data — example input→output pairs — so the system learns to map new inputs to outputs. E.g. spam filtering from labelled emails."},{"front":"Describe UNSUPERVISED learning.","back":"Learning from unlabelled data: the system discovers patterns, structure or clusters on its own, with no known outputs. E.g. customer segmentation."},{"front":"Describe REINFORCEMENT learning.","back":"Learning in an interactive environment by trial and error: actions receive rewards or penalties, and the system learns from its own experience to maximise reward."},{"front":"Supervised vs unsupervised in one line each?","back":"Supervised: labelled data, known correct outputs, learns the mapping. Unsupervised: unlabelled data, no known outputs, finds hidden patterns/groupings itself."},{"front":"What is an artificial neural network?","back":"An AI component simulating the functioning of a biological brain: layers of interconnected nodes (input, hidden, output) with weighted connections; it learns by adjusting the weights during training; a key component of machine learning."},{"front":"What are the layers of an ANN?","back":"Input layer, one or more hidden layers, output layer — nodes in each layer connect (with weights) to the next."},{"front":"How does an ANN learn?","back":"Weights on the connections are adjusted through training: outputs are compared with expected results and weights changed to reduce the error, improving accuracy over many iterations."},{"front":"Explain Deep Learning.","back":"Machine learning using neural networks with MANY hidden layers; algorithms are structured in layers to create an ANN that finds hidden patterns undetectable to humans, learns from very large amounts of (often unlabelled) data and makes decisions on its own."},{"front":"How can deep learning be made more effective?","back":"More hidden layers and more training data (plus more compute) — the larger the number of hidden layers, the higher the level of success."},{"front":"Give three uses of deep learning.","back":"Image/facial recognition, speech recognition, machine translation, medical image diagnosis, self-driving car perception."},{"front":"Describe back propagation of errors.","back":"Training method: input flows forward → output compared with expected value → the error is transmitted BACKWARDS through the layers → each weight is adjusted in proportion to its contribution to the error → repeated until error is minimised."},{"front":"What information does back propagation transmit, and which direction?","back":"Information about the errors produced by the network, sent backwards from the output layer through the hidden layers so weights can be corrected."},{"front":"What are regression methods in machine learning?","back":"Statistical techniques that model the relationship between variables to PREDICT CONTINUOUS values — e.g. linear regression fitting y = mx + c to predict a price. Training minimises the error between predictions and actual data."},{"front":"Exam trap: what kind of answer scores zero on 'Explain deep learning'?","back":"Generic AI statements ('it learns from data', 'it gets smarter'). Marks need the specifics: layers, hidden layers, ANN, huge data, patterns invisible to humans."},{"front":"Explain the use of graphs to aid AI (the full-credit version).","back":"ANNs are themselves graphs (nodes + weighted edges); graphs express relationships between nodes; many AI problems become path-finding in a graph; and algorithms — A*, Dijkstra's, plus training methods like back propagation and regression — operate over graph structures."},{"front":"Why have MULTIPLE hidden layers in a neural network?","back":"More layers let the network solve more complex problems / enable deep learning / improve the accuracy of results — each layer extracts progressively higher-level features."},{"front":"Give reasons FOR USING deep learning.","back":"Handles unstructured data well; outperforms other methods when data is large; processes data nonlinearly; finds hidden patterns humans can't see or would take too long to find."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

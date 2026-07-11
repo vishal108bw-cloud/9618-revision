@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.1 User-Defined Data Types · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html" class="active">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Exam Notes</a> › 13.1 User-Defined Data Types</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">EXAM-READY · TOPIC 13.1</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">13.1 User-Defined Data Types</h1>
+  <div class="tested-banner"><span class="chip green">high frequency</span> <span><b>Tested:</b> every session 2021–2025 (every P3 paper, 4–10 marks)</span></div>
+  <div class="pill-row">
+    <a class="chip" href="../search.html#13.1" style="text-decoration:none">🔎 every past question on 13.1</a>
+    <a class="chip" href="../flashcards/exam-13-1.html" style="text-decoration:none">🃏 exam flashcards</a>
+  </div>
+  <article class="article"><p><strong>Frequency/weight:</strong> appeared in <strong>all 19 P3 papers 2021–2025</strong> (120 primary marks), typically 4–10. A banker: expect one declaration question + one definition question every paper.</p>
+<h2>How it&#39;s asked</h2>
+<ol>
+<li><strong>Write pseudocode declarations</strong> (Write/Give, 2–4 marks): enumerated type, set type, record type, pointer type — from a scenario description.</li>
+<li><strong>Describe/Explain a type or the composite/non-composite distinction</strong> (2–4 marks).</li>
+<li><strong>Assign values to a record variable</strong> (Write, 2–3 marks) — dot notation.</li>
+<li><strong>Choose a type + reason</strong> (Identify/Give, 2 marks).</li>
+</ol>
+<h2>The declarations that score (exact pseudocode-guide syntax)</h2>
+<p><strong>Enumerated</strong> [2]: 1 mark <code>TYPE &lt;name&gt; =</code>, 1 mark the bracketed ordered list, no quotes, full coverage:</p>
+<pre><code>TYPE TDay = (Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday)
+</code></pre>
+<p><strong>Pointer</strong> [2]: 1 mark <code>TYPE &lt;name&gt;</code>, 1 mark <code>= ^&lt;type&gt;</code>:</p>
+<pre><code>TYPE TIntPointer = ^INTEGER
+</code></pre>
+<p><strong>Set</strong> [4]: 2 marks TYPE statement, 2 marks DEFINE with value list and type:</p>
+<pre><code>TYPE TCharSet = SET OF CHAR
+DEFINE Operators (&#39;+&#39;, &#39;-&#39;, &#39;*&#39;, &#39;/&#39;, &#39;^&#39;) : TCharSet
+</code></pre>
+<p><strong>Record</strong> [4]: 1 mark <code>TYPE &lt;name&gt;</code> … <code>ENDTYPE</code> shell; 1 mark per two correct field declarations:</p>
+<pre><code>TYPE TBooking
+    DECLARE BookingNumber : STRING
+    DECLARE ClientName : STRING
+    DECLARE Telephone : STRING
+    DECLARE Departure : DATE
+    DECLARE NumberSeats : INTEGER
+    DECLARE Paid : BOOLEAN
+ENDTYPE
+</code></pre>
+<p><strong>Declare a variable of the type</strong> [1]: <code>DECLARE NewBooking : TBooking</code>
+<strong>Assign to fields</strong> [1 each]: <code>NewBooking.ClientName ← &quot;Ana&quot;</code> (dot notation, ← not =).
+<strong>Swap a field to an enum</strong> [1]: replace the field line: <code>DECLARE Taxi : TVehicle</code></p>
+<h3>Field-type choices (marks ride on these)</h3>
+<table>
+<thead>
+<tr>
+<th>Data described as…</th>
+<th>Type</th>
+<th>Trap avoided</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;any combination of letters and numbers&quot;, IDs, phone numbers</td>
+<td>STRING</td>
+<td>phone as INTEGER loses the mark (leading 0s)</td>
+</tr>
+<tr>
+<td>counts, whole quantities</td>
+<td>INTEGER</td>
+<td>count as STRING loses it</td>
+</tr>
+<tr>
+<td>money, measurements</td>
+<td>REAL</td>
+<td></td>
+</tr>
+<tr>
+<td>yes/no, true/false, &quot;all complete?&quot;</td>
+<td>BOOLEAN</td>
+<td></td>
+</tr>
+<tr>
+<td>any date</td>
+<td>DATE</td>
+<td></td>
+</tr>
+<tr>
+<td>a fixed category list</td>
+<td>the enumerated type you defined</td>
+<td></td>
+</tr>
+</tbody></table>
+<h2>Definition mark points (say these phrases)</h2>
+<ul>
+<li><strong>Non-composite</strong> [max 2–3]: defined <strong>without referencing another data type</strong> / contains a single data type; can be <strong>primitive or user-defined</strong>; examples: <strong>enumerated, pointer</strong>.</li>
+<li><strong>Composite</strong> [max 2–3]: definition <strong>contains/references one or more other data types</strong>; groups data <strong>under a single identifier</strong>; examples: <strong>record, set, class</strong>.</li>
+<li><strong>Enumerated</strong> [2]: non-composite; declaration lists <strong>all possible values</strong>; values are <strong>ordered</strong> (non-numeric). Characteristics of the list: every value once (no duplicates), ordered.</li>
+<li><strong>Pointer</strong> [2]: non-composite; <strong>stores a memory address</strong>; declared with the <strong>type of data it points to</strong>.</li>
+<li><strong>Record</strong> [3]: composite; <strong>fixed number of fields</strong>, fields may have <strong>different types</strong>, accessed under <strong>one identifier</strong> (dot notation).</li>
+<li><strong>Set</strong> [3]: composite; contains <strong>unordered</strong> elements of the <strong>same type</strong>; <strong>no duplicates</strong>; supports <strong>set operations</strong> (union, intersection, membership).</li>
+<li><strong>Purpose of a UDT</strong> [2] (June 2021): to <strong>create a new data type from existing types</strong>; to allow <strong>types not available in the language</strong> to be constructed / extend the language&#39;s flexibility.</li>
+<li><strong>Declare a variable of a record type</strong> [1]: <code>DECLARE Pet1 : Pet</code>. <strong>Assign a full row of values</strong> [3] (Nov 2022 both variants): dot notation per field, strings in double quotes, <strong>CHAR in single quotes</strong> (<code>&#39;M&#39;</code>), integers bare — marks grouped by data type correctness.</li>
+<li><strong>Pointer to a UDT</strong> [2] (Nov 2021): <code>TYPE SelectParts = ^Parts</code> — the pointed-at type can itself be user-defined; second mark = choosing the right target type.</li>
+<li><strong>Choose/design an appropriate UDT</strong> [2]: name the type + reason tied to the data (&quot;Format field — enumerated, because there is a fixed list of possible values&quot;).</li>
+</ul>
+<h2>Common mistakes (examiner-reported)</h2>
+<ul>
+<li>Telephone number declared INTEGER; member-count declared STRING.</li>
+<li>Set syntax not following the pseudocode guide (missing <code>DEFINE</code> line or the <code>: &lt;TypeName&gt;</code> suffix).</li>
+<li>Enumerated values in quotes, or list not matching the scenario exactly.</li>
+<li>Using <code>=</code> instead of <code>←</code> in assignments; forgetting <code>ENDTYPE</code>.</li>
+<li>Describing composite as &quot;lots of data&quot; without &quot;other data types&quot; / &quot;single identifier&quot;.</li>
+</ul>
+<h2>VB equivalents (for P4 and your own practice)</h2>
+<p><code>Enum…End Enum</code>; <code>Structure…End Structure</code> (or a class — P4 allows &quot;a class declaration can be used to declare a record&quot;); <code>HashSet(Of T)</code>; object references in place of pointers.</p>
+</article>
+  
+  <p style="margin-top:26px"><a class="btn solid" href="../search.html#13.1">See every past question on 13.1 →</a>
+     <a class="btn" style="border:1px solid var(--line)" href="../flashcards/exam-13-1.html">Drill the flashcards</a></p>
+  <div class="pager">
+    <span></span>
+    <a class="card next" href="13-2-files-hashing.html"><div class="dir">Next →</div>13.2 File Organisation &amp; Hashing</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

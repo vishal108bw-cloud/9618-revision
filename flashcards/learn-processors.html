@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Processors: RISC/CISC, Pipelining, Parallel &amp; VMs · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Processors: RISC/CISC, Pipelining, Parallel &amp; VMs</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Processors: RISC/CISC, Pipelining, Parallel &amp; VMs</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">25 cards · concept recall</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../learn/processors.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"What do RISC and CISC stand for?","back":"Reduced Instruction Set Computer and Complex Instruction Set Computer."},{"front":"List five features of a RISC processor.","back":"Few/simple instructions and formats; fixed-length instructions; (ideally) single clock cycle per instruction; few addressing modes; many general-purpose registers; hard-wired control unit; pipelining works well; design emphasis on software/compiler."},{"front":"List four features of a CISC processor.","back":"Many complex instructions; variable-length instructions; multiple cycles per instruction; many addressing modes; fewer registers; microprogrammed control unit; instructions can access memory directly; design emphasis on hardware."},{"front":"RISC vs CISC: control unit difference?","back":"RISC uses a hard-wired control unit (fast, simple); CISC uses microprogramming — instructions are interpreted by microcode."},{"front":"Why does pipelining suit RISC better than CISC?","back":"RISC instructions are fixed-length and single-cycle, so pipeline stages stay uniform and busy; CISC's variable-length, multi-cycle instructions stall the pipeline."},{"front":"What is pipelining?","back":"Splitting instruction processing into stages (fetch, decode, operand fetch, execute, write back) so several instructions are processed simultaneously, each at a different stage — increasing instruction throughput."},{"front":"Name the five classic pipeline stages.","back":"Instruction Fetch (IF), Instruction Decode (ID), Operand Fetch (OF), Instruction Execute (IE), Write Back (WB)."},{"front":"With a 5-stage pipeline, how many cycles do 6 instructions take?","back":"10 cycles — 5 for the first instruction, then one instruction completes every following cycle (n + 4 in general)."},{"front":"Does pipelining make an individual instruction faster?","back":"No — each instruction still passes through all stages. It increases THROUGHPUT: more instructions completed per unit time."},{"front":"Outline the basic process of interrupt handling.","back":"Processor checks for interrupts at the start/end of each fetch-execute cycle; if one is pending, the current program pauses and register contents/state are saved on the stack; the Interrupt Service Routine runs; the state is restored and the program resumes."},{"front":"How does pipelining complicate interrupt handling?","back":"Several instructions are mid-pipeline when the interrupt arrives. Typically all are discarded except the one at write-back, the ISR runs, then the pipeline restarts from the next instruction (alternatively the pipeline is drained first). Extra complexity and lost work."},{"front":"What is Flynn's taxonomy based on?","back":"The number of instruction streams and data streams processed simultaneously: SISD, SIMD, MISD, MIMD."},{"front":"Describe SISD.","back":"Single Instruction, Single Data: one processor executes one instruction on one data item at a time, sequentially — a classic single-core computer."},{"front":"Describe SIMD.","back":"Single Instruction, Multiple Data: the same instruction is applied to many data items simultaneously by multiple processing elements — e.g. GPUs applying one operation to every pixel."},{"front":"Describe MISD.","back":"Multiple Instruction, Single Data: several processors run different instructions on the SAME data stream — rare; used in fault-tolerant systems (e.g. flight computers cross-checking one input)."},{"front":"Describe MIMD.","back":"Multiple Instruction, Multiple Data: many processors independently and asynchronously execute different instructions on different data — multi-core CPUs, clusters, supercomputers."},{"front":"Give an everyday example of SIMD.","back":"Image processing on a GPU — one instruction (e.g. increase brightness) applied to millions of pixels at once."},{"front":"What are the characteristics of a massively parallel computer?","back":"A very large number of processors (or networked computers) simultaneously performing coordinated computations on parts of the same problem, linked by a network infrastructure and communicating by passing messages."},{"front":"How do processors in a massively parallel computer communicate?","back":"Via a message-passing interface across the network infrastructure (rather than all sharing one memory bus)."},{"front":"What is a virtual machine?","back":"A software emulation of a computer system: a guest OS runs on emulated hardware, while the host OS/hypervisor allocates the real hardware's resources to the VM."},{"front":"Role of the HOST OS vs the GUEST OS in a VM setup?","back":"Host OS runs on the physical hardware and allocates real resources (CPU, RAM, disk) to each VM; the guest OS runs inside a VM, believing it controls real hardware, its requests translated by the VM software/hypervisor."},{"front":"Give three benefits of virtual machines.","back":"Run multiple/different OSes on one machine (server consolidation, better utilisation); safe sandbox for testing software or opening suspicious files; run legacy software; easy to copy/back up/restore."},{"front":"Give three limitations of virtual machines.","back":"Slower than native hardware (translation overhead); host must be powerful since resources are shared; extra cost/complexity (hypervisor + OS licences, admin); imperfect access to some hardware features."},{"front":"Common exam mix-up: virtual machine vs virtual memory?","back":"A virtual machine is an emulated computer (runs a guest OS). Virtual memory is an OS memory-management technique using disk as an extension of RAM. They are unrelated concepts."},{"front":"Two lesser-known RISC/CISC contrasts that appeared in a tick-box question?","back":"CISC may use BOTH hardwired and micro-coded control units; RISC often SPLITS its cache between data and instructions (CISC's is typically unified). Also: FEWER general-purpose registers is CISC."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

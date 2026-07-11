@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="fK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">The Four Stages of Compilation</text>
+
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="60" y="60" width="130" height="40" rx="20" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+    <text x="125" y="85" font-weight="700" fill="#1f2937">source code</text>
+
+    <rect x="60" y="150" width="170" height="120" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="145" y="176" font-weight="700" fill="#1e3a8a">1 · LEXICAL ANALYSIS</text>
+    <g font-size="11" fill="#334155">
+      <text x="145" y="198">chars → TOKENS</text>
+      <text x="145" y="216">strip whitespace/comments</text>
+      <text x="145" y="234">build SYMBOL TABLE</text>
+      <text x="145" y="252">invalid symbols reported</text>
+    </g>
+
+    <rect x="270" y="150" width="170" height="120" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="355" y="176" font-weight="700" fill="#14532d">2 · SYNTAX ANALYSIS</text>
+    <g font-size="11" fill="#334155">
+      <text x="355" y="198">parse tokens against</text>
+      <text x="355" y="216">the GRAMMAR (BNF)</text>
+      <text x="355" y="234">build the PARSE TREE</text>
+      <text x="355" y="252">syntax errors reported</text>
+    </g>
+
+    <rect x="480" y="150" width="170" height="120" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="565" y="176" font-weight="700" fill="#78350f">3 · CODE GENERATION</text>
+    <g font-size="11" fill="#334155">
+      <text x="565" y="198">parse tree →</text>
+      <text x="565" y="216">machine/OBJECT CODE</text>
+      <text x="565" y="234">memory addresses</text>
+      <text x="565" y="252">assigned to variables</text>
+    </g>
+
+    <rect x="690" y="150" width="150" height="120" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="765" y="176" font-weight="700" fill="#7f1d1d">4 · OPTIMISATION</text>
+    <g font-size="11" fill="#334155">
+      <text x="765" y="198">faster / smaller code,</text>
+      <text x="765" y="216">SAME behaviour:</text>
+      <text x="765" y="234">constants pre-computed,</text>
+      <text x="765" y="252">redundant code removed</text>
+    </g>
+
+    <rect x="700" y="316" width="130" height="40" rx="20" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+    <text x="765" y="341" font-weight="700" fill="#1f2937">object code</text>
+  </g>
+
+  <g stroke="#475569" stroke-width="2.2" fill="none">
+    <path d="M125,100 L125,148" marker-end="url(#fK)"/>
+    <line x1="230" y1="210" x2="268" y2="210" marker-end="url(#fK)"/>
+    <line x1="440" y1="210" x2="478" y2="210" marker-end="url(#fK)"/>
+    <line x1="650" y1="210" x2="688" y2="210" marker-end="url(#fK)"/>
+    <line x1="765" y1="270" x2="765" y2="314" marker-end="url(#fK)"/>
+  </g>
+
+  <text x="430" y="386" text-anchor="middle" font-size="12.5" fill="#334155">Contrast the INTERPRETER: analyses and executes ONE statement at a time, saves no translation, stops at the first error — loop bodies re-analysed every pass.</text>
+</svg>

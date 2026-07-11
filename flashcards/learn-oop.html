@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object-Oriented Programming · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Object-Oriented Programming</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Object-Oriented Programming</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">28 cards · concept recall</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../learn/oop.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"What is a class?","back":"A template/blueprint that defines the attributes (data) and methods (behaviour) for a kind of object. Defined once; no memory allocated until objects are created."},{"front":"What is an object?","back":"An instance of a class, created (instantiated) at run time and allocated its own memory for the attributes."},{"front":"Give three differences between a class and an object.","back":"Class defined once vs many objects created from it; class gets no memory vs each object allocated memory; class is declared/is a blueprint vs objects are instantiated and manipulated; a class can inherit, an object cannot."},{"front":"What are attributes and methods?","back":"Attributes: the data items (fields/properties) each object holds. Methods: the subroutines declared in the class that operate on those attributes."},{"front":"What is a constructor?","back":"The special method executed when an object is instantiated, initialising the attributes — in VB: Public Sub New(parameters)."},{"front":"What is an instance?","back":"An occurrence of an object of a class — e.g. Car is an instance of Vehicle, created with New."},{"front":"Define encapsulation.","back":"Combining data (attributes) and the methods that act on it into a single unit (the class) AND restricting direct external access — attributes are private, reached only via the class's own methods."},{"front":"Why are attributes declared Private?","back":"So they can only be read/changed through the class's own methods — protecting data integrity (setters can validate), hiding internal representation, preventing external code corrupting state."},{"front":"What is a getter? Its two rules?","back":"A method returning the value of a (private) attribute. Takes NO parameter; must not modify the attribute."},{"front":"What is a setter? Its rule?","back":"A method assigning a new value to a (private) attribute — takes exactly one parameter and assigns it (optionally validating); it does not read input itself."},{"front":"VB: write a minimal class with one private attribute, constructor, getter.","back":"Class Item\n  Private Name As String\n  Public Sub New(n As String)\n    Name = n\n  End Sub\n  Public Function GetName() As String\n    Return Name\n  End Function\nEnd Class"},{"front":"VB: how do you instantiate an object?","back":"Dim Car As New Vehicle(\"Tiger\", 100) — the constructor New runs with those arguments."},{"front":"Define inheritance.","back":"Defining a new (child/derived) class from an existing (parent/base) class: the child inherits the parent's attributes and methods and can add or override its own."},{"front":"VB keywords for inheritance and calling the parent constructor?","back":"Inherits Parent (line after Class header); MyBase.New(args) as the first act of the child constructor."},{"front":"What must a child constructor do (exam pattern)?","back":"Call the parent constructor with the inherited attributes' parameter values (MyBase.New(...)), then initialise the child's own attributes (from parameters or specified constants)."},{"front":"Define polymorphism.","back":"The same method name producing different behaviour for different classes — a child class overrides/redefines a parent's method, and each object responds with its own version."},{"front":"VB keywords enabling method overriding?","back":"Parent method marked Overridable; child method marked Overrides (same name/signature). MyBase.Method() calls the parent version from inside the override."},{"front":"Exam pattern: an override that extends the parent behaviour?","back":"Adjust the child-specific part, then call the parent's version — e.g. Manager.SetPay: increase hours by bonus %, then MyBase.SetPay(week, hours)."},{"front":"Define containment (aggregation).","back":"A class holds objects of another class as attributes — a 'has-a' relationship — e.g. a Station has an array of Train objects. No inheritance involved."},{"front":"Is-a vs has-a: which technique for each?","back":"'X is a Y' → inheritance (Helicopter is a Vehicle). 'X has Ys' → containment (Board has BoardObjects). Common error: making the container inherit from the contained class."},{"front":"A design says 'array of 20 Node objects each initialised with data −1'. What must the constructor do?","back":"Loop 20 times instantiating a Node(-1) into each element — not leave the array empty and not fill it with integers."},{"front":"How do you extract classes and methods from a scenario?","back":"Nouns → classes and attributes (choose data types carefully); verbs → methods; shared behaviour → parent class with children overriding differences; 'consists of/holds' → containment."},{"front":"What are the three compartments of a class diagram?","back":"Class name; attributes with data types (Name : STRING); methods — constructor, setters (with parameter and type), getters."},{"front":"Which OOP feature 'restricts external access to data'?","back":"Encapsulation (via private attributes + public methods)."},{"front":"Which OOP feature 'allows methods to be redefined for derived classes'?","back":"Polymorphism (method overriding)."},{"front":"Why does OOP aid program design and maintenance?","back":"Data and its operations live together (encapsulation) so changes stay local; inheritance reuses common code; polymorphism lets code handle families of objects uniformly; classes map naturally onto real-world entities."},{"front":"Write the shell of a class in CAMBRIDGE PSEUDOCODE (not VB).","back":"CLASS Car\n    PRIVATE Make : STRING\n    PUBLIC PROCEDURE NEW(CarMake : STRING)\n        Make ← CarMake\n    ENDPROCEDURE\nENDCLASS"},{"front":"In pseudocode class declarations, what marks the constructor?","back":"PUBLIC PROCEDURE NEW(parameters) ... ENDPROCEDURE — pseudocode literally names the constructor NEW; attributes are declared PRIVATE with their types above it."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

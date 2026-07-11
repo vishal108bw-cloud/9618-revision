@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 738" font-family="Segoe UI, system-ui, sans-serif">
+  <text x="450" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Mind Map · 17 Security</text>
+<path d="M450,128 C 450,139 232.5,129 232.5,150" stroke="#2563eb" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,139 687.5,129 687.5,150" stroke="#16a34a" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,254 687.5,244 687.5,380" stroke="#d97706" stroke-width="2" fill="none" opacity="0.55"/>
+<path d="M450,128 C 450,304 232.5,294 232.5,480" stroke="#7c3aed" stroke-width="2" fill="none" opacity="0.55"/>
+  <rect x="300" y="50" width="300" height="92" rx="30" fill="#4c1d95"/>
+  <text x="450" y="86" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">17</text>
+  <text x="450" y="108" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ede9fe">SECURITY</text>
+
+  <rect x="20" y="150" width="425" height="308" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <foreignObject x="20" y="150" width="425" height="308">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#1e3a8a;margin:0 0 7px;letter-spacing:.01em">ENCRYPTION — SYMMETRIC vs ASYMMETRIC</div>
+      <div style="margin:0 0 4px;color:#334155">SYMMETRIC: one shared key both ways — fast, but the key must travel (risk).</div><div style="margin:0 0 4px;color:#334155">ASYMMETRIC: public + private pair — what one encrypts, only the other decrypts. Private key = NEVER transmitted.</div><div style="margin:0 0 4px;color:#334155">PRIVACY: encrypt with the RECEIVER’S PUBLIC key → only their private key decrypts.</div><div style="margin:0 0 4px;color:#334155">SIGNATURE: encrypt digest with OWN PRIVATE key → anyone verifies with the public key.</div><div style="margin:0 0 4px;color:#334155">Verify = decrypt signature (sender’s public) → digest; re-hash the message; compare digests — same = unaltered.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="150" width="425" height="208" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <foreignObject x="475" y="150" width="425" height="208">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#14532d;margin:0 0 7px;letter-spacing:.01em">QUANTUM CRYPTOGRAPHY</div>
+      <div style="margin:0 0 4px;color:#334155">Key distribution via PHOTON states over fibre — security from the laws of PHYSICS, not maths.</div><div style="margin:0 0 4px;color:#334155">+ eavesdropping DETECTABLE (measuring disturbs the states) · virtually unbreakable · longer keys.</div><div style="margin:0 0 4px;color:#334155">− expensive equipment · short distances · error rates · no signatures/certified mail · can hide crime.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="475" y="380" width="425" height="248" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <foreignObject x="475" y="380" width="425" height="248">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#78350f;margin:0 0 7px;letter-spacing:.01em">SSL / TLS</div>
+      <div style="margin:0 0 4px;color:#334155">Purpose: ENCRYPTION in transit + server AUTHENTICATION + INTEGRITY (the S in HTTPS).</div><div style="margin:0 0 4px;color:#334155">HANDSHAKE protocol: hello → certificate (server’s public key) → client validates vs CA → session key agreed → switch to symmetric.</div><div style="margin:0 0 4px;color:#334155">RECORD protocol: carries the data encrypted with the session key.</div><div style="margin:0 0 4px;color:#334155">Use: banking · shopping · logins · webmail · any confidential transfer.</div>
+    </div>
+  </foreignObject>
+
+  <rect x="20" y="480" width="425" height="228" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+  <foreignObject x="20" y="480" width="425" height="228">
+    <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing:border-box;width:100%;height:100%;padding:14px 16px;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:18.5px;overflow:hidden">
+      <div style="font-weight:800;font-size:13.5px;color:#4c1d95;margin:0 0 7px;letter-spacing:.01em">DIGITAL CERTIFICATES</div>
+      <div style="margin:0 0 4px;color:#334155">Electronic document proving identity — issued by a CA; contains identity + PUBLIC KEY + the CA’s signature.</div><div style="margin:0 0 4px;color:#334155">ACQUIRE: key pair → signing request → CA verifies identity → CA signs → install on server.</div><div style="margin:0 0 4px;color:#334155">In signatures: the certificate SUPPLIES the trusted public key that validates the signature (say BOTH halves!).</div>
+    </div>
+  </foreignObject>
+</svg>

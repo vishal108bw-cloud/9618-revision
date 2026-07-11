@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20.2 File Processing &amp; Exceptions · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html" class="active">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Exam Notes</a> › 20.2 File Processing &amp; Exceptions</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">EXAM-READY · TOPIC 20.2</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">20.2 File Processing &amp; Exceptions</h1>
+  <div class="tested-banner"><span class="chip green">high frequency</span> <span><b>Tested:</b> every session 2021–2025 (P3 pseudocode gap-fill 5–9 marks; embedded in nearly every P4 question)</span></div>
+  <div class="pill-row">
+    <a class="chip" href="../search.html#20.2" style="text-decoration:none">🔎 every past question on 20.2</a>
+    <a class="chip" href="../flashcards/exam-20-2.html" style="text-decoration:none">🃏 exam flashcards</a>
+  </div>
+  <article class="article"><p><strong>Frequency/weight:</strong> 97 primary marks + secondary in 15 more papers. P3 form: <strong>complete the file-handling pseudocode</strong> (5–7 gaps). P4 form: read/write files inside larger tasks, with exception handling as named mark points.</p>
+<h2>A. The P3 gap-fill — pseudocode keyword bank</h2>
+<p>You must produce these keywords <strong>exactly</strong>:</p>
+<pre><code>OPENFILE &quot;Data.txt&quot; FOR READ            &#39; modes: READ / WRITE / APPEND / RANDOM
+READFILE &quot;Data.txt&quot;, Line               &#39; text read (one line)
+WRITEFILE &quot;Out.txt&quot;, Line               &#39; text write
+EOF(&quot;Data.txt&quot;)                          &#39; end-of-file test — WHILE NOT EOF(...)
+SEEK &quot;File.dat&quot;, Address                 &#39; random: move to record position
+GETRECORD &quot;File.dat&quot;, RecordVar          &#39; random: read record at position
+PUTRECORD &quot;File.dat&quot;, RecordVar          &#39; random: write record at position
+CLOSEFILE &quot;Data.txt&quot;                     &#39; close EVERY opened file
+</code></pre>
+<h3>Template 1 — copy/filter a text file [5]</h3>
+<pre><code>OPENFILE &quot;ActiveFile.txt&quot; FOR READ
+OPENFILE &quot;ArchiveFile.txt&quot; FOR WRITE
+WHILE NOT EOF(&quot;ActiveFile.txt&quot;)
+   READFILE &quot;ActiveFile.txt&quot;, Line
+   IF Line = &quot;&quot; THEN
+      WRITEFILE &quot;ArchiveFile.txt&quot;, &quot;Account not present&quot;
+   ELSE
+      WRITEFILE &quot;ArchiveFile.txt&quot;, Line
+   ENDIF
+ENDWHILE
+CLOSEFILE &quot;ActiveFile.txt&quot;
+CLOSEFILE &quot;ArchiveFile.txt&quot;
+</code></pre>
+<h3>Template 2 — random file, direct read via hash [5]</h3>
+<pre><code>OPENFILE AccountFile FOR RANDOM
+INPUT Customer.AccountNumber
+Location ← Hash(Customer.AccountNumber)
+SEEK AccountFile, Location
+GETRECORD AccountFile, Customer
+OUTPUT Customer
+CLOSEFILE AccountFile
+</code></pre>
+<h3>Template 3 — search a random file linearly with a flag [7]</h3>
+<pre><code>OPENFILE &quot;AccountRecord.dat&quot; FOR RANDOM
+Location ← 1
+FoundFlag ← FALSE
+INPUT SearchName
+WHILE NOT FoundFlag AND Location &lt;= MaxSize
+   SEEK &quot;AccountRecord.dat&quot;, Location
+   GETRECORD &quot;AccountRecord.dat&quot;, Customer
+   IF SearchName = Customer.Name THEN
+      OUTPUT Customer
+      FoundFlag ← TRUE
+   ENDIF
+   Location ← Location + 1
+ENDWHILE
+IF NOT FoundFlag THEN
+   OUTPUT &quot;Customer does not exist.&quot;
+ENDIF
+CLOSEFILE &quot;AccountRecord.dat&quot;
+</code></pre>
+<p>Variants: <strong>insert at first empty location</strong> (IF CurrentRecord = &quot;&quot; THEN SEEK + PUTRECORD, Stored ← TRUE); <strong>copy 50 records</strong> (FOR Position ← 1 TO 50 … PUTRECORD to second file); <strong>check-a-location</strong> loop with Y/N continue. The gaps are always: the OPENFILE mode, the loop condition, SEEK/GETRECORD/PUTRECORD lines, the flag logic, a CLOSEFILE.</p>
+<h2>B. Exceptions — definition marks</h2>
+<p><strong>Exception</strong> [1–2]: an <strong>(unexpected) event/error occurring during program execution</strong> that <strong>disrupts the normal flow of instructions</strong> / would cause the program to <strong>halt unexpectedly</strong>. + example [1].</p>
+<p><strong>Causes</strong> [1 each, any]: <strong>division by zero</strong>; <strong>file not found</strong> / file errors; invalid <strong>user input</strong> (wrong type/filename); <strong>array index out of bounds</strong>; failed <strong>type conversion</strong>; <strong>hardware failure</strong>; running out of memory.</p>
+<p><strong>Exception handling — define</strong> [1–2]: <strong>responding to</strong> an unexpected event <strong>at runtime</strong> <strong>so the program does not halt/crash</strong>; control passes to a <strong>recovery routine</strong> (report/retry/default) and execution can continue.</p>
+<p><strong>When appropriate</strong> [2]: for failures the program <strong>cannot prevent by checking in advance</strong> (missing file, device failure, unparseable input) — as opposed to validation for enforceable rules.</p>
+<p><strong>Example + why it causes a problem</strong> [2]: e.g. file not found — the program would <strong>crash/terminate</strong> before processing, losing work/failing its purpose.</p>
+<h2>C. P4 code — the marked steps (VB)</h2>
+<p><strong>Variant to expect</strong> (Nov 2021 [8]): ReadData that also <strong>counts and RETURNS the number of records read</strong> — declare a counter, increment per record, RETURN it (a function, not a procedure). Marks are lost by counting the header line or forgetting the return.</p>
+<p><strong>Reading a file (the 4–6 mark block):</strong>
+1 open for read — <strong>inside Try</strong>; 2 loop until EOF (<code>Do Until reader.EndOfStream</code>) for <strong>unknown length</strong>; 3 read each line &amp; store/process (strip newline; <strong>convert types</strong>); 4 <strong>close the file</strong>; 5 <code>Catch</code> with an <strong>appropriate message</strong>.</p>
+<pre><code class="language-vb">Sub ReadData(FileName As String)
+    Try
+        Dim r As New IO.StreamReader(FileName)
+        Do Until r.EndOfStream
+            Dim line As String = r.ReadLine()
+            &#39; process/store line
+        Loop
+        r.Close()
+    Catch ex As Exception
+        Console.WriteLine(&quot;Error: could not read &quot; &amp; FileName)
+    End Try
+End Sub
+</code></pre>
+<p><strong>Writing/appending</strong> [3–5]: <code>New IO.StreamWriter(name)</code> overwrites; <code>New IO.StreamWriter(name, True)</code> <strong>appends</strong>; WriteLine each item; Close; exceptions if demanded.
+<strong>CSV parse</strong>: <code>Line.Split(&quot;,&quot;c)</code> + <code>CInt(...)</code> — or char-by-char when built-ins are banned.
+<strong>Random access</strong>: <code>FileOpen(1, name, OpenMode.Random, , , Len(rec))</code>, <code>FileGet/FilePut(1, rec, position)</code>, <code>FileClose(1)</code>.</p>
+<h2>Common mistakes (examiner-reported)</h2>
+<ul>
+<li>Opening the file <strong>outside</strong> Try (missing-file crash unprotected) or closing inside Catch when it never opened.</li>
+<li><strong>Not closing files</strong> — a routinely lost mark.</li>
+<li>Reading the filename as input when it arrives as a <strong>parameter</strong> (use the parameter!).</li>
+<li>Fixed-count loops for &quot;unknown number of lines&quot; files.</li>
+<li>Forgetting numbers in files are <strong>text</strong> — no conversion before arithmetic.</li>
+<li>P3 gap-fills: wrong mode (READ vs RANDOM), EOF test on the wrong filename, missing second CLOSEFILE.</li>
+<li>Off-by-one counts (e.g. number of answers excludes the header line — start the counter at −1).</li>
+</ul>
+</article>
+  <div class="sechead"><h2>Visuals for this topic</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/flowcharts/exception-handling.svg" alt="Try–Catch &amp; the Validated-Input Loop"></div><div class="cap">Try–Catch &amp; the Validated-Input Loop</div></div></div>
+  <p style="margin-top:26px"><a class="btn solid" href="../search.html#20.2">See every past question on 20.2 →</a>
+     <a class="btn" style="border:1px solid var(--line)" href="../flashcards/exam-20-2.html">Drill the flashcards</a></p>
+  <div class="pager">
+    <a class="card" href="20-1-paradigms-oop.html"><div class="dir">← Previous</div>20.1 Paradigms &amp; OOP</a>
+    
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

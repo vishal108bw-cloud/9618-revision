@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 540" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="fG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Flowchart: Interrupt Handling (kernel view)</text>
+
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="305" y="48" width="250" height="40" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="430" y="73" fill="#1e3a8a">fetch–execute cycle runs a process</text>
+
+    <polygon points="430,110 330,148 430,186 530,148" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="430" y="143" fill="#78350f" font-weight="600">interrupt signal pending?</text>
+    <text x="430" y="160" fill="#78350f" font-size="11">(checked at start/end of each cycle)</text>
+
+    <rect x="305" y="212" width="250" height="42" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="430" y="230" fill="#1e3a8a">kernel compares interrupt PRIORITY</text>
+    <text x="430" y="247" fill="#1e3a8a">with the current process</text>
+
+    <polygon points="430,278 340,314 430,350 520,314" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="430" y="310" fill="#78350f" font-weight="600">higher priority /</text>
+    <text x="430" y="327" fill="#78350f" font-weight="600">must service now?</text>
+
+    <rect x="290" y="376" width="280" height="46" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="430" y="395" fill="#7f1d1d" font-weight="600">switch to kernel mode — SAVE the process</text>
+    <text x="430" y="412" fill="#7f1d1d" font-weight="600">state / registers on the (kernel) STACK</text>
+
+    <rect x="290" y="442" width="280" height="42" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="430" y="460" fill="#1e3a8a">run the ISR found via the</text>
+    <text x="430" y="477" fill="#1e3a8a">interrupt dispatch table</text>
+
+    <rect x="640" y="380" width="190" height="104" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="735" y="404" fill="#14532d" font-weight="700">afterwards:</text>
+    <text x="735" y="426" fill="#14532d">RESTORE the saved state</text>
+    <text x="735" y="444" fill="#14532d">and resume — or let the</text>
+    <text x="735" y="462" fill="#14532d">SCHEDULER dispatch a</text>
+    <text x="735" y="480" fill="#14532d">different ready process</text>
+  </g>
+
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <line x1="430" y1="88"  x2="430" y2="108" marker-end="url(#fG)"/>
+    <line x1="430" y1="186" x2="430" y2="210" marker-end="url(#fG)"/>
+    <line x1="430" y1="254" x2="430" y2="276" marker-end="url(#fG)"/>
+    <line x1="430" y1="350" x2="430" y2="374" marker-end="url(#fG)"/>
+    <line x1="430" y1="422" x2="430" y2="440" marker-end="url(#fG)"/>
+    <path d="M572,463 L735,463 L735,486" opacity="0"/>
+    <line x1="572" y1="463" x2="637" y2="450" marker-end="url(#fG)"/>
+    <path d="M532,148 L800,148 L800,68 L557,68" marker-end="url(#fG)"/>
+    <path d="M522,314 L590,314 L590,148 L534,148" marker-end="url(#fG)" opacity="0"/>
+    <path d="M522,318 L600,318 L600,152" marker-end="url(#fG)"/>
+  </g>
+  <g font-size="12" font-weight="700">
+    <text x="545" y="140" fill="#16a34a">NO — carry on</text>
+    <text x="440" y="204" fill="#dc2626">YES</text>
+    <text x="440" y="368" fill="#dc2626">YES</text>
+    <text x="608" y="308" fill="#16a34a">NO — queue it</text>
+  </g>
+
+  <g font-size="12.5" fill="#334155">
+    <text x="60" y="516">Pipelined CPU? All in-flight instructions are usually DISCARDED except the one at write-back; after the ISR the pipeline refills.</text>
+    <text x="60" y="536">This same mechanism drives low-level scheduling: the clock interrupt ends a time slice and the scheduler picks the next process.</text>
+  </g>
+</svg>

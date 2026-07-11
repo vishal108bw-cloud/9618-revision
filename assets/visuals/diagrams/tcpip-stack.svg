@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="430" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">The TCP/IP Protocol Stack — a message travels down, across, and up</text>
+
+  <!-- Sender stack -->
+  <text x="170" y="66" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">SENDER</text>
+  <g font-size="14" font-weight="600">
+    <rect x="60" y="80"  width="220" height="52" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="170" y="102" text-anchor="middle" fill="#1e3a8a">APPLICATION</text>
+    <text x="170" y="120" text-anchor="middle" font-size="11" font-weight="400" fill="#334155">HTTP · FTP · SMTP · POP3 · IMAP</text>
+    <rect x="60" y="140" width="220" height="52" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="170" y="162" text-anchor="middle" fill="#14532d">TRANSPORT (TCP)</text>
+    <text x="170" y="180" text-anchor="middle" font-size="11" font-weight="400" fill="#334155">segments + sequence numbers, error-free</text>
+    <rect x="60" y="200" width="220" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="170" y="222" text-anchor="middle" fill="#78350f">INTERNET (IP)</text>
+    <text x="170" y="240" text-anchor="middle" font-size="11" font-weight="400" fill="#334155">packets + IP addresses, routing</text>
+    <rect x="60" y="260" width="220" height="52" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="170" y="282" text-anchor="middle" fill="#7f1d1d">LINK</text>
+    <text x="170" y="300" text-anchor="middle" font-size="11" font-weight="400" fill="#334155">frames, MAC addresses, physical medium</text>
+  </g>
+
+  <!-- Receiver stack -->
+  <text x="690" y="66" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">RECEIVER</text>
+  <g font-size="14" font-weight="600">
+    <rect x="580" y="80"  width="220" height="52" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="690" y="110" text-anchor="middle" fill="#1e3a8a">APPLICATION</text>
+    <rect x="580" y="140" width="220" height="52" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="690" y="170" text-anchor="middle" fill="#14532d">TRANSPORT (TCP)</text>
+    <rect x="580" y="200" width="220" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="690" y="230" text-anchor="middle" fill="#78350f">INTERNET (IP)</text>
+    <rect x="580" y="260" width="220" height="52" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="690" y="290" text-anchor="middle" fill="#7f1d1d">LINK</text>
+  </g>
+
+  <!-- flow arrows down sender -->
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <line x1="170" y1="132" x2="170" y2="140" marker-end="url(#arr)"/>
+    <line x1="170" y1="192" x2="170" y2="200" marker-end="url(#arr)"/>
+    <line x1="170" y1="252" x2="170" y2="260" marker-end="url(#arr)"/>
+    <path d="M170,312 L170,350 L690,350 L690,320" marker-end="url(#arr)"/>
+    <line x1="690" y1="260" x2="690" y2="252" marker-end="url(#arr)"/>
+    <line x1="690" y1="200" x2="690" y2="192" marker-end="url(#arr)"/>
+    <line x1="690" y1="140" x2="690" y2="132" marker-end="url(#arr)"/>
+  </g>
+  <text x="430" y="342" text-anchor="middle" font-size="12" fill="#475569">physical network</text>
+
+  <!-- encapsulation panel -->
+  <g font-size="12" fill="#334155">
+    <text x="430" y="86" text-anchor="middle" font-weight="600" fill="#1f2937">Headers added going down…</text>
+    <rect x="390" y="96"  width="80"  height="24" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="430" y="112" text-anchor="middle">data</text>
+    <rect x="370" y="128" width="120" height="24" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="430" y="144" text-anchor="middle">TCP | data</text>
+    <rect x="350" y="160" width="160" height="24" rx="4" fill="#fef3c7" stroke="#d97706"/>
+    <text x="430" y="176" text-anchor="middle">IP | TCP | data</text>
+    <rect x="330" y="192" width="200" height="24" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="430" y="208" text-anchor="middle">frame | IP | TCP | data</text>
+    <text x="430" y="236" text-anchor="middle" font-weight="600" fill="#1f2937">…stripped in reverse going up</text>
+  </g>
+
+  <g font-size="12.5" fill="#334155">
+    <text x="60" y="395">• Each layer talks only to the layer directly above/below, through interfaces.</text>
+    <text x="60" y="415">• User interacts at the TOP (Application); hardware access happens at the BOTTOM (Link).</text>
+    <text x="60" y="435">• Transport reassembles segments in sequence-number order and re-requests anything missing.</text>
+  </g>
+</svg>

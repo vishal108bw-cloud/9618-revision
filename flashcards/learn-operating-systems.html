@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating Systems · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Operating Systems</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Operating Systems</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">25 cards · concept recall</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../learn/operating-systems.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"How does an OS maximise the use of resources?","back":"Keeps CPU, RAM and I/O busy: schedules another process while one waits for I/O, shares and reclaims memory, queues/buffers device access — minimising idle hardware."},{"front":"Give three ways the user interface hides hardware complexity.","back":"GUI (icons/windows instead of device commands); files and folders instead of disk sectors; drivers and APIs so software doesn't program devices directly; virtual memory presenting simple address spaces."},{"front":"What is a process?","back":"A program that has been loaded into memory and is being executed — the program plus its current state (registers, program counter, allocated resources)."},{"front":"What is multi-tasking?","back":"The computer carrying out (or appearing to carry out) more than one process at the same time, by rapidly switching the CPU between processes."},{"front":"How is multi-tasking implemented efficiently?","back":"Processor time and resources are shared between tasks using scheduling; time slices are allocated; higher-priority tasks can interrupt lower-priority ones — preventing clashes and idle time."},{"front":"Name the three process states.","back":"Running (has the CPU), Ready (waiting only for the CPU), Blocked (waiting for an event such as I/O completion)."},{"front":"What causes Running → Ready?","back":"The process's time slice expires, or it is pre-empted because a higher-priority process needs the CPU (signalled by an interrupt)."},{"front":"What causes Running → Blocked?","back":"The process requests I/O or must wait for an event — it cannot use the CPU until that completes."},{"front":"What causes Blocked → Ready (and why not Blocked → Running)?","back":"The awaited event/I/O completes. It must queue as Ready because the CPU may be occupied — only the scheduler moves a process to Running."},{"front":"Why is scheduling necessary?","back":"There are more processes than processors: the OS must share CPU time fairly, keep the CPU busy, give acceptable response times, prioritise urgent work and prevent starvation."},{"front":"Describe First Come First Served (FCFS) scheduling.","back":"Processes run in arrival-queue order, each to completion or until blocked. Simple and fair by arrival but one long job delays all behind it. Non-pre-emptive."},{"front":"Describe Shortest Job First (SJF) scheduling + a benefit.","back":"The waiting process with the shortest estimated total run time is chosen next and runs to completion. Benefit: minimises average waiting time. Drawbacks: needs estimates; long jobs may starve."},{"front":"Describe Shortest Remaining Time (SRT) scheduling + a benefit.","back":"Pre-emptive SJF: if a new process's remaining time is shorter than the running process's, it takes the CPU. Benefit: shortest jobs finish fastest / good responsiveness. Drawback: long processes can starve."},{"front":"Describe Round Robin (RR) scheduling + a benefit.","back":"Each process receives a fixed time slice (quantum) in turn; unfinished processes rejoin the back of the ready queue. Benefit: every process gets regular CPU time — fair, responsive for interactive use."},{"front":"Which scheduling routines are pre-emptive?","back":"Round robin and shortest remaining time (they take the CPU away). FCFS and SJF are non-pre-emptive."},{"front":"What is the kernel?","back":"The central core of the OS, always in memory — manages processes, memory and devices, and acts as the interrupt handler."},{"front":"How does the kernel act as interrupt handler?","back":"Receives the interrupt signal; checks its priority against the current process; switches to kernel mode; saves the interrupted process's state/registers on the kernel stack; runs the ISR found via the interrupt dispatch table; restores the state (or lets the scheduler pick a new process)."},{"front":"How does interrupt handling drive low-level scheduling?","back":"The clock interrupt marks the end of a time slice: the kernel saves the running process's state and the scheduler dispatches the next ready process (e.g. round robin's rotation)."},{"front":"Describe paging.","back":"Virtual memory and RAM are split into fixed-size pages/frames; any page can occupy any free frame; a page table maps each process's pages to frames."},{"front":"Describe segmentation.","back":"The logical address space is split into variable-size segments reflecting program structure (code, data, stack); addresses are segment number + offset; a segment map table maps segments to physical addresses."},{"front":"Give three differences between paging and segmentation.","back":"Fixed vs variable size; physical division vs logical program structure; page table vs segment map table; internal vs external fragmentation."},{"front":"What is virtual memory?","back":"Using disk as an extension of RAM: only currently-needed pages are kept in RAM, the rest in a swap area on disk, swapped in on demand — so programs larger than RAM can run and more processes fit."},{"front":"When is a page replaced, and name two policies.","back":"On a page fault when RAM is full, a resident page is swapped out to make room. Policies: least recently used (LRU), first-in first-out (FIFO)."},{"front":"Explain disk thrashing.","back":"With RAM full, pages are swapped in and out at a very high rate — a page just evicted is needed again immediately. Disk-head movement dominates and past the thrash point more time is spent swapping than processing; the system crawls or freezes."},{"front":"In what circumstances does disk thrashing occur?","back":"When virtual memory is heavily used: too many processes / too little RAM, so main memory fills and page faults become continuous."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

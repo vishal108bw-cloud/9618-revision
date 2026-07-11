@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating-Point Numbers · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Floating-Point Numbers</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Floating-Point Numbers</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">31 cards · concept recall</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../learn/floating-point.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"What two parts make up a floating-point number?","back":"The mantissa (significand — stores the number's digits as a binary fraction) and the exponent (stores how far the binary point moves). value = mantissa × 2^exponent"},{"front":"In 9618 floating-point, what form are the mantissa AND exponent stored in?","back":"Two's complement form (both of them)."},{"front":"What does the mantissa control?","back":"The precision (accuracy) of the number — how many significant bits can be stored."},{"front":"What does the exponent control?","back":"The range of the number — how large or small the values can be."},{"front":"Where does the binary point sit in the mantissa?","back":"Immediately after the first (sign) bit — the mantissa is a two's complement fraction."},{"front":"How do you convert a floating-point value to denary?","back":"1) Convert exponent to denary. 2) Write mantissa with point after sign bit. 3) Move the point right by the exponent (left if negative). 4) Evaluate as two's complement binary."},{"front":"How do you convert a positive denary number to normalised floating-point?","back":"1) Convert to fixed-point binary. 2) Move the point until the form is 0.1... recording how many places (= exponent). 3) Write mantissa padded right, exponent in two's complement."},{"front":"How do you store a NEGATIVE denary value as a normalised mantissa?","back":"Either normalise the positive version then take two's complement of the mantissa, or convert directly to two's complement fixed point and shift until it starts 10... The exponent = places moved."},{"front":"What does a normalised POSITIVE mantissa start with?","back":"01... (first bit 0, second bit 1)."},{"front":"What does a normalised NEGATIVE mantissa start with?","back":"10... (first bit 1, second bit 0)."},{"front":"Give the quick test that any mantissa is normalised.","back":"Its first two bits are different (01 for positive, 10 for negative)."},{"front":"Give two reasons for normalising floating-point numbers.","back":"1) Maximises precision — no bits wasted on repeated leading sign bits, so the most significant bits are kept. 2) Gives each value a single unique representation, making comparison/arithmetic unambiguous."},{"front":"When you shift the mantissa one place left during normalisation, what must happen to the exponent?","back":"It decreases by 1 (each left shift of the mantissa is compensated by subtracting 1 from the exponent)."},{"front":"Effect of increasing the number of mantissa bits (fixed total bits)?","back":"Precision increases, but the exponent loses bits so the range decreases."},{"front":"Effect of increasing the number of exponent bits (fixed total bits)?","back":"Range increases, but the mantissa loses bits so precision decreases."},{"front":"Why can't 0.2 (denary) be stored exactly in binary?","back":"Binary fractions are sums of ½, ¼, ⅛, 1/16... 0.2 is not a finite sum of powers of two, so only the nearest representable value is stored — a rounding error."},{"front":"Which denary fractions CAN be stored exactly in binary?","back":"Those that are sums of negative powers of two, e.g. 0.75 = ½ + ¼, 0.5625 = ½ + 1/16."},{"front":"What happens if a normalised number needs more mantissa bits than available?","back":"The least significant bits are truncated (cut off), losing precision — the stored number is only an approximation."},{"front":"Define overflow (floating-point).","back":"The result of a calculation is larger than the largest value the representation can store — the exponent cannot be increased any further. Can crash the program or give a meaningless result."},{"front":"Define underflow (floating-point).","back":"The result is smaller in magnitude than the smallest non-zero value storable — the exponent is at its most negative. The value often becomes 0, which can cause later errors."},{"front":"Give a typical cause of overflow and of underflow.","back":"Overflow: multiplying two very large numbers (or dividing by a very small one). Underflow: dividing a very small number by a very large one."},{"front":"How do you form the LARGEST positive value in a given FP system?","back":"Largest normalised mantissa (0111...1, just under +1) with the largest positive exponent (0111...1). Value ≈ (1 − 2^−(m−1)) × 2^(2^(e−1)−1)."},{"front":"What are the floating-point types in VB?","back":"Single and Double (IEEE 754 floating-point). Decimal exists for exact decimal arithmetic."},{"front":"Why should you never compare two floating-point values with = in VB?","back":"Rounding errors mean computed values may differ microscopically from expected ones (0.1+0.2 ≠ 0.3 exactly). Compare with a tolerance: Math.Abs(a-b) < 0.0000001"},{"front":"Mantissa 0.101 (two's complement) in denary?","back":"+0.625 (½ + ⅛)."},{"front":"Mantissa 1.011 (two's complement) in denary?","back":"−0.625 (−1 + ¼ + ⅛)."},{"front":"Why does floating-point exist at all (vs fixed-point)?","back":"For a fixed number of bits, letting the point 'float' via an exponent gives a vastly larger range of representable values — the same format stores very large and very small numbers, like scientific notation."},{"front":"Why can't the integer 513 be stored exactly in a 10-bit-mantissa system?","back":"513 = 1000000001 in binary — ten significant bits, needing 11 mantissa bits with the sign. Only 10 exist, so the least significant bit is truncated and 512 is stored. Any integer needing more bits than the mantissa provides is approximated."},{"front":"A stored floating-point value isn't normalised. How do you normalise it without changing its value?","back":"Shift the mantissa left until it starts 01 (or 10 if negative), counting the places; subtract that count from the exponent. Each left shift doubles the mantissa while the exponent drop halves the multiplier — value unchanged."},{"front":"How can you tell a stored mantissa is NOT normalised?","back":"Its first two bits are the same (00... or 11...) — repeated copies of the sign bit carrying no information."},{"front":"What single change lets a too-precise number fit, keeping the same total bits?","back":"Reallocate bits from the exponent to the mantissa (e.g. 10+6 → 12+4): you trade unused range for the extra precision needed."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

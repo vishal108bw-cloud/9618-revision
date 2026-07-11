@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Virtual Memory &amp; Paging — disk as an extension of RAM</text>
+
+  <!-- process pages (logical) -->
+  <text x="140" y="70" text-anchor="middle" font-size="13.5" font-weight="600" fill="#475569">Process's logical memory</text>
+  <g font-size="12" font-weight="600" text-anchor="middle">
+    <rect x="80" y="84"  width="120" height="34" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="140" y="106" fill="#1e3a8a">page 0</text>
+    <rect x="80" y="122" width="120" height="34" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="140" y="144" fill="#1e3a8a">page 1</text>
+    <rect x="80" y="160" width="120" height="34" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="140" y="182" fill="#1e3a8a">page 2</text>
+    <rect x="80" y="198" width="120" height="34" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="140" y="220" fill="#1e3a8a">page 3</text>
+  </g>
+  <text x="140" y="252" text-anchor="middle" font-size="11" fill="#475569">fixed-size pages</text>
+
+  <!-- page table -->
+  <text x="360" y="70" text-anchor="middle" font-size="13.5" font-weight="600" fill="#475569">Page table</text>
+  <g font-size="11.5" text-anchor="middle" fill="#334155">
+    <rect x="290" y="84"  width="140" height="30" rx="3" fill="#f8fafc" stroke="#94a3b8"/><text x="360" y="104">page 0 → frame 5</text>
+    <rect x="290" y="118" width="140" height="30" rx="3" fill="#f8fafc" stroke="#94a3b8"/><text x="360" y="138">page 1 → frame 2</text>
+    <rect x="290" y="152" width="140" height="30" rx="3" fill="#fee2e2" stroke="#dc2626"/><text x="360" y="172">page 2 → ON DISK</text>
+    <rect x="290" y="186" width="140" height="30" rx="3" fill="#f8fafc" stroke="#94a3b8"/><text x="360" y="206">page 3 → frame 0</text>
+  </g>
+
+  <!-- RAM -->
+  <text x="590" y="70" text-anchor="middle" font-size="13.5" font-weight="600" fill="#475569">Physical RAM (frames)</text>
+  <g font-size="11.5" text-anchor="middle">
+    <rect x="530" y="84"  width="120" height="30" rx="3" fill="#dcfce7" stroke="#16a34a"/><text x="590" y="104" fill="#14532d">f0: page 3</text>
+    <rect x="530" y="118" width="120" height="30" rx="3" fill="#f1f5f9" stroke="#94a3b8"/><text x="590" y="138" fill="#475569">f1: (other proc.)</text>
+    <rect x="530" y="152" width="120" height="30" rx="3" fill="#dcfce7" stroke="#16a34a"/><text x="590" y="172" fill="#14532d">f2: page 1</text>
+    <rect x="530" y="186" width="120" height="30" rx="3" fill="#f1f5f9" stroke="#94a3b8"/><text x="590" y="206" fill="#475569">f3: (other proc.)</text>
+    <rect x="530" y="220" width="120" height="30" rx="3" fill="#f1f5f9" stroke="#94a3b8"/><text x="590" y="240" fill="#475569">f4: (other proc.)</text>
+    <rect x="530" y="254" width="120" height="30" rx="3" fill="#dcfce7" stroke="#16a34a"/><text x="590" y="274" fill="#14532d">f5: page 0</text>
+  </g>
+
+  <!-- disk -->
+  <g>
+    <ellipse cx="770" cy="150" rx="60" ry="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <rect x="710" y="150" width="120" height="80" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <ellipse cx="770" cy="230" rx="60" ry="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="770" y="185" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">DISK</text>
+    <text x="770" y="203" text-anchor="middle" font-size="11" fill="#78350f">swap area: page 2 …</text>
+  </g>
+
+  <!-- swap arrows -->
+  <g stroke-width="2.2" fill="none">
+    <path d="M655,255 C 700,255 720,245 745,238" stroke="#2563eb" marker-end="url(#arrM)"/>
+    <path d="M742,150 C 715,130 690,120 658,110" stroke="#dc2626" marker-end="url(#arrR)"/>
+  </g>
+  <text x="712" y="266" font-size="11" fill="#2563eb" font-weight="600">page out</text>
+  <text x="672" y="98" font-size="11" fill="#dc2626" font-weight="600">page in (page fault)</text>
+
+  <g font-size="12.5" fill="#334155">
+    <text x="60" y="330">• Only the pages a process CURRENTLY needs stay in RAM; the rest wait in the swap area on disk.</text>
+    <text x="60" y="350">• Touching an absent page = PAGE FAULT → OS swaps it in, evicting a page chosen by LRU / FIFO if RAM is full.</text>
+    <text x="60" y="370">• Segmentation differs: VARIABLE-size logical segments (code, data, stack) + segment map table, address = segment + offset.</text>
+    <text x="60" y="402" font-weight="700" fill="#7f1d1d">DISK THRASHING: RAM overfull → pages swap in/out continuously → constant disk-head movement →</text>
+    <text x="60" y="422" font-weight="700" fill="#7f1d1d">more time swapping than processing — the system crawls or freezes.</text>
+  </g>
+</svg>

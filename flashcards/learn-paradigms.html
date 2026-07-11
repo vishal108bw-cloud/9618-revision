@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming Paradigms: Low-Level, Imperative &amp; Declarative · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html" class="active">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Flashcards</a> › Programming Paradigms: Low-Level, Imperative &amp; Declarative</div>
+  <h1 class="center" style="letter-spacing:-.02em;margin-bottom:4px">Programming Paradigms: Low-Level, Imperative &amp; Declarative</h1>
+  <p class="center" style="color:var(--mut);margin-top:0">26 cards · concept recall</p>
+  <div class="fc-stage"><div class="fc-card" id="card" tabindex="0" role="button" aria-label="flashcard — click to flip">
+    <div class="fc-face front"><span class="tag">QUESTION</span><div class="txt" id="front"></div></div>
+    <div class="fc-face back"><span class="tag">ANSWER</span><div class="txt" id="back"></div></div>
+  </div></div>
+  <div class="fc-controls">
+    <button class="btn" id="prev">← Prev</button>
+    <button class="btn" id="flip">Flip (space)</button>
+    <button class="btn" id="shuffle">🔀 Shuffle</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+  <div class="fc-progress" id="prog"></div>
+  <div class="fc-bar"><i id="bar"></i></div>
+  <div class="fc-hint">click the card or press space to flip · ←/→ to move · nothing is saved between visits</div>
+  <p class="center" style="margin-top:28px"><a href="../learn/paradigms.html">← back to the notes</a> · <a href="index.html">all flashcard sets</a></p>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+  var CARDS=[{"front":"What is a programming paradigm?","back":"A style or way of thinking about/approaching programming — a model for how solutions are expressed. Different paradigms suit different problems."},{"front":"Name the four paradigms in the syllabus.","back":"Low-level, imperative (procedural), object-oriented, declarative."},{"front":"What is the Accumulator (ACC)?","back":"The single general-purpose register in the exam's model processor — all loads, arithmetic and stores pass through it."},{"front":"What do LDM #n and LDD <address> do?","back":"LDM #n loads the NUMBER n itself into ACC (immediate addressing). LDD loads the CONTENTS of the given address into ACC (direct addressing)."},{"front":"What does LDI <address> do?","back":"Indirect addressing: the given address holds ANOTHER address; the contents of that second address are loaded into ACC — two hops."},{"front":"What does LDX <address> do?","back":"Indexed addressing: loads the contents of (address + contents of the index register IX) into ACC."},{"front":"What do ADD, SUB and STO do?","back":"ADD <addr>/#n adds contents (or the number) to ACC; SUB subtracts from ACC; STO stores ACC's value at the given address."},{"front":"What does '<label>: <data>' mean in assembly?","back":"It gives a symbolic name (label) to a memory location containing <data> — the label can then be used in place of an address (how constants/variables are declared)."},{"front":"Name the five addressing modes.","back":"Immediate (operand IS the value), direct (operand = address of value), indirect (operand = address of the address), indexed (operand + index register IX), relative (offset from current instruction/PC)."},{"front":"Location 420 holds 150; location 150 holds 26. What does LDI 420 load?","back":"26 — indirect addressing follows two hops: contents(contents(420))."},{"front":"Write assembly to compute Answer = contents(632) − 100 (constant).","back":"LDD 632 / SUB HUNDRED / STO ANSWER, with labels HUNDRED: 100 and ANSWER: 0."},{"front":"Describe the imperative (procedural) paradigm.","back":"Programs are sequences of statements that change state (variables), built from sequence, selection and iteration, organised into procedures and functions."},{"front":"Difference between a procedure and a function?","back":"A procedure (Sub) performs actions and returns nothing; a function returns a value and is used in expressions."},{"front":"ByVal vs ByRef parameters in VB?","back":"ByVal (default) passes a copy — changes don't affect the caller's variable. ByRef passes a reference to the caller's variable — changes persist."},{"front":"Describe the declarative paradigm.","back":"You state facts and rules (what is true) and pose goals; the language's inference engine works out HOW to satisfy them — no explicit control flow."},{"front":"Syntax rules for declarative FACTS?","back":"predicate(atom). — all lower case, arguments in brackets, every clause terminated by a full stop. E.g. student(tomaz)."},{"front":"How are variables written in declarative goals, and how are results returned?","back":"Variables are upper case (X, N). Results list every matching atom in the order the facts appear — lower case, no full stop. E.g. X = tomaz, nico."},{"front":"Write a rule: N may choose S if N is a student, S is a subject, and N hasn't chosen S.","back":"may_choose(N, S) IF student(N) AND subject(S) AND NOT choice(N, S)"},{"front":"What operators build declarative rules?","back":"IF introduces the conditions; AND (or a comma) joins conditions; NOT negates a condition. Each condition is a fact pattern."},{"front":"Give an everyday declarative language.","back":"SQL — SELECT describes WHAT data you want, never how to iterate over rows. (Prolog for logic programming.)"},{"front":"Imperative vs declarative in one line?","back":"Imperative specifies HOW (explicit steps changing state); declarative specifies WHAT (facts/rules describing the solution; the engine finds it)."},{"front":"Why does one line of VB become many assembly instructions?","back":"High-level statements bundle several machine operations (loads, arithmetic, stores); the compiler expands each statement into the low-level sequence — abstraction is the point of high-level languages."},{"front":"Declarative programming has two flavours — name them.","back":"Logical (facts and rules, Prolog-style: a program as a set of logical relations) and functional (programs built by applying functions to arguments, mathematical style)."},{"front":"'Programs based on events such as user actions or sensor outputs' — which paradigm?","back":"Event-driven programming — NOT one of the four syllabus paradigms. It appears in matching questions purely as a distractor; leave it unmatched."},{"front":"Identify the paradigm: male(john). parent(john, ethel).","back":"Declarative — facts stated with predicate(atom) syntax and full stops."},{"front":"Identify the paradigm: Start: LDD Counter / INC ACC / STO Counter","back":"Low-level (assembly) — instruction-set opcodes operating on the accumulator with labels."}];
+  var order=CARDS.map(function(_,i){return i}), pos=0;
+  var card=document.getElementById('card'), f=document.getElementById('front'), b=document.getElementById('back'),
+      prog=document.getElementById('prog'), bar=document.getElementById('bar');
+  // Code-like text keeps its line structure (monospace block); prose gets its
+  // hard newlines collapsed so the browser wraps at natural word boundaries.
+  function isCode(t){
+    if(t.indexOf('\n')===-1) return false;
+    return /\n\s{2,}/.test(t) ||
+      /(←|::=|ENDTYPE|ENDPROCEDURE|ENDCLASS|ENDWHILE|ENDIF|End (Sub|Function|Class)|DECLARE |PROCEDURE |FUNCTION |CLASS |Dim |Loop Until|NEXT )/.test(t);
+  }
+  function setText(el,t){
+    if(isCode(t)){ el.classList.add('code'); el.textContent=t; }
+    else { el.classList.remove('code'); el.textContent=t.replace(/\n+/g,' '); }
+  }
+  function render(){
+    card.classList.remove('flipped');
+    var c=CARDS[order[pos]];
+    setText(f,c.front); setText(b,c.back);
+    prog.textContent='Card '+(pos+1)+' of '+CARDS.length;
+    bar.style.width=(100*(pos+1)/CARDS.length)+'%';
+  }
+  function flip(){ card.classList.toggle('flipped'); }
+  function move(d){ pos=(pos+d+CARDS.length)%CARDS.length; render(); }
+  card.addEventListener('click',flip);
+  document.getElementById('flip').onclick=flip;
+  document.getElementById('next').onclick=function(){move(1)};
+  document.getElementById('prev').onclick=function(){move(-1)};
+  document.getElementById('shuffle').onclick=function(){
+    for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=order[i];order[i]=order[j];order[j]=t;}
+    pos=0; render();
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key===' '||e.key==='Enter'){ if(e.target.tagName!=='BUTTON'){e.preventDefault();flip();} }
+    if(e.key==='ArrowRight')move(1);
+    if(e.key==='ArrowLeft')move(-1);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

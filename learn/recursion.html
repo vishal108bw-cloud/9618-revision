@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursion · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › Recursion</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 14 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">Recursion</h1>
+  <div class="pill-row"><span class="chip">syllabus 19.2</span>
+    <a class="chip" href="../flashcards/learn-recursion.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><h2>The idea</h2>
+<p>A subroutine is <strong>recursive</strong> when it is <strong>defined in terms of itself — it calls itself</strong>. Problems that contain smaller copies of themselves (a factorial contains a smaller factorial; a tree&#39;s subtree is itself a tree) can be solved by solving the smaller copy and building on the result.</p>
+<h2>The three essential features</h2>
+<p>Every valid recursive routine has:</p>
+<ol>
+<li>a <strong>base case</strong> — an input for which the answer is returned <strong>without another recursive call</strong> (the stopping condition);</li>
+<li>a <strong>general (recursive) case</strong> — the routine <strong>calls itself</strong> with an argument <strong>moved closer to the base case</strong>;</li>
+<li>eventual termination — repeated calls must <strong>converge on the base case</strong> (this is what &quot;unwinding can occur&quot; depends on; miss it and you recurse forever until the stack overflows).</li>
+</ol>
+<pre><code class="language-vb">Function Factorial(n As Integer) As Integer
+    If n &lt;= 1 Then
+        Return 1                        &#39; BASE CASE: no further call
+    Else
+        Return n * Factorial(n - 1)     &#39; GENERAL CASE: smaller argument
+    End If
+End Function
+</code></pre>
+<h2>Winding and unwinding</h2>
+<p>Calling <code>Factorial(4)</code>:</p>
+<pre><code>WINDING (calls pile up)                UNWINDING (results return)
+Factorial(4) = 4 * Factorial(3)   ┐        ▲ returns 24 = 4 × 6
+  Factorial(3) = 3 * Factorial(2) │        ▲ returns 6  = 3 × 2
+    Factorial(2) = 2 * Factorial(1)        ▲ returns 2  = 2 × 1
+      Factorial(1) = 1  ← base case hit ───┘ returns 1
+</code></pre>
+<ul>
+<li><strong>Winding</strong>: each call is suspended, waiting for its inner call — calls stack up until the base case.</li>
+<li><strong>Unwinding</strong>: the base case returns a concrete value, and each suspended call completes in <strong>reverse order</strong>.</li>
+</ul>
+<h2>Tracing recursion (the exam table)</h2>
+<p>For <code>Fib(n)</code> — <code>IF n &lt;= 1 THEN Result ← n ELSE Result ← Fib(n-1) + Fib(n-2)</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Call #</th>
+<th>Function call</th>
+<th>n</th>
+<th>Result</th>
+<th>Return value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Fib(5)</td>
+<td>5</td>
+<td>Fib(4)+Fib(3)</td>
+<td>(waits)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Fib(4)</td>
+<td>4</td>
+<td>Fib(3)+Fib(2)</td>
+<td>(waits)</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>winding…</td>
+<td></td>
+</tr>
+<tr>
+<td>—</td>
+<td>Fib(1)</td>
+<td>1</td>
+<td>1</td>
+<td>1 ← base case</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Fib(0)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>…</td>
+<td>back up</td>
+<td></td>
+<td>unwinding: 1+0=1, 1+1=2, 2+1=3, 3+2=5</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Fib(5)</td>
+<td>5</td>
+<td>3+2</td>
+<td><strong>5</strong></td>
+</tr>
+</tbody></table>
+<p>Discipline: number the calls, record each call&#39;s argument, leave Result pending during winding, fill returns bottom-up during unwinding.</p>
+<h2>What the compiler does — the stack</h2>
+<p>Recursion works because of the <strong>call stack</strong>:</p>
+<ul>
+<li>on every call, the compiler generates object code to <strong>push a stack frame</strong>: the <strong>return address</strong> and the <strong>values of parameters/local variables</strong>;</li>
+<li>each recursive call gets <strong>its own frame</strong> — that&#39;s why every level&#39;s <code>n</code> keeps its own value;</li>
+<li>when the base case returns, frames are <strong>popped in reverse order (LIFO)</strong> — the mechanism of unwinding;</li>
+<li>too many frames (no/never-reached base case) = <strong>stack overflow</strong>.</li>
+</ul>
+<pre><code> during winding of Factorial(4):          each frame: return address,
+ ┌──────────────┐ ← top                    parameter n, locals
+ │ frame n=1    │
+ │ frame n=2    │      pops happen in reverse:
+ │ frame n=3    │      n=1 first (LIFO) — unwinding
+ │ frame n=4    │
+ └──────────────┘
+</code></pre>
+<h2>Recursion vs iteration</h2>
+<p>Anything recursive can be rewritten iteratively (with loops — sometimes needing your own explicit stack) and vice versa.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Recursion</th>
+<th>Iteration</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Code</td>
+<td>often shorter, mirrors the problem&#39;s self-similar structure</td>
+<td>can be longer/more bookkeeping</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>one stack frame <strong>per call</strong> — can be heavy/overflow</td>
+<td>constant memory</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>call overhead per level</td>
+<td>usually faster</td>
+</tr>
+<tr>
+<td>Natural fit</td>
+<td>trees, divide-and-conquer, nested structures</td>
+<td>simple counting/accumulating</td>
+</tr>
+</tbody></table>
+<p><strong>When is recursion beneficial?</strong> When the problem is <strong>naturally self-similar</strong> — defined in terms of smaller versions of itself — so the recursive solution is dramatically simpler and clearer: tree traversal, binary search, quicksort/merge sort, directory walking, fractals, mathematical sequences (factorials, Fibonacci).</p>
+<h2>Converting between the two (exam skill)</h2>
+<p>Iterative → recursive: the loop variable becomes the parameter; the loop condition inverts into the base case; the loop body becomes the general case with a modified argument.</p>
+<pre><code class="language-vb">&#39; Iterative sum of divisors                 &#39; Recursive equivalent
+Function SumDiv(N As Integer) As Integer    Function RecSumDiv(N As Integer, ToFind As Integer) As Integer
+    Dim ToFind As Integer = N                   If N = 0 Then
+    Dim Total As Integer = 0                        Return 0                          &#39; base case
+    While N &gt; 0                                 ElseIf ToFind Mod N = 0 Then
+        If ToFind Mod N = 0 Then                    Return N + RecSumDiv(N - 1, ToFind)  &#39; count this divisor
+            Total += N                          Else
+        End If                                      Return RecSumDiv(N - 1, ToFind)      &#39; skip
+        N -= 1                                  End If
+    End While                               End Function
+    Return Total
+End Function
+</code></pre>
+<p>A recursive routine must not also loop over the same work (a reported error: iteration <em>inside</em> the recursion doubling the calls) — choose one engine per problem, and in exams, the one the question demands.</p>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/call-stack.svg" alt="Recursion: Winding &amp; Unwinding"></div><div class="cap">Recursion: Winding &amp; Unwinding</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/19-computational-thinking.svg" alt="19 Computational Thinking"></div><div class="cap">19 Computational Thinking</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-recursion.html">Practise the Recursion flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="adts.html"><div class="dir">← Previous</div>Abstract Data Types</a>
+    <a class="card next" href="paradigms.html"><div class="dir">Next →</div>Programming Paradigms: Low-Level, Imperative &amp; Declarative</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

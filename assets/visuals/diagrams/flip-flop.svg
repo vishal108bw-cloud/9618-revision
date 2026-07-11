@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" font-family="system-ui, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arrF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="19" font-weight="700" fill="#1f2937">Flip-Flops — logic that remembers one bit</text>
+
+  <!-- SR flip flop circuit -->
+  <text x="230" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">SR FLIP-FLOP — two cross-coupled NOR gates</text>
+
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <line x1="70" y1="110" x2="150" y2="110" marker-end="url(#arrF)"/>
+    <line x1="70" y1="260" x2="150" y2="260" marker-end="url(#arrF)"/>
+    <line x1="260" y1="125" x2="360" y2="125" marker-end="url(#arrF)"/>
+    <line x1="260" y1="245" x2="360" y2="245" marker-end="url(#arrF)"/>
+    <!-- cross-coupling -->
+    <path d="M310,125 L310,175 L120,205 L120,238 L150,238" stroke="#dc2626" marker-end="url(#arrF)"/>
+    <path d="M310,245 L310,195 L120,165 L120,132 L150,132" stroke="#dc2626" marker-end="url(#arrF)"/>
+  </g>
+  <g>
+    <rect x="152" y="95" width="108" height="52" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="206" y="127" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">NOR</text>
+    <rect x="152" y="222" width="108" height="52" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="206" y="254" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">NOR</text>
+  </g>
+  <g font-size="14" font-weight="700" fill="#1f2937">
+    <text x="58" y="114" text-anchor="end">S</text>
+    <text x="58" y="264" text-anchor="end">R</text>
+    <text x="368" y="129">Q</text>
+    <text x="368" y="249">Q̄</text>
+  </g>
+  <text x="230" y="300" text-anchor="middle" font-size="11.5" fill="#dc2626" font-weight="600">each output feeds back into the other gate's input — that feedback IS the memory</text>
+
+  <!-- SR truth table -->
+  <g font-size="12.5" font-family="ui-monospace, monospace" fill="#334155">
+    <text x="460" y="100" font-weight="700">S R | Q      meaning</text>
+    <text x="460" y="122">1 0 | 1      SET</text>
+    <text x="460" y="144">0 1 | 0      RESET</text>
+    <text x="460" y="166">0 0 | keeps  HOLD / store</text>
+    <text x="460" y="188" fill="#dc2626" font-weight="700">1 1 | ✗      INVALID</text>
+  </g>
+  <text x="460" y="214" font-size="11.5" fill="#475569">S=1,R=1 forces both outputs the same →</text>
+  <text x="460" y="230" font-size="11.5" fill="#475569">unstable/indeterminate — the SR's flaw.</text>
+
+  <!-- JK -->
+  <text x="640" y="286" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">JK FLIP-FLOP — clocked, flaw fixed</text>
+  <g font-size="12.5" font-family="ui-monospace, monospace" fill="#334155">
+    <text x="520" y="316" font-weight="700">J K | Q (on clock pulse)</text>
+    <text x="520" y="338">0 0 | hold</text>
+    <text x="520" y="360">1 0 | 1  set</text>
+    <text x="520" y="382">0 1 | 0  reset</text>
+    <text x="520" y="404" fill="#16a34a" font-weight="700">1 1 | TOGGLES (flips)</text>
+  </g>
+  <text x="640" y="432" text-anchor="middle" font-size="11.5" fill="#475569">clock input synchronises changes; the previously-invalid 1,1 becomes useful</text>
+
+  <!-- storage role -->
+  <g font-size="12.5" fill="#334155">
+    <text x="60" y="352" font-weight="700" fill="#1f2937">Role as data storage:</text>
+    <text x="60" y="374">• output depends on PREVIOUS state → stores 1 bit</text>
+    <text x="60" y="396">• 8 flip-flops = one register byte</text>
+    <text x="60" y="418">• registers &amp; static RAM are arrays of flip-flops</text>
+    <text x="60" y="440">• holds its value as long as power is supplied</text>
+  </g>
+</svg>

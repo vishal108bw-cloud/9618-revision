@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artificial Intelligence: Graphs, Search, ML &amp; Neural Networks · 9618 A Level Revision</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231d4ed8%22%2F%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d9488%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Segoe%20UI%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3E96%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo">96·18</span> A&nbsp;Level Revision</a>
+  <nav class="mainnav">
+      <a href="../learn/index.html" class="active">Learn</a>
+      <a href="../exam/index.html">Exam Notes</a>
+      <a href="../flashcards/index.html">Flashcards</a>
+      <a href="../visuals/index.html">Visuals</a>
+      <a href="../search.html">Search</a>
+      <a href="../code-idioms.html">Code Idioms</a>
+      <a href="../techniques.html">Techniques</a>
+  </nav>
+  <button class="theme" aria-label="switch to dark mode">🌙</button>
+  <button class="navtoggle" aria-label="menu">☰</button>
+</header>
+
+<main class="narrow">
+  <div class="crumbs"><a href="../index.html">Home</a> › <a href="index.html">Learn</a> › Artificial Intelligence: Graphs, Search, ML &amp; Neural Networks</div>
+  <div class="kicker" style="font-size:.76rem;font-weight:800;letter-spacing:.12em;color:var(--brand)">LEARNING NOTES · SECTION 11 OF 17</div>
+  <h1 style="margin:.15em 0 .3em;letter-spacing:-.02em">Artificial Intelligence: Graphs, Search, ML &amp; Neural Networks</h1>
+  <div class="pill-row"><span class="chip">syllabus 18.1</span>
+    <a class="chip" href="../flashcards/learn-artificial-intelligence.html" style="text-decoration:none">🃏 flashcards for this section</a>
+    <a class="chip" href="../exam/index.html" style="text-decoration:none">🎯 exam-ready version</a></div>
+  <article class="article"><h2>Graphs — the data structure behind AI search</h2>
+<p>A <strong>graph</strong> is a set of <strong>nodes (vertices)</strong> connected by <strong>edges</strong>. Edges may carry <strong>weights</strong> (costs — distance, time, money) and may be directed or undirected. Graphs model <em>relationships</em>: road networks, social connections, game states, web links.</p>
+<pre><code>        (A)──4──(B)
+        /  \       \
+       2    5       1
+      /      \       \
+   (Start)──3──(C)──6──(End)        numbers = edge weights (costs)
+</code></pre>
+<p>Why AI cares: many AI problems reduce to <strong>searching a graph</strong> — finding a route, a plan, a sequence of moves. The graph gives the problem a shape; a search algorithm walks it. (Candidates never have to <em>code</em> graphs — understand structure and use.)</p>
+<p>The connection runs deeper than route-finding, and the mark schemes credit the wider picture: <strong>artificial neural networks are themselves graphs</strong> — nodes joined by weighted edges — so the same structure that models a road map also models a brain-inspired learning system. Graphs give AI a common language for <em>relationships</em>: once a problem is expressed as nodes and connections, a whole toolkit of algorithms (A*, Dijkstra&#39;s, and the training methods like back propagation and regression that operate over network graphs) can be brought to bear on it. That&#39;s the real answer to &quot;explain the use of graphs to aid AI&quot;: they turn many different-looking problems into one kind of object that algorithms know how to search and learn over.</p>
+<h2>Dijkstra&#39;s algorithm — shortest path from one node to all others</h2>
+<p>Finds the <strong>minimum-cost path</strong> from a start node to every other node in a weighted graph.</p>
+<p>Method (know it well enough to trace):</p>
+<ol>
+<li>Give the start node distance <strong>0</strong> and every other node <strong>∞</strong>.</li>
+<li>Visit the unvisited node with the <strong>smallest known distance</strong>.</li>
+<li>For each neighbour, compute <code>distance so far + edge weight</code>; if smaller than the neighbour&#39;s recorded value, <strong>update it</strong> (and note the route).</li>
+<li>Mark the node <strong>visited</strong> (its distance is now final). Repeat 2–4 until all visited.</li>
+</ol>
+<p>Working shown in exams: the table/graph annotations of updated values, crossed-out old values, visited order, final distances per node.</p>
+<h2>A* algorithm — informed shortest path</h2>
+<p>A* finds the shortest path <strong>from one start to one goal</strong>, usually faster than Dijkstra, by adding a sense of direction:</p>
+<pre><code>f(n) = g(n) + h(n)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>g(n)</code></td>
+<td>actual cost from the start to node n (same as Dijkstra tracks)</td>
+</tr>
+<tr>
+<td><code>h(n)</code></td>
+<td><strong>heuristic</strong> — an <em>estimate</em> of the remaining cost from n to the goal (e.g. straight-line distance)</td>
+</tr>
+<tr>
+<td><code>f(n)</code></td>
+<td>estimated total cost of a route through n — expand the node with the lowest f</td>
+</tr>
+</tbody></table>
+<p><strong>Dijkstra vs A*</strong>: Dijkstra explores blindly outward by g alone and computes shortest paths to <em>all</em> nodes; A* uses the heuristic to bias exploration <em>toward the goal</em>, typically visiting far fewer nodes. With h(n)=0, A* <em>is</em> Dijkstra. Both are used for navigation/routing (and A* for game pathfinding).</p>
+<p><strong>Purpose one-liner (both):</strong> find the optimal (shortest/cheapest) route between nodes of a weighted graph, based on distance/cost/time.</p>
+<h2>Machine learning — the categories</h2>
+<p><strong>Machine learning (ML)</strong>: systems that <strong>learn from data/experience</strong> — improving at a task without being explicitly programmed with rules for it.</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>How it learns</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Supervised learning</strong></td>
+<td>from <strong>labelled data</strong> — example input→output pairs; learns to map inputs to known outputs</td>
+<td>spam filter trained on emails labelled spam/not-spam</td>
+</tr>
+<tr>
+<td><strong>Unsupervised learning</strong></td>
+<td>from <strong>unlabelled data</strong> — discovers patterns, structure, clusters <strong>on its own</strong>, with no known outputs</td>
+<td>grouping customers into segments by purchase behaviour</td>
+</tr>
+<tr>
+<td><strong>Reinforcement learning</strong></td>
+<td>by <strong>trial and error in an interactive environment</strong> — receives <strong>rewards/penalties</strong> for actions and learns from its own experience to maximise reward</td>
+<td>a program learning a game by playing millions of rounds</td>
+</tr>
+<tr>
+<td><strong>Deep learning</strong></td>
+<td>see below — layered neural networks finding patterns too complex/hidden for humans</td>
+<td>speech recognition, image classification</td>
+</tr>
+</tbody></table>
+<h2>Artificial neural networks (ANNs)</h2>
+<p>An ANN is the component of AI that <strong>simulates the way a biological brain processes information</strong>:</p>
+<ul>
+<li>built from <strong>artificial neurons (nodes)</strong> arranged in <strong>layers</strong>: an <strong>input layer</strong>, one or more <strong>hidden layers</strong>, an <strong>output layer</strong>;</li>
+<li>every connection between nodes carries a <strong>weight</strong>; each node combines its weighted inputs and fires through an activation function;</li>
+<li><strong>learning = adjusting the weights</strong>: training data flows through, outputs are compared with expectations, and weights are nudged to reduce the error — over many iterations the network&#39;s answers improve;</li>
+<li>ANNs are the machinery behind most modern machine learning; they can solve problems (vision, speech, language) impractical to hand-code, and improve as more data becomes available.</li>
+</ul>
+<pre><code> input layer      hidden layers        output layer
+   (x1)──w──▶(●)──w──▶(●)
+   (x2)──w──▶(●)──w──▶(●)──w──▶ (result)
+   (x3)──w──▶(●)──w──▶(●)
+              every arrow has a WEIGHT, adjusted by training
+</code></pre>
+<h2>Deep learning</h2>
+<p><strong>Deep learning</strong> is machine learning using neural networks with <strong>many hidden layers</strong> (that&#39;s the &quot;deep&quot;):</p>
+<ul>
+<li>structures its algorithms <strong>in layers</strong> to create a large ANN;</li>
+<li>learns to find <strong>hidden patterns undetectable to humans</strong>, and can <strong>make intelligent decisions on its own</strong>;</li>
+<li>typically trained on <strong>huge quantities of data</strong> (often unlabelled);</li>
+<li><strong>the more hidden layers (and data), the more complex the features it can learn</strong> — and generally the more successful the output;</li>
+<li>needs serious compute (GPUs — SIMD in action).</li>
+</ul>
+<p>Uses: image/face recognition, speech-to-text, machine translation, medical image diagnosis, self-driving perception.</p>
+<p><em>Exam habit: answers must be specific to the named category — &quot;it learns from data&quot; earns nothing; &quot;layers/hidden layers/ANN&quot; for deep learning, &quot;rewards and penalties/trial and error&quot; for reinforcement learning.</em></p>
+<h2>How ANNs actually learn: back propagation &amp; regression</h2>
+<p><strong>Back propagation of errors</strong> — the standard training algorithm:</p>
+<ol>
+<li>Feed a training input <strong>forward</strong> through the network; get an output.</li>
+<li>Compute the <strong>error</strong> = difference between actual output and the expected/target output.</li>
+<li>Send the error <strong>backwards</strong> through the network, layer by layer (this transmission of error information backwards is the &quot;back propagation&quot;).</li>
+<li><strong>Adjust each weight</strong> in proportion to its contribution to the error (gradient descent), so the same input now produces a slightly smaller error.</li>
+<li>Repeat over many examples/epochs until the error is acceptably small — the network has &quot;learned&quot;.</li>
+</ol>
+<p><strong>Regression methods</strong> — statistical techniques for learning relationships between variables and <strong>predicting continuous values</strong> (a number, not a category):</p>
+<ul>
+<li>fit a function (line/curve) through data to model how the output changes with the inputs — e.g. <strong>linear regression</strong> fits <code>y = mx + c</code> to predict house price from size;</li>
+<li><strong>logistic regression</strong> predicts probabilities of categories;</li>
+<li>in ML, regression is both a family of predictive models and the mathematical machinery (minimising error between predictions and data) that underlies training — back propagation itself is minimising exactly such an error.</li>
+</ul>
+</article>
+  <div class="sechead"><h2>Visuals for this section</h2><div class="rule"></div></div>
+  <div class="vis-grid"><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/neural-network.svg" alt="ANN Layers, Weights &amp; Back Propagation"></div><div class="cap">ANN Layers, Weights &amp; Back Propagation</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/diagrams/graph-dijkstra.svg" alt="Weighted Graph + Dijkstra Worked"></div><div class="cap">Weighted Graph + Dijkstra Worked</div></div><div class="vis-card"><div class="thumb"><img loading="lazy" src="../assets/visuals/mindmaps/18-ai.svg" alt="18 Artificial Intelligence"></div><div class="cap">18 Artificial Intelligence</div></div></div>
+  <div class="sechead"><h2>Lock it in</h2><div class="rule"></div></div>
+  <p class="lead">Test yourself before moving on — recall beats re-reading.</p>
+  <p><a class="btn solid" href="../flashcards/learn-artificial-intelligence.html">Practise the Artificial Intelligence: Graphs, Search, ML & Neural Networks flashcards →</a></p>
+  <div class="pager">
+    <a class="card" href="security.html"><div class="dir">← Previous</div>Security: Encryption, SSL/TLS, Certificates &amp; Quantum Cryptography</a>
+    <a class="card next" href="searching-sorting.html"><div class="dir">Next →</div>Searching, Sorting &amp; Big O</a>
+  </div>
+</main>
+<footer>9618 Computer Science · A Level (Papers 3 &amp; 4) · built from 38 past papers, 38 mark schemes, the June 2024 examiner report and the 2026 syllabus · code examples in Visual Basic &amp; Cambridge pseudocode</footer>
+<script src="../assets/site.js"></script>
+
+</body>
+</html>
